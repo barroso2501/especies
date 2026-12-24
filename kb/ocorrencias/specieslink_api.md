@@ -401,7 +401,9 @@ A CR é *Lavoisiera angustifolia* (3 eventos). As ameaçadas presentes só no sp
 
 **Pontos massivos novos** com registros no filtro: 11, cerca de 12 mil registros, nas linhas 19–29 da planilha de revisão. Quatro são pontos de coleta de algas do MCN-FZBRS em lagoas e rios do RS; os outros são Viruá (RR, INPA, coordenada com 2 casas), Uruguaiana e Guaíba (RS, PUCRS), Reserva da FAB em Porto Nacional (TO), Jardim Botânico de Porto Alegre, Ilha de Maracá (RR) e o campus da UPF em Passo Fundo (RS). Tabela de origem em `pontos_massivos_specieslink_revisao_part4.csv`.
 
-**Situação por UF, 27 UFs** (substitui as tabelas de §9.2–§9.5 onde diferirem):
+**Revisão da parte 4 aplicada (planilha, rev 35, 24/12/2026):** sede ou cidade: Sapucaia do Sul, Uruguaiana, Guaíba, Porto Nacional (Reserva da FAB) e Passo Fundo; grosseiro: Viruá (Caracaraí) e Ilha de Maracá (Amajari); sítio real: os dois pontos de Viamão, o Jardim Botânico de Porto Alegre e Eldorado do Sul. O arquivo combinado tem agora 256 pontos do GBIF + 28 do speciesLink. Sete dessas coordenadas também estão no GBIF: saem 2.793 registros do filtro do GBIF, e o cenário padrão do GBIF fica com **4.949.069 registros e 3.832.706 eventos únicos**. O speciesLink fica com **226.380 eventos novos** (12,4%); RR cai para 27,6% e TO para 10,5%. Efeito na grade: 1.697 hexágonos ganham dados e 412 passam a suficientes (sem mudança); 63.170 pares hexágono × espécie novos; 1.270 espécies nativas só no speciesLink.
+
+**Situação por UF, 27 UFs** (antes da revisão da parte 4; RR, RS e TO mudaram depois dela) (substitui as tabelas de §9.2–§9.5 onde diferirem):
 
 | UF | Eventos utilizáveis | Eventos ausentes do GBIF | % novos |
 |---|---|---|---|
@@ -433,15 +435,15 @@ A CR é *Lavoisiera angustifolia* (3 eventos). As ameaçadas presentes só no sp
 | SP | 137.883 | 36.085 | 26,2 |
 | TO | 27.000 | 3.380 | 12,5 |
 
-**Decisões pendentes, que mudam o acréscimo do speciesLink:**
+**Decisões tomadas em D9 (24/12/2026), em `kb/especies_ameacadas.md`:** algas fora das análises, mantidas como registro; SinBiota, HbVirtFlBras e FMM mantidos. Com isso, o speciesLink fica com 217.820 eventos em análise; 1.659 hexágonos ganham dados, 395 passam a suficientes, 562 espécies nativas só no speciesLink (28 ameaçadas). As duas questões eram:
 - **Escopo taxonômico:** manter as algas nas análises de viés e riqueza ou restringir às plantas terrestres (angiospermas, gimnospermas, samambaias e licófitas, briófitas). Vale para as duas fontes.
 - **Tipo de evidência:** como tratar SinBiota (inventários), HbVirtFlBras (observações históricas derivadas) e FMM (MachineObservation sem coletor).
 
 ## 10. Pendências para a próxima rodada
 
 - [x] Processar as 27 UFs do speciesLink e regerar a base integrada (D8), §9.2–§9.6.
-- [ ] Classificar os 11 pontos massivos da parte 4 (planilha, linhas 19–29) e reaplicar a preparação.
-- [ ] Decidir escopo taxonômico (algas) e tratamento de SinBiota, HbVirtFlBras e FMM (§9.6).
+- [x] Classificar os 11 pontos massivos da parte 4 e reaplicar a preparação (§9.6).
+- [x] Escopo decidido em D9 (24/12/2026): algas ficam como registros, fora das análises; SinBiota, HbVirtFlBras e FMM ficam, porque o diagnóstico é sobre ocorrências.
 - [x] Classificar os 8 pontos massivos da parte 3 e reaplicar a preparação (§9.5).
 - [x] Coleção 719 identificada como HRSN/UNIVASF pelos dados e tratada no script (§9.5). [VERIFICAR] na API (`col/719/`).
 - [x] Coleções com acréscimo alto checadas (§9.6): sem nova falha de metadado do tipo HRSN; chave 3b acrescentada.

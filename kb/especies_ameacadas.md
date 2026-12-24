@@ -181,23 +181,42 @@ Teste crítico:
 
 **Decisão:** a base de ocorrências de flora (`ocorrencias_flora_integrada.parquet`) junta os eventos de coleta únicos do **GBIF**, no cenário padrão (D4–D6), e **só os eventos do speciesLink que não estão no GBIF**. Os dois passam pelos mesmos filtros: o speciesLink perde também as coordenadas atribuídas pelo município e as suspeitas. O IFN fica fora, como fonte própria (D7). Scripts: `scripts/preparar_ocorrencias_specieslink.py` e `scripts/integrar_ocorrencias_flora.py`.
 
-**Sobreposição medida por evento, com quatro chaves (basta uma):**
+**Sobreposição medida por evento, com cinco chaves (basta uma):**
 1. primeira palavra do coletor + número + ano;
 2. sobrenome do coletor + número;
-3. instituição + número de catálogo;
+3. instituição + número de catálogo (registros sem sigla de instituição recebem a sigla pelo `collectionid`, como o HRSN/UNIVASF);
+3b. sigla da coleção + número de catálogo;
 4. sem número de coleta: coordenada + ano + nome.
 
 O casamento só por catálogo ou só pela primeira chave subestima a sobreposição. O INPA, por exemplo, publica no GBIF sem ano e com o nome do coletor em outra ordem.
 
-**Natureza:** reversível. A base é regerada a cada parte nova do speciesLink.
+**Cobertura:** completa desde 24/12/2026 (27 UFs, em quatro partes). O speciesLink acrescenta 226.380 eventos aos 3.832.706 do GBIF (12,4% dos eventos utilizáveis do speciesLink). Os 28 pontos massivos próprios do speciesLink foram revisados pelo Mario e aplicados às duas fontes: o GBIF lê `pontos_massivos_revisados_todos.csv` (256 + 28 pontos), porque uma coordenada classificada vale para qualquer fonte. Planilha "Revisão dos pontos massivos — speciesLink flora" (https://claude.ai/artifact/PBGNjcNnAKuaoNV6o4pgZi). Detalhe em `kb/ocorrencias/specieslink_api.md` §9.2–§9.6.
+
+**Natureza:** reversível. A base é regerada a cada mudança nas regras ou nas revisões.
 
 Teste crítico:
 
-1. **Erros de casamento nos dois sentidos.** Grafias muito diferentes do coletor escapam e inflam o "novo". Sobrenomes comuns com número baixo podem casar por acaso e esconder registros novos. Não há conjunto de referência para medir as duas taxas. Uma amostra conferida à mão (cerca de 100 casos por UF) daria a ordem de grandeza.
+1. **Erros de casamento nos dois sentidos.** Grafias muito diferentes do coletor escapam e inflam o "novo". Sobrenomes comuns com número baixo podem casar por acaso e esconder registros novos. Não há conjunto de referência para medir as duas taxas. Uma amostra conferida à mão daria a ordem de grandeza; deve começar pelas coleções grandes que publicam nas duas redes (INPA, UnB, IBGE, RON, HSTM).
 2. **O GBIF tem precedência sem critério de qualidade.** Quando o evento existe nas duas bases, fica a versão do GBIF, mesmo que a do speciesLink tenha coordenada melhor. Para o diagnóstico na grade, o efeito deve ser pequeno, mas não foi medido.
-3. **Cobertura completa desde 24/12/2026:** as 27 UFs, em quatro partes. O speciesLink acrescenta 228.273 eventos aos 3.835.001 do GBIF (12,5% dos eventos utilizáveis do speciesLink). O acréscimo ainda inclui algas e registros que não são espécimes (inventários do SinBiota, observações históricas derivadas, MachineObservation), à espera de decisão; ver `kb/ocorrencias/specieslink_api.md` §9.6.
-5. **Falhas de metadado de coleção inflam o acréscimo.** A coleção 719 do speciesLink (HRSN/UNIVASF) vinha sem sigla de instituição, e cerca de 14 mil eventos dela pareciam novos. Corrigido com um mapeamento `collectionid` → sigla no script; o acréscimo das 20 UFs caiu de 12,2% para 11,1%. Outras coleções podem ter o mesmo problema: um acréscimo alto concentrado numa coleção com 0% de casamento deve ser checado antes de ser lido como conteúdo exclusivo. Ver `kb/ocorrencias/specieslink_api.md` §9.5. Qualquer mapa nacional feito com a base integrada mistura UFs com e sem speciesLink, e isso precisa aparecer no produto até todas as UFs entrarem.
-4. **Pontos massivos próprios do speciesLink** que não coincidem com os 256 pontos revisados no GBIF precisam de revisão manual a cada parte nova. Com as partes 1 e 2, eram 9 pontos com registros no filtro. Revisados em 24/12/2026 (2 sede ou cidade, 1 grosseiro, 6 sítio real) e aplicados; detalhe em `kb/ocorrencias/specieslink_api.md` §9.3. A mesma revisão vale para o GBIF, que lê agora `pontos_massivos_revisados_todos.csv` (GBIF + speciesLink): uma coordenada classificada vale para qualquer fonte. Planilha "Revisão dos pontos massivos — speciesLink flora" (https://claude.ai/artifact/PBGNjcNnAKuaoNV6o4pgZi).
+3. **Falhas de metadado de coleção inflam o acréscimo.** A coleção 719 (HRSN/UNIVASF) vinha sem sigla, e cerca de 14 mil eventos dela pareciam novos. A checagem das coleções com 1.000 ou mais eventos novos (§9.6) não achou outro caso igual, mas a checagem não cobre as coleções menores.
+4. **Pontos massivos** precisam de revisão manual sempre que o speciesLink for baixado de novo: coordenadas novas com 1.000 ou mais registros aparecem sem classificação.
+
+### D9. Escopo das análises: plantas terrestres; diagnóstico sobre ocorrências (24/12/2026)
+
+**Decisão:**
+1. **Algas ficam na base como registros, mas saem das análises** de viés, completude e riqueza, nas duas fontes. Na base integrada, a coluna `grupo_ffb` vem da FFB e `em_analise` = FALSE para `grupo_ffb` = Algas. Entram nas análises: angiospermas, gimnospermas, samambaias e licófitas, briófitas.
+2. **O diagnóstico é sobre ocorrências, não sobre coleções.** Registros que não são espécimes de herbário ficam: inventários do SinBiota (FAPESP), observações derivadas do HbVirtFlBras, MachineObservation (FMM) e, no GBIF, as observações (iNaturalist sem coordenada oculta e outras). A coluna `tipo_evidencia` identifica cada tipo.
+
+Efeito: saem das análises 51.801 eventos do GBIF e 8.560 do speciesLink (algas). Ficam em análise 3.780.905 eventos do GBIF e 217.820 do speciesLink. Na grade (só nativas): 1.659 hexágonos sem registro no GBIF ganham dados, 395 passam a suficientes, e 562 espécies nativas só aparecem no speciesLink (eram 1.270 com as algas), 28 delas ameaçadas (20 EN, 4 CR, 4 VU). Script: `scripts/integrar_ocorrencias_flora.py` (novo argumento: a lista de nomes aceitos da FFB).
+
+**Natureza:** reversível. As algas continuam na base; basta mudar `GRUPOS_FORA_DA_ANALISE` no script.
+
+Teste crítico:
+
+1. **Ocorrência sem número de coleta é deduplicada pior.** SinBiota e FMM só casam com o GBIF pela chave 4 (coordenada + ano + nome). Se um inventário do SinBiota tem vouchers num herbário que publica no GBIF com coordenada um pouco diferente, o mesmo evento entra duas vezes. Isso infla o esforço justamente onde o SinBiota se concentra (SP, 24 mil eventos). Teste possível: comparar, no SP, hexágonos com e sem SinBiota quanto ao número de espécies por evento.
+2. **Observações históricas derivadas repetem espécimes.** O HbVirtFlBras (1825–1840) reproduz coletas históricas de herbários europeus, que podem estar no GBIF com outra coordenada. O efeito fica restrito ao período histórico (D6), que já é tratado à parte.
+3. **Unidades de esforço diferentes.** Um inventário de parcela gera muitos eventos num ponto e numa data; uma coleta de herbário, poucos. Contar eventos mistura os dois. Para o diagnóstico de onde há informação, isso é aceitável; para riqueza padronizada por esforço, `tipo_evidencia` deve entrar como estrato ou covariável.
+4. **Registros fora da FFB.** Cianobactérias e outros grupos sem casamento com a FFB já ficam fora das métricas por `origem` = fora_da_ffb. Um nome de planta terrestre sem casamento com a FFB fica com `grupo_ffb` vazio e `em_analise` = TRUE, mas também fora das métricas de nativas.
 
 ## 4. Regras comuns de uso dos dados
 
@@ -234,7 +253,7 @@ Teste crítico:
 | Fauna: ameaçadas 2022 | `dados/lista_fauna_portaria_148_2022.csv` | `scripts/extrair_portaria_148_2022.py` |
 | Fauna: comparação | `dados/comparacao_fauna_148_2022_vs_2026.csv` | `scripts/comparar_listas_fauna.py` |
 | Ocorrências: speciesLink preparado (D8) | `specieslink_plantae_preparado.parquet` (todas as partes juntas) (fora do repositório, por tamanho) + `_resumo_uf.csv` | `scripts/baixar_specieslink.py` (roda no computador do Mario), `scripts/preparar_ocorrencias_specieslink.py` |
-| Ocorrências: base integrada GBIF + speciesLink (D8) | `ocorrencias_flora_integrada.parquet` (fora do repositório, por tamanho) + `_efeito_specieslink.json` | `scripts/integrar_ocorrencias_flora.py` |
+| Ocorrências: base integrada GBIF + speciesLink (D8, D9: colunas `grupo_ffb` e `em_analise`) | `ocorrencias_flora_integrada.parquet` (fora do repositório, por tamanho) + `_efeito_specieslink.json` | `scripts/integrar_ocorrencias_flora.py` |
 | Grade de análise (D5) | `dados/grade/hex_40k_albers.gpkg`, `.parquet`, `_parametros.json`, `_bordas_diagnostico.json` | `scripts/gerar_grade_hex_40k_albers.py`, depois `scripts/classificar_bordas_grade.py` (limites: IBGE `BR_Pais_2025.shp` e `datasets/geo-countries`, fora do repositório) |
 
 Reprodutibilidade: todos os CSVs podem ser regenerados a partir dos PDFs e do DwC-A, exceto a lista da funga, que é uma transcrição. Os hashes das fontes e as versões das ferramentas estão no cabeçalho de cada documento. Código, dados e KB estão versionados em git (repositório acima). **Regra de sincronia:** o GitHub é a fonte de verdade para `dados/`; KB e scripts existem nos dois lugares, e toda alteração deve ir para os dois.
@@ -253,7 +272,8 @@ Reprodutibilidade: todos os CSVs podem ser regenerados a partir dos PDFs e do Dw
 - [ ] D4: definir a deduplicação entre portais por provedor original antes de medir a complementaridade (GBIF agrega parte do speciesLink e todo o iNaturalist de grau de pesquisa).
 - [ ] D1 × GT: verificar se o GT tem acesso às categorias globais da IUCN, além dos polígonos.
 - [x] D6: coordenada reutilizada → variante A, fora do mapa, com a revisão manual prevalecendo (20/12/2026).
-- [ ] D8: conferir à mão uma amostra do casamento por evento; classificar os 11 pontos massivos da parte 4; decidir escopo taxonômico (algas) e o tratamento de SinBiota, HbVirtFlBras e FMM.
+- [ ] D8: conferir à mão uma amostra do casamento por evento; começar pelas coleções grandes que publicam nas duas redes.
+- [ ] D9: testar a duplicação de esforço do SinBiota no SP (espécies por evento em hexágonos com e sem SinBiota).
 - [x] Versionar dados e scripts em git → https://github.com/barroso2501/especies (14/12/2026).
 - [ ] Adicionar ao repositório um arquivo de licença e a atribuição das fontes, porque a Flora e Funga do Brasil exige atribuição (CC BY 4.0).
 

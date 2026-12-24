@@ -1,14 +1,18 @@
 {
-  "hexagonos_nas_ufs_do_sl": 17481,
-  "hex_com_eventos_novos": 8316,
-  "hex_sem_gbif_que_ganham": 1697,
-  "hex_passam_a_suficiente": 412,
-  "eventos_nativas_gbif": 2884018,
-  "eventos_nativas_sl": 149889,
-  "pares_hex_especie_novos": 63739,
-  "especies_nativas_sem_nenhum_evento_no_gbif": 1288,
+  "hexagonos_nas_ufs_do_sl": 16704,
+  "hex_com_eventos_novos": 8143,
+  "hex_sem_gbif_que_ganham": 1659,
+  "hex_passam_a_suficiente": 395,
+  "eventos_nativas_gbif": 2840042,
+  "eventos_nativas_sl": 140835,
+  "pares_hex_especie_novos": 59970,
+  "especies_nativas_sem_nenhum_evento_no_gbif": 562,
   "eventos_por_fonte": {
-    "GBIF": 3835001,
-    "speciesLink": 228273
+    "GBIF": 3832706,
+    "speciesLink": 226380
+  },
+  "eventos_em_analise_por_fonte": {
+    "GBIF": 3780905,
+    "speciesLink": 217820
   }
 }
