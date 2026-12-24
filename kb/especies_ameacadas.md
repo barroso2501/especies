@@ -195,8 +195,9 @@ Teste crítico:
 
 1. **Erros de casamento nos dois sentidos.** Grafias muito diferentes do coletor escapam e inflam o "novo". Sobrenomes comuns com número baixo podem casar por acaso e esconder registros novos. Não há conjunto de referência para medir as duas taxas. Uma amostra conferida à mão (cerca de 100 casos por UF) daria a ordem de grandeza.
 2. **O GBIF tem precedência sem critério de qualidade.** Quando o evento existe nas duas bases, fica a versão do GBIF, mesmo que a do speciesLink tenha coordenada melhor. Para o diagnóstico na grade, o efeito deve ser pequeno, mas não foi medido.
-3. **Cobertura parcial.** Até 23/12/2026, o speciesLink entra só para AC, AL, AM, AP, BA, CE e DF. Qualquer mapa nacional feito com a base integrada mistura UFs com e sem speciesLink, e isso precisa aparecer no produto até todas as UFs entrarem.
-4. **Pontos massivos próprios do speciesLink** que não coincidem com os 256 pontos revisados no GBIF ficam só marcados, sem classificação.
+3. **Cobertura completa desde 24/12/2026:** as 27 UFs, em quatro partes. O speciesLink acrescenta 228.273 eventos aos 3.835.001 do GBIF (12,5% dos eventos utilizáveis do speciesLink). O acréscimo ainda inclui algas e registros que não são espécimes (inventários do SinBiota, observações históricas derivadas, MachineObservation), à espera de decisão; ver `kb/ocorrencias/specieslink_api.md` §9.6.
+5. **Falhas de metadado de coleção inflam o acréscimo.** A coleção 719 do speciesLink (HRSN/UNIVASF) vinha sem sigla de instituição, e cerca de 14 mil eventos dela pareciam novos. Corrigido com um mapeamento `collectionid` → sigla no script; o acréscimo das 20 UFs caiu de 12,2% para 11,1%. Outras coleções podem ter o mesmo problema: um acréscimo alto concentrado numa coleção com 0% de casamento deve ser checado antes de ser lido como conteúdo exclusivo. Ver `kb/ocorrencias/specieslink_api.md` §9.5. Qualquer mapa nacional feito com a base integrada mistura UFs com e sem speciesLink, e isso precisa aparecer no produto até todas as UFs entrarem.
+4. **Pontos massivos próprios do speciesLink** que não coincidem com os 256 pontos revisados no GBIF precisam de revisão manual a cada parte nova. Com as partes 1 e 2, eram 9 pontos com registros no filtro. Revisados em 24/12/2026 (2 sede ou cidade, 1 grosseiro, 6 sítio real) e aplicados; detalhe em `kb/ocorrencias/specieslink_api.md` §9.3. A mesma revisão vale para o GBIF, que lê agora `pontos_massivos_revisados_todos.csv` (GBIF + speciesLink): uma coordenada classificada vale para qualquer fonte. Planilha "Revisão dos pontos massivos — speciesLink flora" (https://claude.ai/artifact/PBGNjcNnAKuaoNV6o4pgZi).
 
 ## 4. Regras comuns de uso dos dados
 
@@ -232,7 +233,7 @@ Teste crítico:
 | Fauna: ameaçadas vigentes | `dados/lista_fauna_ameacada_2026.csv` | `scripts/extrair_listas_fauna_2026.py` |
 | Fauna: ameaçadas 2022 | `dados/lista_fauna_portaria_148_2022.csv` | `scripts/extrair_portaria_148_2022.py` |
 | Fauna: comparação | `dados/comparacao_fauna_148_2022_vs_2026.csv` | `scripts/comparar_listas_fauna.py` |
-| Ocorrências: speciesLink preparado (D8) | `dados/ocorrencias/specieslink/specieslink_plantae_part1_preparado.parquet` (fora do repositório, por tamanho) + `_resumo_uf.csv` | `scripts/baixar_specieslink.py` (roda no computador do Mario), `scripts/preparar_ocorrencias_specieslink.py` |
+| Ocorrências: speciesLink preparado (D8) | `specieslink_plantae_preparado.parquet` (todas as partes juntas) (fora do repositório, por tamanho) + `_resumo_uf.csv` | `scripts/baixar_specieslink.py` (roda no computador do Mario), `scripts/preparar_ocorrencias_specieslink.py` |
 | Ocorrências: base integrada GBIF + speciesLink (D8) | `ocorrencias_flora_integrada.parquet` (fora do repositório, por tamanho) + `_efeito_specieslink.json` | `scripts/integrar_ocorrencias_flora.py` |
 | Grade de análise (D5) | `dados/grade/hex_40k_albers.gpkg`, `.parquet`, `_parametros.json`, `_bordas_diagnostico.json` | `scripts/gerar_grade_hex_40k_albers.py`, depois `scripts/classificar_bordas_grade.py` (limites: IBGE `BR_Pais_2025.shp` e `datasets/geo-countries`, fora do repositório) |
 
@@ -252,7 +253,7 @@ Reprodutibilidade: todos os CSVs podem ser regenerados a partir dos PDFs e do Dw
 - [ ] D4: definir a deduplicação entre portais por provedor original antes de medir a complementaridade (GBIF agrega parte do speciesLink e todo o iNaturalist de grau de pesquisa).
 - [ ] D1 × GT: verificar se o GT tem acesso às categorias globais da IUCN, além dos polígonos.
 - [x] D6: coordenada reutilizada → variante A, fora do mapa, com a revisão manual prevalecendo (20/12/2026).
-- [ ] D8: incluir as demais UFs do speciesLink e regerar a base integrada; conferir à mão uma amostra do casamento por evento.
+- [ ] D8: conferir à mão uma amostra do casamento por evento; classificar os 11 pontos massivos da parte 4; decidir escopo taxonômico (algas) e o tratamento de SinBiota, HbVirtFlBras e FMM.
 - [x] Versionar dados e scripts em git → https://github.com/barroso2501/especies (14/12/2026).
 - [ ] Adicionar ao repositório um arquivo de licença e a atribuição das fontes, porque a Flora e Funga do Brasil exige atribuição (CC BY 4.0).
 

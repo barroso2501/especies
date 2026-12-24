@@ -1,0 +1,12 @@
+lat_txt,lon_txt,municipio,uf,n_registros,n_no_filtro,sugestao,localidade,colecao_principal,link_mapa
+-29.816667,-51.15,Sapucaia do Sul,RS,2003,2002.0,projeto ou inventário pontual,"Rio dos Sinos, Parque Zoológico",MCN-FZBRS / HAS-Algae-Cyanobacteria,https://www.openstreetmap.org/?mlat=-29.816667&mlon=-51.15#map=14/-29.816667/-51.15
+1.28,-61.0,Caracaraí,RR,1863,1863.0,verificar,Parque Nacional do Viruá,INPA / INPA,https://www.openstreetmap.org/?mlat=1.28&mlon=-61.0#map=14/1.28/-61.0
+-30.067222,-51.021667,Viamão,RS,1756,1756.0,projeto ou inventário pontual,Lagoa Represa de Tarumã,MCN-FZBRS / HAS-Algae-Cyanobacteria,https://www.openstreetmap.org/?mlat=-30.067222&mlon=-51.021667#map=14/-30.067222/-51.021667
+-29.755,-57.0880556,Uruguaiana,RS,1619,1619.0,verificar,.,PUCRS / MPUC,https://www.openstreetmap.org/?mlat=-29.755&mlon=-57.0880556#map=14/-29.755/-57.0880556
+-30.1011667,-51.3280556,Guaíba,RS,1388,1388.0,verificar,.,PUCRS / MPUC,https://www.openstreetmap.org/?mlat=-30.1011667&mlon=-51.3280556#map=14/-30.1011667/-51.3280556
+-30.366667,-50.983333,Viamão,RS,1331,1331.0,projeto ou inventário pontual,"Parque Estadual de Itapuã, Lagoa Negra",MCN-FZBRS / HAS-Algae-Cyanobacteria,https://www.openstreetmap.org/?mlat=-30.366667&mlon=-50.983333#map=14/-30.366667/-50.983333
+-10.7083333,-48.4169445,Porto Nacional,TO,1126,1122.0,verificar,Reserva da FAB.,UFT / HTO,https://www.openstreetmap.org/?mlat=-10.7083333&mlon=-48.4169445#map=14/-10.7083333/-48.4169445
+-30.051692,-51.178068,Porto Alegre,RS,1001,1001.0,verificar,Jardim Botânico.,MCN-FZBRS / HAS-PLANTAS-FUNGOS,https://www.openstreetmap.org/?mlat=-30.051692&mlon=-51.178068#map=14/-30.051692/-51.178068
+3.366667,-61.333333,Amajari,RR,1416,129.0,verificar,"Ilha de Maracá, SEMA Estação.",FEMACT / MIRR,https://www.openstreetmap.org/?mlat=3.366667&mlon=-61.333333#map=14/3.366667/-61.333333
+-29.991667,-51.308334,Eldorado do Sul,RS,1127,31.0,verificar,Saco do Cabral,MCN-FZBRS / HAS-Algae-Cyanobacteria,https://www.openstreetmap.org/?mlat=-29.991667&mlon=-51.308334#map=14/-29.991667/-51.308334
+-28.2633333,-52.4069444,Passo Fundo,RS,2019,5.0,verificar,Campus I UPF.,UPF / RSPF,https://www.openstreetmap.org/?mlat=-28.2633333&mlon=-52.4069444#map=14/-28.2633333/-52.4069444

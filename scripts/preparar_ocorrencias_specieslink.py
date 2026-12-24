@@ -10,6 +10,9 @@ piloto GBIF (D4, D5, D6), e mede o que eles acrescentam ao GBIF:
     (2) sobrenome do coletor (antes da vírgula, ou última palavra) + número, com ano igual ou ausente;
     (3) instituição + dígitos do catálogo; (4) sem número de coleta: coordenada (3 casas) + ano + binômio.
     Motivo: o INPA publica no GBIF sem ano e com "Nome Sobrenome", e no speciesLink com "Sobrenome, N.".
+  - chave 3b: sigla da coleção + catálogo, para coleções publicadas no GBIF com outra sigla de instituição;
+  - registros sem institutionCode recebem a sigla pelo collectionid (COLECAO_POR_ID), para valer na chave 3;
+    caso do HRSN/UNIVASF (collectionid 719), corrigido em 24/12/2026.
 Nenhum registro é apagado: tudo vira coluna, e os filtros ficam para a análise.
 
 Uso:
@@ -44,6 +47,13 @@ TIPO_EVIDENCIA = {
 # por inferência a partir dos nomes; 'V' sem significado claro -> 'nao_padronizado'. [VERIFICAR com o CRIA]
 
 
+# Registros sem institutionCode, collectionCode e barcode: a coleção só vem no collectionid (props_extras).
+# Mapeamento collectionid -> sigla da instituição como publicada no GBIF, usado só na chave 3 (instituição + catálogo).
+# 719 = HRSN (UNIVASF): 19.160 de 32,5 mil registros casam com UNIVASF/HRSN no GBIF por catálogo + espécie
+# (verificado em 24/12/2026; o endpoint col/719/ não foi consultado). [VERIFICAR] na API.
+COLECAO_POR_ID = {"719": "UNIVASF"}
+
+
 # Sobrenome do coletor (primeiro coletor): texto antes da vírgula se houver ("Hopkins, M."), senão a última
 # palavra ("Mike Hopkins"). Em minúsculas e só letras.
 SOBRENOME = ("lower(regexp_replace(CASE WHEN strpos({col}, ',') > 0 THEN split_part({col}, ',', 1) "
@@ -64,6 +74,9 @@ def main(pasta, gbif_bruto, ffb_aceitos, ffb_sin, revisao, saida):
                                   filename=true, union_by_name=true)""")
     # 2. Tipos, período, binômio, chaves de evento
     mapa_tipo = " ".join(f"WHEN '{k}' THEN '{v}'" for k, v in TIPO_EVIDENCIA.items())
+    # Sigla da instituição para registros que só trazem o collectionid (ver COLECAO_POR_ID)
+    sigla_por_id = ("CASE colecao_id " + " ".join(f"WHEN '{k}' THEN '{v}'" for k, v in COLECAO_POR_ID.items())
+                    + " END")
     con.execute(f"""CREATE TABLE s2 AS SELECT
         row_number() OVER () AS id_sl, uf_arquivo, coord_classe,
         institutionCode, collectionCode, catalogNumber, barcode, basisOfRecord,
@@ -76,9 +89,12 @@ def main(pasta, gbif_bruto, ffb_aceitos, ffb_sin, revisao, saida):
         lower(regexp_extract(recordedBy, '([A-Za-zÀ-ÿ]+)')) AS coletor_1,
         regexp_replace(upper(recordNumber), '[^0-9A-Z]', '', 'g') AS numero_norm,
         {SOBRENOME.format(col='recordedBy')} AS sobrenome,
-        upper(regexp_replace(coalesce(institutionCode, ''), '[^0-9A-Za-z]', '', 'g')) AS inst_norm,
-        regexp_replace(coalesce(catalogNumber, ''), '[^0-9]', '', 'g') AS catalogo_dig
-      FROM s""")
+        upper(regexp_replace(coalesce(institutionCode, {sigla_por_id}, ''), '[^0-9A-Za-z]', '', 'g')) AS inst_norm,
+        regexp_replace(coalesce(catalogNumber, ''), '[^0-9]', '', 'g') AS catalogo_dig,
+        upper(regexp_replace(coalesce(collectionCode, ''), '[^0-9A-Za-z]', '', 'g')) AS col_norm,
+        colecao_id,
+        (institutionCode IS NULL AND {sigla_por_id} IS NOT NULL) AS inst_atribuida_por_id
+      FROM (SELECT *, json_extract_string(props_extras, '$.collectionid') AS colecao_id FROM s)""")
     con.execute("DROP TABLE s")
     con.execute(f"""ALTER TABLE s2 ADD COLUMN periodo VARCHAR;
         UPDATE s2 SET periodo = CASE WHEN ano IS NULL THEN 'sem_ano' WHEN ano <= {FIM_HISTORICO} THEN 'historico'
@@ -107,6 +123,11 @@ def main(pasta, gbif_bruto, ffb_aceitos, ffb_sin, revisao, saida):
     con.execute(f"""CREATE TABLE gcat AS SELECT DISTINCT upper(regexp_replace(coalesce(institutionCode, ''), '[^0-9A-Za-z]', '', 'g')) inst_norm,
                     regexp_replace(coalesce(catalogNumber, ''), '[^0-9]', '', 'g') catalogo_dig
                     FROM '{gbif_bruto}' WHERE catalogNumber IS NOT NULL""")
+    # chave 3b: sigla da coleção + dígitos do catálogo (a mesma coleção publicada com outra sigla de instituição,
+    # como RON, HSTM, HUENF e IAN; verificado em 24/12/2026)
+    con.execute(f"""CREATE TABLE gcol AS SELECT DISTINCT upper(regexp_replace(coalesce(collectionCode, ''), '[^0-9A-Za-z]', '', 'g')) col_norm,
+                    regexp_replace(coalesce(catalogNumber, ''), '[^0-9]', '', 'g') catalogo_dig
+                    FROM '{gbif_bruto}' WHERE catalogNumber IS NOT NULL AND collectionCode IS NOT NULL""")
     # chave 4 (registro sem número de coleta): coordenada (3 casas) + ano + binômio
     con.execute(f"""CREATE TABLE gev2 AS SELECT DISTINCT round(TRY_CAST(decimalLatitude AS DOUBLE), 3) la3,
                     round(TRY_CAST(decimalLongitude AS DOUBLE), 3) lo3, TRY_CAST(year AS INTEGER) ano, lower({binomio_sql('species')}) bin
@@ -147,9 +168,10 @@ def main(pasta, gbif_bruto, ffb_aceitos, ffb_sin, revisao, saida):
             (g1.numero_norm IS NOT NULL)  AS casa_coletor_numero_ano,
             (gs.numero_norm IS NOT NULL)  AS casa_sobrenome_numero,
             (gc.catalogo_dig IS NOT NULL) AS casa_instituicao_catalogo,
+            (gk.catalogo_dig IS NOT NULL) AS casa_colecao_catalogo,
             (g2.bin IS NOT NULL)          AS casa_coord_ano_nome,
             (g1.numero_norm IS NOT NULL OR gs.numero_norm IS NOT NULL OR gc.catalogo_dig IS NOT NULL
-             OR g2.bin IS NOT NULL)       AS evento_no_gbif
+             OR gk.catalogo_dig IS NOT NULL OR g2.bin IS NOT NULL) AS evento_no_gbif
         FROM s2
         JOIN hx USING (id_sl)
         LEFT JOIN pts USING (lat_txt, lon_txt)
@@ -164,6 +186,8 @@ def main(pasta, gbif_bruto, ffb_aceitos, ffb_sin, revisao, saida):
                          AND (gs.ano = s2.ano OR gs.ano IS NULL OR s2.ano IS NULL)
         LEFT JOIN gcat gc ON gc.inst_norm = s2.inst_norm AND gc.catalogo_dig = s2.catalogo_dig
                          AND s2.catalogo_dig <> '' AND s2.inst_norm <> ''
+        LEFT JOIN gcol gk ON gk.col_norm = s2.col_norm AND gk.catalogo_dig = s2.catalogo_dig
+                         AND s2.catalogo_dig <> '' AND length(s2.col_norm) >= 2
         LEFT JOIN gev2 g2 ON (s2.numero_norm IS NULL OR s2.numero_norm = '')
                          AND g2.la3 = round(s2.lat, 3) AND g2.lo3 = round(s2.lon, 3) AND g2.ano = s2.ano
                          AND g2.bin = lower(s2.binomio_sl)""")
