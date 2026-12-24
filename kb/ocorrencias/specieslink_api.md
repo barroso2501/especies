@@ -439,6 +439,24 @@ A CR é *Lavoisiera angustifolia* (3 eventos). As ameaçadas presentes só no sp
 - **Escopo taxonômico:** manter as algas nas análises de viés e riqueza ou restringir às plantas terrestres (angiospermas, gimnospermas, samambaias e licófitas, briófitas). Vale para as duas fontes.
 - **Tipo de evidência:** como tratar SinBiota (inventários), HbVirtFlBras (observações históricas derivadas) e FMM (MachineObservation sem coletor).
 
+## 9.7 Teste de duplicação do SinBiota no SP (24/12/2026)
+
+**Pergunta (D9, teste crítico, item 1):** os eventos do SinBiota, que não têm número de coleta e só casam com o GBIF pela chave 4, repetem eventos do GBIF? Script: `scripts/teste_duplicacao_sinbiota_sp.py`. Universo: hexágonos com coordenada consistente do speciesLink do SP (787 hexágonos), só nativas em análise. Referência: os outros eventos novos do speciesLink no SP que são espécimes.
+
+| Grupo | Eventos | GBIF com a mesma espécie e ano a < 100 m | a < 1 km | a < 5 km | Pares hexágono × espécie novos por evento | Espécie já presente no hexágono |
+|---|---|---|---|---|---|---|
+| SinBiota | 17.327 | 93,3% | 95,3% | 99,6% | 0,015 | 97,9% |
+| Outros espécimes do speciesLink (referência) | 5.977 | 69,7% | 79,8% | 95,4% | 0,443 | 44,6% |
+
+**Rarefação** (espécies esperadas em 50 e 100 eventos, nos mesmos hexágonos com e sem os eventos do SinBiota): com o SinBiota, a mediana fica 0,3 espécie abaixo a 50 eventos (155 hexágonos) e 0,9 abaixo a 100 eventos (136 hexágonos). Tirar o SinBiota não reduz as espécies por evento.
+
+**Leitura:**
+- Os três indícios apontam na mesma direção: o SinBiota soma esforço sem somar informação. A explicação mais provável é duplicação, porque a chave 4 exige a mesma coordenada em 3 casas decimais e o nome igual ao publicado, e sinônimos ou coordenadas ligeiramente diferentes escapam. A outra explicação possível, inventário de parcela que repete espécies comuns, não produziria 93% de coincidência no mesmo ano a menos de 100 m.
+- **Especificidade limitada:** a referência também tem 70% de coincidência a menos de 100 m. Parte disso pode ser duplicata que as chaves não pegaram, parte coleta repetida no mesmo sítio. O teste mede o excesso do SinBiota, não uma taxa absoluta de duplicação.
+- **Peso no SP:** o SinBiota está em 162 hexágonos, com mediana de 11% dos eventos do hexágono; é maioria em só 2.
+
+**Proposta em aberto:** chave 4 tolerante para registros sem número de coleta, em todas as fontes: mesmo nome aceito na FFB, mesmo ano e distância até 1 km. No SinBiota, isso tiraria cerca de 95% dos eventos e manteria os 261 pares hexágono × espécie novos. Ainda não aplicada.
+
 ## 10. Pendências para a próxima rodada
 
 - [x] Processar as 27 UFs do speciesLink e regerar a base integrada (D8), §9.2–§9.6.

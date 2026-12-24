@@ -213,7 +213,7 @@ Efeito: saem das análises 51.801 eventos do GBIF e 8.560 do speciesLink (algas)
 
 Teste crítico:
 
-1. **Ocorrência sem número de coleta é deduplicada pior.** SinBiota e FMM só casam com o GBIF pela chave 4 (coordenada + ano + nome). Se um inventário do SinBiota tem vouchers num herbário que publica no GBIF com coordenada um pouco diferente, o mesmo evento entra duas vezes. Isso infla o esforço justamente onde o SinBiota se concentra (SP, 24 mil eventos). Teste possível: comparar, no SP, hexágonos com e sem SinBiota quanto ao número de espécies por evento.
+1. **Ocorrência sem número de coleta é deduplicada pior.** SinBiota e FMM só casam com o GBIF pela chave 4 (coordenada + ano + nome). Se um inventário do SinBiota tem vouchers num herbário que publica no GBIF com coordenada um pouco diferente, o mesmo evento entra duas vezes. Isso infla o esforço justamente onde o SinBiota se concentra (SP, 24 mil eventos). **Resultado do teste (24/12/2026, `scripts/teste_duplicacao_sinbiota_sp.py`):** a duplicação é provável. 93% dos 17,3 mil eventos do SinBiota no SP têm no GBIF a mesma espécie, no mesmo ano, a menos de 100 m (referência, outros espécimes novos do speciesLink: 70%). O SinBiota acrescenta 0,015 par hexágono × espécie novo por evento (referência: 0,44), e em 98% dos casos a espécie já estava no hexágono. Com o número de eventos controlado por rarefação, tirar o SinBiota não reduz as espécies por evento; elas sobem um pouco. Conclusão: o SinBiota soma esforço sem somar informação. Ver `kb/ocorrencias/specieslink_api.md` §9.7. Proposta em aberto: tornar a chave 4 tolerante (mesma espécie aceita, mesmo ano, até 1 km) para registros sem número de coleta, em todas as fontes.
 2. **Observações históricas derivadas repetem espécimes.** O HbVirtFlBras (1825–1840) reproduz coletas históricas de herbários europeus, que podem estar no GBIF com outra coordenada. O efeito fica restrito ao período histórico (D6), que já é tratado à parte.
 3. **Unidades de esforço diferentes.** Um inventário de parcela gera muitos eventos num ponto e numa data; uma coleta de herbário, poucos. Contar eventos mistura os dois. Para o diagnóstico de onde há informação, isso é aceitável; para riqueza padronizada por esforço, `tipo_evidencia` deve entrar como estrato ou covariável.
 4. **Registros fora da FFB.** Cianobactérias e outros grupos sem casamento com a FFB já ficam fora das métricas por `origem` = fora_da_ffb. Um nome de planta terrestre sem casamento com a FFB fica com `grupo_ffb` vazio e `em_analise` = TRUE, mas também fora das métricas de nativas.
@@ -254,6 +254,7 @@ Teste crítico:
 | Fauna: comparação | `dados/comparacao_fauna_148_2022_vs_2026.csv` | `scripts/comparar_listas_fauna.py` |
 | Ocorrências: speciesLink preparado (D8) | `specieslink_plantae_preparado.parquet` (todas as partes juntas) (fora do repositório, por tamanho) + `_resumo_uf.csv` | `scripts/baixar_specieslink.py` (roda no computador do Mario), `scripts/preparar_ocorrencias_specieslink.py` |
 | Ocorrências: base integrada GBIF + speciesLink (D8, D9: colunas `grupo_ffb` e `em_analise`) | `ocorrencias_flora_integrada.parquet` (fora do repositório, por tamanho) + `_efeito_specieslink.json` | `scripts/integrar_ocorrencias_flora.py` |
+| Teste de duplicação do SinBiota no SP (D9) | `dados/ocorrencias/specieslink/teste_sinbiota_sp_*.csv` | `scripts/teste_duplicacao_sinbiota_sp.py` |
 | Grade de análise (D5) | `dados/grade/hex_40k_albers.gpkg`, `.parquet`, `_parametros.json`, `_bordas_diagnostico.json` | `scripts/gerar_grade_hex_40k_albers.py`, depois `scripts/classificar_bordas_grade.py` (limites: IBGE `BR_Pais_2025.shp` e `datasets/geo-countries`, fora do repositório) |
 
 Reprodutibilidade: todos os CSVs podem ser regenerados a partir dos PDFs e do DwC-A, exceto a lista da funga, que é uma transcrição. Os hashes das fontes e as versões das ferramentas estão no cabeçalho de cada documento. Código, dados e KB estão versionados em git (repositório acima). **Regra de sincronia:** o GitHub é a fonte de verdade para `dados/`; KB e scripts existem nos dois lugares, e toda alteração deve ir para os dois.
@@ -273,7 +274,8 @@ Reprodutibilidade: todos os CSVs podem ser regenerados a partir dos PDFs e do Dw
 - [ ] D1 × GT: verificar se o GT tem acesso às categorias globais da IUCN, além dos polígonos.
 - [x] D6: coordenada reutilizada → variante A, fora do mapa, com a revisão manual prevalecendo (20/12/2026).
 - [ ] D8: conferir à mão uma amostra do casamento por evento; começar pelas coleções grandes que publicam nas duas redes.
-- [ ] D9: testar a duplicação de esforço do SinBiota no SP (espécies por evento em hexágonos com e sem SinBiota).
+- [x] D9: teste de duplicação do SinBiota no SP feito (24/12/2026): duplicação provável.
+- [ ] D8/D9: decidir se a chave 4 passa a ser tolerante (mesma espécie aceita, mesmo ano, até 1 km) para registros sem número de coleta.
 - [x] Versionar dados e scripts em git → https://github.com/barroso2501/especies (14/12/2026).
 - [ ] Adicionar ao repositório um arquivo de licença e a atribuição das fontes, porque a Flora e Funga do Brasil exige atribuição (CC BY 4.0).
 

@@ -1,0 +1,9 @@
+N,tipo,count,median,mean
+50,com SinBiota: sem os eventos do SinBiota,155,45.6,44.3
+50,com SinBiota: só eventos do SinBiota,71,45.6,44.9
+50,com SinBiota: todos os eventos,155,44.8,43.4
+50,sem SinBiota,302,44.1,42.8
+100,com SinBiota: sem os eventos do SinBiota,136,84.9,82.5
+100,com SinBiota: só eventos do SinBiota,46,83.1,84.6
+100,com SinBiota: todos os eventos,136,82.3,80.6
+100,sem SinBiota,221,82.0,80.2
