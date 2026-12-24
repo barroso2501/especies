@@ -2,7 +2,7 @@
 titulo: Espécies brasileiras e espécies ameaçadas — visão geral da base de conhecimento
 projeto: Espécies Ameaçadas (integração de informações espaciais de espécies com o MapBiomas)
 escopo: conhecimento sobre espécies brasileiras (flora, funga e fauna), com destaque para as ameaçadas e sem excluir as não ameaçadas
-atualizado_em: 2026-12-14
+atualizado_em: 2026-12-19
 ---
 
 # Espécies brasileiras e espécies ameaçadas: visão geral
@@ -21,6 +21,10 @@ Documento de entrada da KB. Aqui ficam o que é comum a flora, funga e fauna: o 
 | | `kb/fauna/lista_148_2022_historico.md` | Lista anterior (148/2022), só para análises históricas |
 | Taxonomia | `kb/taxonomia/flora_e_funga_do_brasil.md` | Flora e Funga do Brasil: universo de espécies, nomes aceitos, sinônimos, atributos |
 | Ocorrências | `kb/ocorrencias/specieslink_api.md` | API do speciesLink: filtros, qualidade das coordenadas, integração com o MapBiomas |
+| | `kb/ocorrencias/inaturalist.md` | iNaturalist via GBIF: graus de qualidade, cultivadas, coordenadas ocultas, licenças, uso candidato |
+| | `kb/ocorrencias/ifn.md` | Inventário Florestal Nacional (SFB): coletas botânicas em malha sistemática, perfil e relação com o GBIF |
+| | `kb/ocorrencias/piloto_gbif_flora.md` | Piloto: flora do Brasil no GBIF (DOI 10.15468/dl.4qrtve) — proveniência, achados, cenário padrão, primeiro mapa de viés |
+| Grade | `kb/grade/grade_hex_40k_albers.md` | Grade hexagonal de 40.000 ha (Albers SIRGAS 2000): especificação, formatos, atribuição por fórmula, grade anterior |
 
 ## 2. Quadro normativo vigente (em 14/12/2026)
 
@@ -88,6 +92,112 @@ Teste crítico:
 
 A categoria de cada táxon é atribuída localmente, cruzando o nome (aceito ou via sinônimo) com os CSVs das portarias vigentes. Não se usa o filtro `redlist` do speciesLink. Para flora e funga, o cruzamento já está feito na tabela da FFB (colunas `ameacada`, `categoria_ameaca`, `ameaca_casamento`).
 
+### D4. Ocorrências pontuais: só registros sem coordenada oculta, para diagnóstico de viés (15/12/2026)
+
+**Contexto:** o GT de Biodiversidade do MapBiomas já acordou frentes que usam os **polígonos de distribuição da IUCN**: uso do solo nas áreas de distribuição e sobreposição para hotspots. Usa a IUCN porque é o único conjunto de polígonos disponível. No Brasil só existem pontos para as ameaçadas, e não há como transformá-los em polígonos: isso exigiria avaliação de especialista, que o GT não tem capacidade de fazer agora. Este projeto organiza as ocorrências pontuais (speciesLink, GBIF, iNaturalist) num exercício exploratório.
+
+**Decisão:**
+1. Usar apenas registros **sem coordenada oculta**.
+2. O objetivo é **explorar o viés dos registros**: onde estão, de que fonte e de que tipo de evidência, e como as fontes se complementam. O resultado é a detecção em escala regional, sem inferência de distribuição, sem cruzamento por pixel com o MapBiomas e sem conversão de pontos em polígonos.
+
+**Natureza:** reversível.
+
+Teste crítico:
+
+1. **A exclusão não é aleatória.** A ocultação recai sobre táxons sensíveis à divulgação do local. O diagnóstico vai subestimar a informação existente sobre ameaçadas visadas por coleta ilegal. Plausível, não verificado: orquídeas, cactos, bromélias, aves de gaiola. **Mitigação barata:** contar por táxon os registros excluídos, sem localizá-los, e reportar essa contagem. A pergunta "de que táxons há informação" continua respondida, e a lacuna fica visível.
+2. **A regra deveria valer por incerteza, não por fonte.** O problema das ocultas é o mesmo das coordenadas `automatic` do speciesLink (centroide de município) e dos registros do GBIF com incerteza grande. **Recomendação, não decidida:** um critério único de incerteza máxima, compatível com a grade e aplicado a todas as fontes, com a ocultação como caso particular.
+3. **Identificar ocultas no GBIF ainda depende de verificação.** O candidato é `coordinateUncertaintyInMeters` acima de cerca de 20 km, junto com `informationWithheld` (`kb/ocorrencias/inaturalist.md`, §4.3). [VERIFICAR]
+4. **Um mapa de viés mostra esforço, não distribuição.** Célula sem registro não significa ausência da espécie. Os produtos precisam dizer isso explicitamente.
+5. **A grade não foi decidida.** Está em avaliação um hexágono de cerca de 40 mil ha (400 km²). Com as ocultas excluídas, deixa de pesar a restrição da célula de 0,2°: a simulação indicou acerto de 40–43% no hexágono para registros ocultos (`scripts/simular_ocultacao_grade_hex.py`). Continua aberta a coerência com os hotspots baseados em polígonos da IUCN. A literatura recomenda grades mais grossas para mapas de distribuição de vertebrados de área ampla (Hurlbert & Jetz 2007). Para endemismos restritos, isso pode não valer, e esta parte é extrapolação.
+6. **Inconsistência com a D1.** O GT vai usar os polígonos da IUCN, enquanto a D1 diz que a IUCN não está acessível. Separar "status de ameaça" (listas nacionais) de "polígonos de distribuição" (IUCN, via GT) e rever a D1 se o GT tiver acesso às categorias globais.
+
+### D5. Grade de análise: hexágonos de 40.000 ha em Albers SIRGAS 2000 (19/12/2026)
+
+**Decisão:**
+1. O diagnóstico de viés (D4) usa a grade hexagonal de **40.000 ha em projeção de área igual** (Albers, SIRGAS 2000), com limite do IBGE (`BR_Pais_2025`). A especificação, os formatos e a avaliação da grade anterior estão em `kb/grade/grade_hex_40k_albers.md`.
+2. O Atol das Rocas e o Arquipélago de São Pedro e São Paulo, que faltam no limite do IBGE, **ficam na grade com posição aproximada** (círculo de 3 km). A remoção será avaliada nas próximas etapas.
+3. Os registros são atribuídos à grade por fórmula (`ponto_para_hex`), com os mesmos parâmetros para todas as fontes.
+4. **Células de borda (19/12/2026):** cada célula tem as frações de terra no Brasil, de mar e de terra estrangeira, além do tipo (interior, costeira, fronteira, fronteira e costa, fora). Registros terrestres são normalizados pela terra no Brasil e registros marinhos pelo mar. Nas fronteiras secas, vale só a fração no território nacional. As células com menos de 25% de terra (ou de mar) ficam marcadas e fora dos mapas de densidade, sem serem descartadas. Detalhes em `kb/grade/grade_hex_40k_albers.md`, §1.1.
+
+**Natureza:** reversível. Os parâmetros ficam congelados enquanto a grade estiver em uso, porque mudá-los muda todos os IDs.
+
+Teste crítico:
+
+1. **A grade anterior foi descartada por um motivo medido.** Ela foi feita em coordenadas geográficas, e a área real variava de 48.900 a 58.600 ha (cerca de 17%) com a latitude. Isso confundiria contagens e riqueza com o gradiente latitudinal.
+2. **Compatibilidade com o GT não garantida.** Os hotspots com polígonos da IUCN podem pedir uma grade mais grossa (Hurlbert & Jetz 2007, para vertebrados de área ampla). Se o GT adotar outra grade, os resultados das duas frentes não se comparam célula a célula. Mitigação possível: agregar os hexágonos de 40 mil ha para uma resolução mais grossa. Os hexágonos não se aninham de forma exata, então a agregação teria erro de borda.
+3. **Ilhas aproximadas.** O círculo de 3 km não tem forma real. Na escala de 40 mil ha, a atribuição de registros não muda. O `frac_brasil` dessas células, porém, reflete o círculo, não a ilha. Em métricas normalizadas por área terrestre, essas células ficam com densidade imprecisa.
+4. **Células de borda e costa: resolvido em parte pelo item 4 da decisão.** O denominador fica certo para cada tipo de registro. Continuam abertos dois pontos. (a) Falta classificar cada registro como terrestre ou marinho: pela posição, um registro terrestre com coordenada imprecisa cai no mar; pelo hábitat, falta atributo para boa parte da fauna. (b) Células com pouca área seguem instáveis: o limiar de 25% e o uso da área como termo de ajuste contornam o problema, mas não o eliminam. Há ainda uma fonte de inconsistência: as águas interiores seguem o polígono do IBGE, que trata a Baía de Guanabara como mar e a Baía de Todos os Santos e a Lagoa dos Patos como terra.
+5. **40.000 ha serve para pontos com coordenada precisa, não para coordenadas de baixa precisão.** Registros com incerteza da ordem de 10 km ou mais caem em hexágonos vizinhos com frequência (a simulação com ocultas a 0,2° deu 40–43% de acerto). Isso reforça a recomendação da D4 de um critério único de incerteza máxima.
+
+### D6. Períodos dos registros de ocorrência (19/12/2026)
+
+**Decisão:** todo registro recebe um período pelo ano de coleta.
+
+| Período | Anos | Por quê |
+|---|---|---|
+| `historico` | até 1940 | 1940 como marco aproximado da biogeografia moderna no Brasil |
+| `pre_gps` | 1941–1988 | coleta sem GPS; coordenada atribuída depois, pela localidade |
+| `transicao` | 1989–1999 | GPS disponível, com sinal civil degradado de propósito |
+| `gps` | 2000 em diante | sinal sem degradação proposital |
+| `sem_ano` | — | ano ausente |
+
+"Era GPS" quer dizer que a tecnologia estava disponível sem degradação, não que foi usada, nem que foi usada corretamente.
+
+**Natureza:** reversível. Os limites ficam em parâmetros do script (`scripts/preparar_ocorrencias_gbif.py`).
+
+**Coordenada reutilizada no tempo (decidido em 20/12/2026): variante A + opção 1.**
+- Quando a mesma coordenada exata tem registro de até 1940 e registro de 2000 em diante, todos os registros daquela coordenada saem do mapa de viés.
+- Eles vão para uma camada à parte de "localização incerta", contada por táxon.
+- A revisão manual dos pontos massivos prevalece sobre a regra: um ponto classificado como "sítio real" ou "projeto pontual" fica no mapa.
+
+As duas variantes avaliadas, em eventos únicos do piloto GBIF:
+
+| Variante | Critério | Coordenadas | Eventos | Dos quais na era GPS |
+|---|---|---|---|---|
+| A | registro histórico (≤ 1940) **e** da era GPS (≥ 2000) na mesma coordenada | 1.059 | 264.777 (6,3%) | 47.194 |
+| B | amplitude de 50 anos ou mais na mesma coordenada | 3.411 | 447.643 (10,7%) | 91.039 |
+
+Teste crítico:
+
+1. **O limite de 1940 tem outra natureza que os demais.** Ele marca contexto biogeográfico e histórico, enquanto 1989 e 2000 marcam precisão de georreferenciamento. As duas leituras convivem, mas um revisor pode perguntar por que 1940 e não outro ano. A justificativa precisa estar escrita nos produtos.
+2. **Os períodos não batem com a série do MapBiomas, que começa em 1985.** Registros de 1985–1988 ficam em `pre_gps` e se sobrepõem à série. Para um cruzamento futuro com uso do solo, a separação útil é antes e depois de 1985. Isso é recorte de análise, não de período.
+3. **Ano de coleta ≠ ano do georreferenciamento.** Um espécime de 1960 pode ter sido georreferenciado em 2015 por GPS no local descrito, e um de 2005 pode ter coordenada tirada de mapa. O período é um indicador indireto de precisão, não uma medida dela.
+4. **A variante A pega o caso mais claro** (localidade histórica reusada por coletas recentes). Dois terços dos seus eventos estão em pontos massivos, o que confirma a hipótese e pode reduzir a revisão manual. A variante B pega também casos de 1950–2000, mais ambíguos.
+
+### D7. IFN como fonte própria (20/12/2026)
+
+**Decisão:** o Inventário Florestal Nacional (SFB) entra no projeto como **fonte própria**, separada do GBIF e do speciesLink, numa camada de amostragem sistemática. Detalhes em `kb/ocorrencias/ifn.md`.
+
+**Natureza:** reversível.
+
+Teste crítico:
+
+1. **O desenho amostral é outro.** O IFN usa uma malha sistemática de cerca de 20 km, enquanto as outras fontes são oportunistas. Somar os registros num só mapa de viés misturaria esforço planejado com esforço oportunista. Por isso fica em camada própria.
+2. **Os dados não são lista completa.** As coletas cobrem só 7,5% dos fustes medidos, e nos microdados o nome é de campo. Riqueza e completude com o IFN dependem da propagação da identificação dentro do conglomerado, ainda não testada.
+3. **A cobertura é desigual.** MG e SC têm poucos conglomerados, faltam o DAP ≥ 10 de SE e o DAP 5 de PE, e o Pantanal não aparece. O IFN não é amostra nacional uniforme.
+4. **Há sobreposição com o GBIF.** Pelo menos 18% das coletas já estão no GBIF via herbários. Ao combinar as fontes em uma métrica, deduplicar por coletor + número + ano.
+
+### D8. Base integrada de ocorrências oportunistas: GBIF + acréscimo do speciesLink (23/12/2026)
+
+**Decisão:** a base de ocorrências de flora (`ocorrencias_flora_integrada.parquet`) junta os eventos de coleta únicos do **GBIF**, no cenário padrão (D4–D6), e **só os eventos do speciesLink que não estão no GBIF**. Os dois passam pelos mesmos filtros: o speciesLink perde também as coordenadas atribuídas pelo município e as suspeitas. O IFN fica fora, como fonte própria (D7). Scripts: `scripts/preparar_ocorrencias_specieslink.py` e `scripts/integrar_ocorrencias_flora.py`.
+
+**Sobreposição medida por evento, com quatro chaves (basta uma):**
+1. primeira palavra do coletor + número + ano;
+2. sobrenome do coletor + número;
+3. instituição + número de catálogo;
+4. sem número de coleta: coordenada + ano + nome.
+
+O casamento só por catálogo ou só pela primeira chave subestima a sobreposição. O INPA, por exemplo, publica no GBIF sem ano e com o nome do coletor em outra ordem.
+
+**Natureza:** reversível. A base é regerada a cada parte nova do speciesLink.
+
+Teste crítico:
+
+1. **Erros de casamento nos dois sentidos.** Grafias muito diferentes do coletor escapam e inflam o "novo". Sobrenomes comuns com número baixo podem casar por acaso e esconder registros novos. Não há conjunto de referência para medir as duas taxas. Uma amostra conferida à mão (cerca de 100 casos por UF) daria a ordem de grandeza.
+2. **O GBIF tem precedência sem critério de qualidade.** Quando o evento existe nas duas bases, fica a versão do GBIF, mesmo que a do speciesLink tenha coordenada melhor. Para o diagnóstico na grade, o efeito deve ser pequeno, mas não foi medido.
+3. **Cobertura parcial.** Até 23/12/2026, o speciesLink entra só para AC, AL, AM, AP, BA, CE e DF. Qualquer mapa nacional feito com a base integrada mistura UFs com e sem speciesLink, e isso precisa aparecer no produto até todas as UFs entrarem.
+4. **Pontos massivos próprios do speciesLink** que não coincidem com os 256 pontos revisados no GBIF ficam só marcados, sem classificação.
+
 ## 4. Regras comuns de uso dos dados
 
 1. **Lista vigente para status atual; 148/2022 só para histórico.** Para análises antes e depois, use a coluna `tipo_mudanca` dos CSVs de comparação.
@@ -108,6 +218,8 @@ A categoria de cada táxon é atribuída localmente, cruzando o nome (aceito ou 
 
 ## 5. Mapa de dados e scripts
 
+**Onde ficam os arquivos (desde 14/12/2026):** o Project guarda só a KB (`kb/`) e os scripts (`scripts/`). Os CSVs (`dados/`) foram retirados do Project por falta de espaço. Eles estão no repositório **https://github.com/barroso2501/especies** (público, branch `main`; primeiro commit com o pacote de 14/12/2026), que também tem `kb/` e `scripts/`. Todos, exceto a transcrição da funga, podem ser regenerados pelos scripts a partir das fontes primárias.
+
 | Grupo | Arquivo de dados | Script que o gera |
 |---|---|---|
 | Flora: ameaçadas vigentes | `dados/lista_flora_ameacada_portaria_1783_2026.csv` | `scripts/extrair_lista_flora.py` |
@@ -120,15 +232,29 @@ A categoria de cada táxon é atribuída localmente, cruzando o nome (aceito ou 
 | Fauna: ameaçadas vigentes | `dados/lista_fauna_ameacada_2026.csv` | `scripts/extrair_listas_fauna_2026.py` |
 | Fauna: ameaçadas 2022 | `dados/lista_fauna_portaria_148_2022.csv` | `scripts/extrair_portaria_148_2022.py` |
 | Fauna: comparação | `dados/comparacao_fauna_148_2022_vs_2026.csv` | `scripts/comparar_listas_fauna.py` |
+| Ocorrências: speciesLink preparado (D8) | `dados/ocorrencias/specieslink/specieslink_plantae_part1_preparado.parquet` (fora do repositório, por tamanho) + `_resumo_uf.csv` | `scripts/baixar_specieslink.py` (roda no computador do Mario), `scripts/preparar_ocorrencias_specieslink.py` |
+| Ocorrências: base integrada GBIF + speciesLink (D8) | `ocorrencias_flora_integrada.parquet` (fora do repositório, por tamanho) + `_efeito_specieslink.json` | `scripts/integrar_ocorrencias_flora.py` |
+| Grade de análise (D5) | `dados/grade/hex_40k_albers.gpkg`, `.parquet`, `_parametros.json`, `_bordas_diagnostico.json` | `scripts/gerar_grade_hex_40k_albers.py`, depois `scripts/classificar_bordas_grade.py` (limites: IBGE `BR_Pais_2025.shp` e `datasets/geo-countries`, fora do repositório) |
 
-Reprodutibilidade: todos os CSVs podem ser regenerados a partir dos PDFs e do DwC-A, exceto a lista da funga, que é uma transcrição. Os hashes das fontes e as versões das ferramentas estão no cabeçalho de cada documento. **Falta versionar em git.**
+Reprodutibilidade: todos os CSVs podem ser regenerados a partir dos PDFs e do DwC-A, exceto a lista da funga, que é uma transcrição. Os hashes das fontes e as versões das ferramentas estão no cabeçalho de cada documento. Código, dados e KB estão versionados em git (repositório acima). **Regra de sincronia:** o GitHub é a fonte de verdade para `dados/`; KB e scripts existem nos dois lugares, e toda alteração deve ir para os dois.
 
 ## 6. Pendências do projeto
 
 **Comuns**
 - [ ] Obter o universo de **espécies avaliadas** (CNCFlora e SALVE, com LC, NT e DD) para comparações entre ameaçadas e não ameaçadas (D1, item 1).
 - [ ] Testar se o speciesLink já atualizou o filtro `redlist` (hoje, presumido 148/2022).
-- [ ] Versionar dados e scripts em git.
+- [ ] iNaturalist: rodar o download de teste do GBIF (fração oculta, urbana e acima de espécie, por espécie ameaçada) antes de decidir o uso (`kb/ocorrencias/inaturalist.md`, §12).
+- [x] D4: grade de análise definida → D5 (19/12/2026).
+- [ ] D4: definir o critério único de incerteza máxima para todas as fontes (com a grade de 40 mil ha, um limiar da ordem de poucos km).
+- [ ] D5: avaliar se as ilhas acrescentadas (Rocas, São Pedro e São Paulo) permanecem; verificar a compatibilidade com a grade do GT.
+- [ ] D5: classificar cada registro como terrestre ou marinho (pré-requisito da regra de bordas).
+- [x] D5: normalização das células de borda e costa → D5, item 4 (19/12/2026).
+- [ ] D4: definir a deduplicação entre portais por provedor original antes de medir a complementaridade (GBIF agrega parte do speciesLink e todo o iNaturalist de grau de pesquisa).
+- [ ] D1 × GT: verificar se o GT tem acesso às categorias globais da IUCN, além dos polígonos.
+- [x] D6: coordenada reutilizada → variante A, fora do mapa, com a revisão manual prevalecendo (20/12/2026).
+- [ ] D8: incluir as demais UFs do speciesLink e regerar a base integrada; conferir à mão uma amostra do casamento por evento.
+- [x] Versionar dados e scripts em git → https://github.com/barroso2501/especies (14/12/2026).
+- [ ] Adicionar ao repositório um arquivo de licença e a atribuição das fontes, porque a Flora e Funga do Brasil exige atribuição (CC BY 4.0).
 
 **Flora**
 - [ ] Verificar no CNCFlora as 61 saídas que a FFB indica como reais, entre elas *Ocotea porosa*, *O. odorifera* e *O. catharinensis*.

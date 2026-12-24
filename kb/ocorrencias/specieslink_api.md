@@ -10,7 +10,7 @@ fontes_complementares:
   - https://cria.org.br/docs/bigcria/big_202601.pdf
   - Canhos et al. 2022, Biota Neotropica 22, doi:10.1590/1676-0611-BN-2022-1394
 consultado_em: 2026-12-14
-atualizado_em: 2026-12-14 (nota sobre Portaria 1.783/2026 em §7.3)
+atualizado_em: 2026-12-22 (download por script e piloto do DF em §9.1)
 status: rascunho inicial — documentação lida via extração automática; itens marcados [VERIFICAR] precisam de checagem direta
 ---
 
@@ -162,11 +162,81 @@ search?groupby=geohash&precision=300&bbox=-71.11992+-9.35051+-49.29183+2.56214&a
 
 Observações: (a) múltiplos valores em `redlist` com vírgula é suposição baseada no comportamento de outros filtros [VERIFICAR]; (b) o exemplo da documentação `yearcolledted` parece erro de digitação de `yearcollected`.
 
+## 9.1 Download e piloto do DF (22/12/2026)
+
+**Script:** `scripts/baixar_specieslink.py`. Roda no computador do Mario, porque o ambiente do Claude não alcança o speciesLink. Filtros: `kingdom=Plantae`, `country=Brazil`, por UF e por classe de coordenada (`consistent`, `suspect`, `automatic`).
+
+**Comportamento da API observado:**
+- As **coordenadas vêm na geometria** do GeoJSON, não nas propriedades.
+- Os nomes das propriedades vêm **em minúsculas** (`catalognumber`, `institutioncode`).
+- As propriedades fora do conjunto esperado aparecem como `collectionid`, `verbatimlatitude`, `verbatimlongitude`, `occurrenceremarks`, elevação, `preparationtype` e outras. O script as guarda na coluna `props_extras`.
+- **Contagens de UFs grandes são lentas ou caem:** AM levou 8 minutos e BA ficou mais de uma hora até o servidor derrubar a conexão. O script baixa sem depender da contagem.
+- As três classes de coordenada somam exatamente o total de `coordinates=yes`. Verificado em AC, AL, AM e AP.
+- A primeira versão do script perdia coordenadas e campos. Arquivos baixados antes de 22/12/2026, 16:09, devem ser descartados.
+
+**DF (208.061 registros):**
+
+| Classe | Registros | No retângulo do DF | Coordenadas distintas |
+|---|---|---|---|
+| consistent | 149.696 | 99,8% | 16.241 |
+| suspect | 20.023 | 64,0% | 4.021 |
+| automatic | 38.342 | 100% | **1** (todas no mesmo ponto) |
+
+- Campos preenchidos: instituição 97,5%, catálogo 95%, nome científico 99,5%, coletor 98%, número 97,4%, ano 98,8% (de 1814 a 2026).
+- `basisOfRecord` não é padronizado: além dos valores DwC aparecem `S`, `V`, `Amost`, `Extra`, `Carpo`. Normalizar antes de usar.
+- País escrito de quatro jeitos ("Brasil", "Brazil", "BR", "BRASIL").
+- 27.321 repetições de instituição + coleção + catálogo.
+
+**Sobreposição com o GBIF (DF):**
+- Por **instituição + número de catálogo**, só 47,8% aparecem no GBIF. Esse valor subestima a sobreposição: IBGE e Cenargen dão 0%, porque os números de catálogo ou as siglas (CEN no GBIF) diferem.
+- Por **evento de coleta** (primeira palavra do coletor + número + ano, contra o GBIF do Brasil inteiro): **91,7%** dos registros `consistent` já estão no GBIF, e 92,5% dos `suspect`. Nos `automatic`, só 31%.
+- **Ganho real do speciesLink no DF:** cerca de 11 mil eventos novos com coordenada consistente, contra cerca de 19 mil novos com coordenada só de município, que não servem para a grade. Por coleção, o ganho se concentra no Cenargen/CEN (39% dos eventos no GBIF) e no IBt (62%).
+- **Leitura, a confirmar em outras UFs:** o conteúdo exclusivo do speciesLink é, em boa parte, de registros sem coordenada própria. Para o diagnóstico na grade, o acréscimo no DF é de cerca de 8% em eventos. O DF tem herbários fortes que publicam nos dois sistemas, então não deve representar UFs com coleções pequenas e regionais.
+
+## 9.2 Parte 1: AC, AL, AM, AP, BA, CE, DF (23/12/2026)
+
+**Arquivos:** `specieslink_plantae_part1.zip`, com 1.704.287 registros. Todos foram baixados com a versão corrigida do script. AC, AL, AM e AP batem exatamente com as contagens da API.
+
+**Preparação:** `scripts/preparar_ocorrencias_specieslink.py`, no mesmo padrão do GBIF.
+- Ficam fora do filtro `usar`: coordenada do município, coordenada suspeita, tipo excluído, uma casa decimal, ponto revisado como grosseiro ou sede, e coordenada reutilizada no tempo (D6-A).
+- O casamento com a FFB chega a cerca de 96% dos registros identificados até espécie. Os outros 15% do total estão só em gênero.
+
+| UF | Registros | No filtro | Eventos utilizáveis | Eventos ausentes do GBIF | % novos |
+|---|---|---|---|---|---|
+| AC | 73.488 | 25.798 | 20.665 | 2.669 | 12,9 |
+| AL | 80.338 | 17.989 | 14.871 | 534 | 3,6 |
+| AM | 337.650 | 165.324 | 118.286 | 34.463 | 29,1 |
+| AP | 38.753 | 18.391 | 13.048 | 1.303 | 10,0 |
+| BA | 859.176 | 422.231 | 268.921 | 17.020 | 6,3 |
+| CE | 106.821 | 38.749 | 28.784 | 5.939 | 20,6 |
+| DF | 208.061 | 111.113 | 84.669 | 8.616 | 10,2 |
+| **Total** | **1.704.287** | **799.595** | **549.244** | **70.544** | **12,8** |
+
+- **Por que mais da metade sai do filtro:** 25% dos registros têm coordenada do município e 20% coordenada suspeita (em AL, 59%). O conteúdo exclusivo do speciesLink está concentrado nesses registros sem coordenada própria.
+- **Onde está o ganho:** INPA (34 mil eventos novos, quase todo o ganho do AM), IBGE (11 mil), UnB, FMM, UFBA, UVA e IEPA. O INPA está no GBIF com cerca de 120 mil registros, mas o acervo no speciesLink é maior.
+- **Efeito do casamento reforçado** (quatro chaves, D8): a fração de eventos novos caiu de 23% para 12,8%. No AM, de 56% para 29%.
+
+**Efeito na grade** (hexágonos com coordenada consistente do speciesLink nessas UFs, só espécies nativas):
+
+| Medida | Valor |
+|---|---|
+| Hexágonos nessas UFs | 5.103 |
+| Com eventos novos | 2.546 |
+| Sem nenhum evento de nativa no GBIF, que passam a ter dados | 678 |
+| Passam de menos de 20 para 20 ou mais eventos | 147 |
+| Pares hexágono × espécie novos | 22.976 |
+| Espécies nativas sem nenhum evento utilizável no GBIF | 394 (8 ameaçadas, EN) |
+
 ## 10. Pendências para a próxima rodada
 
+- [ ] Processar as demais partes do speciesLink e regerar a base integrada (D8).
+- [ ] Conferir à mão uma amostra do casamento por evento (cerca de 100 casos por UF) para estimar os erros nos dois sentidos.
+- [ ] Classificar os pontos massivos próprios do speciesLink que não coincidem com os revisados no GBIF.
+- [ ] Verificar com o CRIA o significado dos `basisOfRecord` não padronizados (S, V, Amost, Extra, Carpo).
+- [x] Baixar UFs de perfis diferentes e medir a sobreposição → §9.2.
 - [ ] Obter apikey e fazer chamadas-teste para resolver todos os [VERIFICAR].
 - [ ] Confirmar coleção MapBiomas e anos disponíveis em `landuse_*` / `withlanduse`.
 - [ ] Identificar fonte e resolução das variáveis de `withbioclim`.
 - [ ] Confirmar qual versão da lista o filtro `redlist` usa (presumido: 148/2022).
 - [x] Status de ameaça: só as listas nacionais, atribuídas localmente (decisões D1 e D2 em `kb/especies_ameacadas.md`).
-- [ ] Comparar cobertura com GBIF (que já agrega parte do speciesLink) para evitar duplicação ao combinar fontes.
+- [x] Comparar cobertura com GBIF → §9.1 (DF, 22/12/2026); estender a outras UFs.
