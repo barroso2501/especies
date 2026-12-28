@@ -1,0 +1,286 @@
+﻿bioma_2025,cd_dominio,nm_dominio,cd_regiao,nm_regiao,tp_regiao,hexagonos,hex_regiao_75
+Amazônia,101,Floresta Densa da Amazônia Central,10101,Florestas da Depressão Parintins-Canumã,Área Nuclear,192,179
+Amazônia,101,Floresta Densa da Amazônia Central,10102,Florestas do Planalto Meridional da Bacia Sedimentar do Amazonas,Área Nuclear,49,30
+Amazônia,101,Floresta Densa da Amazônia Central,10103,Florestas do Planalto Setentrional da Bacia Sedimentar do Amazonas,Área Nuclear,43,31
+Amazônia,101,Floresta Densa da Amazônia Central,10104,Florestas dos Patamares de Manaus-Oriximiná,Área Nuclear,208,187
+Amazônia,101,Floresta Densa da Amazônia Central,10105,Florestas dos Patamares de Santarém-Itaituba,Área Nuclear,202,184
+Amazônia,101,Floresta Densa da Amazônia Central,10106,Florestas dos Tabuleiros e Patamares do Baixo Amazonas,Área Nuclear,167,156
+Amazônia,102,Floresta Densa da Amazônia Centro-Meridional,10201,Florestas da Depressão do Bacajá,Área Nuclear,180,165
+Amazônia,102,Floresta Densa da Amazônia Centro-Meridional,10202,Florestas da Depressão do Baixo Araguaia,Área Nuclear,79,67
+Amazônia,102,Floresta Densa da Amazônia Centro-Meridional,10203,Florestas da Depressão Manicoré-Acari,Área Nuclear,92,77
+Amazônia,102,Floresta Densa da Amazônia Centro-Meridional,10204,Florestas da Serra dos Carajás,Área Nuclear,56,44
+Amazônia,102,Floresta Densa da Amazônia Centro-Meridional,10205,Florestas do Planalto do Aripuanã-Tapajós,Área Nuclear,121,109
+Amazônia,102,Floresta Densa da Amazônia Centro-Meridional,10206,Florestas do Planalto do MédioTapajós,Área Nuclear,57,41
+Amazônia,102,Floresta Densa da Amazônia Centro-Meridional,10207,Florestas dos Planaltos do Alto Tapajós,Área Nuclear,142,132
+Amazônia,103,Floresta Densa da Amazônia Centro-Ocidental,10301,Florestas da Depressão do Baixo Madeira,Área Nuclear,180,142
+Amazônia,103,Floresta Densa da Amazônia Centro-Ocidental,10302,Florestas da Depressão do Madeira-Purus,Área Nuclear,188,170
+Amazônia,103,Floresta Densa da Amazônia Centro-Ocidental,10303,Florestas da Planície do Médio Juruá-Solimões,Área Nuclear,858,823
+Amazônia,103,Floresta Densa da Amazônia Centro-Ocidental,10304,Florestas da Planície das Vertentes do Purus,Área Nuclear,238,204
+Amazônia,104,Floresta Densa da Amazônia Norte-Oriental,10401,Florestas das Colinas do Amapá,Área Nuclear,169,153
+Amazônia,104,Floresta Densa da Amazônia Norte-Oriental,10402,Florestas dos Patamares e Planaltos do Ipitinga-Vila Nova,Área Nuclear,144,126
+Amazônia,105,Floresta Densa da Amazônia Oriental,10501,Florestas da Depressão da Amazônia Maranhense,Área Nuclear,134,111
+Amazônia,105,Floresta Densa da Amazônia Oriental,10502,Florestas das Planícies de Leque Aluvial do Baixo Tocantins,Área Nuclear,82,70
+Amazônia,105,Floresta Densa da Amazônia Oriental,10503,Florestas dos Patamares do Baixo Gurupi,Área Nuclear,31,22
+Amazônia,105,Floresta Densa da Amazônia Oriental,10504,Florestas dos Planaltos Dissecados e Patamares do Tocantins-Grajaú,Área Nuclear,229,206
+Amazônia,105,Floresta Densa da Amazônia Oriental,10505,Florestas dos Tabuleiros Costeiros do Pará-Maranhão,Área Nuclear,176,152
+Amazônia,105,Floresta Densa da Amazônia Oriental,10506,Pantanais de Cachoeira do Arari,Área Nuclear,20,15
+Amazônia,105,Floresta Densa da Amazônia Oriental,10507,Pantanais do Golfão Maranhense,Área Nuclear,19,8
+Amazônia,106,Floresta Densa da Amazônia Setentrional,10601,Florestas da Depressão do Curuá-Maecuru,Área Nuclear,102,88
+Amazônia,106,Floresta Densa da Amazônia Setentrional,10602,Florestas da Depressão do Paru-Jari,Área Nuclear,75,65
+Amazônia,106,Floresta Densa da Amazônia Setentrional,10603,Florestas da Depressão do Trombetas-Jauaperi,Área Nuclear,328,279
+Amazônia,106,Floresta Densa da Amazônia Setentrional,10604,Florestas do Planalto do Trombetas-Mapuera,Área Nuclear,56,43
+Amazônia,106,Floresta Densa da Amazônia Setentrional,10605,Florestas do Planalto do Uatumã-Nhamundá,Área Nuclear,66,51
+Amazônia,107,Floresta Densa da Amazônia Norte-Ocidental,10701,Florestas da Depressão com Planaltos Residuais das Cabeceiras do Rio Negro,Área Nuclear,127,114
+Amazônia,107,Floresta Densa da Amazônia Norte-Ocidental,10702,Florestas da Depressão com Planaltos Residuais das Vertentes do Rio Negro,Área Nuclear,94,80
+Amazônia,107,Floresta Densa da Amazônia Norte-Ocidental,10703,Florestas da Depressão do Traíra,Área Nuclear,45,41
+Amazônia,107,Floresta Densa da Amazônia Norte-Ocidental,10704,Florestas do Planalto do Amazonas-Orenoco,Área Nuclear,118,106
+Amazônia,107,Floresta Densa da Amazônia Norte-Ocidental,10705,Florestas dos Patamares de Roraima,Área Nuclear,45,35
+Amazônia,108,Floresta Aberta da Amazônia Sul-Oriental,10801,Florestas da Depressão com Planaltos Residuais do Rio Novo,Área Nuclear,57,38
+Amazônia,108,Floresta Aberta da Amazônia Sul-Oriental,10802,Florestas da Depressão com Planaltos Residuais do Alto Iriri-Médio Xingu,Área Nuclear,79,70
+Amazônia,108,Floresta Aberta da Amazônia Sul-Oriental,10803,Florestas da Depressão com Planaltos Residuais do Iriri-Curuá,Área Nuclear,89,78
+Amazônia,108,Floresta Aberta da Amazônia Sul-Oriental,10804,Florestas da Depressão com Serras e Planaltos Residuais do Alto Rio Fresco,Área Nuclear,66,49
+Amazônia,108,Floresta Aberta da Amazônia Sul-Oriental,10805,Florestas da Depressão do Baixo Rio Fresco-Parauapebas,Área Nuclear,104,82
+Amazônia,108,Floresta Aberta da Amazônia Sul-Oriental,10806,Florestas da Depressão Vila Rica-Redenção,Área Nuclear,46,38
+Amazônia,108,Floresta Aberta da Amazônia Sul-Oriental,10807,Florestas das Depressão com Planaltos Residuais do Iriri-Jamanxin,Área Nuclear,321,302
+Amazônia,108,Floresta Aberta da Amazônia Sul-Oriental,10808,Florestas das Serras do Pardo-Porto Seguro,Área Nuclear,52,43
+Amazônia,109,Floresta Aberta da Amazônia Sul-Ocidental,10901,Campos da Serra dos Pacaás Novos,Área Nuclear,17,14
+Amazônia,109,Floresta Aberta da Amazônia Sul-Ocidental,10902,Florestas da Chapada de Dardanelos,Área Nuclear,35,28
+Amazônia,109,Floresta Aberta da Amazônia Sul-Ocidental,10903,Florestas da Depressão com Planaltos Residuais do Sudoeste de Rondônia,Área Nuclear,133,109
+Amazônia,109,Floresta Aberta da Amazônia Sul-Ocidental,10904,Florestas da Depressão do Médio Juruena,Área Nuclear,85,76
+Amazônia,109,Floresta Aberta da Amazônia Sul-Ocidental,10905,Florestas da Depressão do Médio Teles Pires,Área Nuclear,63,53
+Amazônia,109,Floresta Aberta da Amazônia Sul-Ocidental,10906,Florestas da Depressão Rondônia-Juruena,Área Nuclear,397,368
+Amazônia,109,Floresta Aberta da Amazônia Sul-Ocidental,10907,Florestas do Patamar Dissecado dos Apiacás,Área Nuclear,20,11
+Amazônia,109,Floresta Aberta da Amazônia Sul-Ocidental,10908,Florestas do Planalto Dissecado Roosevelt-Aripuanã,Área Nuclear,24,14
+Amazônia,109,Floresta Aberta da Amazônia Sul-Ocidental,10909,Pantanais do Baixo Guaporé,Área Nuclear,46,38
+Amazônia,110,Floresta Aberta da Amazônia Ocidental,11001,Florestas da Depressão do Javari-Juruá,Área Nuclear,445,424
+Amazônia,110,Floresta Aberta da Amazônia Ocidental,11002,Florestas da Depressão do Juruá-Iaco,Área Nuclear,534,517
+Amazônia,111,Floresta Sempre Verde da Amazônia Meridional,11101,Florestas do Planalto do Alto Xingu,Área Nuclear,269,251
+Amazônia,111,Floresta Sempre Verde da Amazônia Meridional,11102,Florestas do Planalto dos Parecis,Área Nuclear,179,149
+Amazônia,112,Floresta Estacional da Amazônia Sul-Ocidental,11201,Florestas da Depressão com Planaltos Residuais Cabeceiras do Guaporé,Área Nuclear,14,12
+Amazônia,112,Floresta Estacional da Amazônia Sul-Ocidental,11202,Florestas da Depressão do Alto Paraguai,Área Nuclear,22,15
+Amazônia,112,Floresta Estacional da Amazônia Sul-Ocidental,11203,Florestas do Patamar de Tangará da Serra,Área Nuclear,10,10
+Amazônia,112,Floresta Estacional da Amazônia Sul-Ocidental,11204,Matas Secas da Depressão Central do Guaporé,Área Nuclear,62,46
+Amazônia,112,Floresta Estacional da Amazônia Sul-Ocidental,11205,Pantanais do Alto Guaporé,Área Nuclear,19,13
+Amazônia,113,Campinarana Equatorial,11301,Campinaranas da Planície do Alto Rio Negro,Área Nuclear,94,78
+Amazônia,113,Campinarana Equatorial,11302,Campinaranas do Pantanal Setentrional,Área Nuclear,202,181
+Amazônia,113,Campinarana Equatorial,11303,Campinaranas e Florestas da Planície Negro-Japurá,Área Nuclear,271,251
+Amazônia,113,Campinarana Equatorial,11304,Florestas e Campinaranas da Planície Negro-Solimões,Área Nuclear,266,246
+Amazônia,113,Campinarana Equatorial,11305,Florestas e Campinaranas da Planície Solimões-Japurá,Área Nuclear,106,93
+Amazônia,113,Campinarana Equatorial,11306,Florestas e Campinaranas do Baixo Rio Negro,Área Nuclear,61,55
+Amazônia,114,Savana da Amazônia Setentrional,11402,Campos da Depressão e Patamares do Alto Rio Branco,Área Nuclear,93,87
+Amazônia,114,Savana da Amazônia Setentrional,11403,Campos dos Planaltos do Norte de Roraima,Área Nuclear,44,41
+Amazônia,115,Litoral Equatorial Norte,11501,Costa do Amapá,Sistema Costeiro,43,37
+Amazônia,115,Litoral Equatorial Norte,11502,Costa da Foz do Amazonas-Marajó,Sistema Costeiro,82,68
+Amazônia,115,Litoral Equatorial Norte,11503,Costa do Pará-Maranhão,Sistema Costeiro,72,54
+Amazônia,116,Áreas de Transição entre Domínios,11601,Áreas de Tensão Ecológica da Chapada do Cachimbo,Áreas de Transição,119,104
+Amazônia,116,Áreas de Transição entre Domínios,11602,Áreas de Tensão Ecológica da Depressão de Confresa-Porto Alegre,Áreas de Transição,44,26
+Amazônia,116,Áreas de Transição entre Domínios,11603,Áreas de Tensão Ecológica da Borda Oriental do Planalto do Alto Xingu,Áreas de Transição,22,10
+Amazônia,116,Áreas de Transição entre Domínios,11604,Áreas de Tensão Ecológica da Depressão com Planaltos Residuais do Médio Xingu,Áreas de Transição,102,77
+Amazônia,116,Áreas de Transição entre Domínios,11605,Áreas de Tensão Ecológica da Depressão do Alto Juruena,Áreas de Transição,34,26
+Amazônia,116,Áreas de Transição entre Domínios,11606,Áreas de Tensão Ecológica da Depressão do Madeira-Ji-Paraná,Áreas de Transição,18,13
+Amazônia,116,Áreas de Transição entre Domínios,11607,Áreas de Tensão Ecológica da Depressão Interplanáltica dos Caiabis,Áreas de Transição,29,21
+Amazônia,116,Áreas de Transição entre Domínios,11608,Áreas de Tensão Ecológica da Planície de Humaitá,Áreas de Transição,75,63
+Amazônia,116,Áreas de Transição entre Domínios,11609,Áreas de Tensão Ecológica da Serra do Cachimbo,Áreas de Transição,44,34
+Amazônia,116,Áreas de Transição entre Domínios,11610,Áreas de Tensão Ecológica da Serra dos Caiabis,Áreas de Transição,11,5
+Amazônia,116,Áreas de Transição entre Domínios,11611,Áreas de Tensão Ecológica das Cabeceiras do Guaporé,Áreas de Transição,28,19
+Amazônia,116,Áreas de Transição entre Domínios,11612,Áreas de Tensão Ecológica das Depressões e Patamares do Rio Branco-Urariquera,Áreas de Transição,115,92
+Amazônia,116,Áreas de Transição entre Domínios,11613,Áreas de Tensão Ecológica das Depressões Interplanálticas Juruena-Teles Pires,Áreas de Transição,68,54
+Amazônia,116,Áreas de Transição entre Domínios,11614,Áreas de Tensão Ecológica das Depressões/Patamares do Interflúvio Alto Paraguai-Alto Guaporé,Áreas de Transição,36,25
+Amazônia,116,Áreas de Transição entre Domínios,11615,Áreas de Tensão Ecológica do Noroeste do Planalto dos Parecis,Áreas de Transição,89,58
+Amazônia,116,Áreas de Transição entre Domínios,11616,Áreas de Tensão Ecológica do Planalto dos Apiacás-Sucunduri,Áreas de Transição,55,39
+Amazônia,116,Áreas de Transição entre Domínios,11617,Áreas de Tensão Ecológica dos Patamares e Serras do Estrondo,Áreas de Transição,40,35
+Amazônia,116,Áreas de Transição entre Domínios,11618,Áreas de Tensão Ecológica Ocidentais do Planalto dos Parecis,Áreas de Transição,23,14
+Amazônia,116,Áreas de Transição entre Domínios,11619,Campos da Depressão do Alto Marmelos-Madeirinha,Áreas de Transição,17,11
+Amazônia,116,Áreas de Transição entre Domínios,11620,Campos da Depressão do Jamari-Guaporé,Áreas de Transição,16,12
+Amazônia,116,Áreas de Transição entre Domínios,11621,Campos da Depressão dos Tiriós,Áreas de Transição,52,42
+Amazônia,116,Áreas de Transição entre Domínios,11622,Campos dos Planaltos e Patamares de Monte Alegre,Áreas de Transição,97,85
+Amazônia,116,Áreas de Transição entre Domínios,11623,Campos dos Tabuleiros Leste do Amapá,Áreas de Transição,46,32
+Amazônia,116,Áreas de Transição entre Domínios,11624,Pantanais do Baixo Araguari,Áreas de Transição,23,15
+Amazônia,311,Áreas de Transição entre Domínios,31105,Áreas de Tensão Ecológica dos Patamares do Interflúvio Grajaú-Mearim,Áreas de Transição,1,0
+Caatinga,201,Caatingas do Sertão do Raso da Catarina,20101,Savanas Estépicas das Chapadas de Tonã e Serra Talhada,Área Nuclear,42,23
+Caatinga,201,Caatingas do Sertão do Raso da Catarina,20102,Savanas Estépicas dos Tabuleiros do Itapecuru,Área Nuclear,41,34
+Caatinga,202,Caatingas do Sertão Meridional,20201,Dunas do São Francisco,Área Nuclear,23,21
+Caatinga,202,Caatingas do Sertão Meridional,20202,Savanas Estépicas da Depressão do Baixo São Francisco,Área Nuclear,63,53
+Caatinga,202,Caatingas do Sertão Meridional,20203,Savanas Estépicas da Depressão do Médio-Baixo São Francisco,Área Nuclear,226,187
+Caatinga,202,Caatingas do Sertão Meridional,20204,Savanas Estépicas da Depressão Jacuípe-Sobradinho,Área Nuclear,116,102
+Caatinga,202,Caatingas do Sertão Meridional,20205,Savanas Estépicas das Baixadas dos Rios Jacaré e Salitre,Área Nuclear,71,55
+Caatinga,202,Caatingas do Sertão Meridional,20206,Savanas Estépicas do Pediplano Alto Rio de Contas-Médio Paraguassu,Área Nuclear,50,38
+Caatinga,202,Caatingas do Sertão Meridional,20207,Savanas Estépicas dos Blocos Planálticos Setentrionais da Chapada Diamantina,Área Nuclear,19,13
+Caatinga,202,Caatingas do Sertão Meridional,20208,Savanas Estépicas dos Planaltos do Alto Rio de Contas,Área Nuclear,58,51
+Caatinga,203,Caatingas do Sertão Pré-Litorâneo,20301,Savanas Estépicas da Chapada do Apodi,Área Nuclear,62,52
+Caatinga,203,Caatingas do Sertão Pré-Litorâneo,20302,Savanas Estépicas dos Tabuleiros Pré-Litorâneos,Área Nuclear,32,18
+Caatinga,204,Caatingas e Brejos de Altitude do Sertão Central,20401,Matas Secas da Chapada do Araripe e da Depressão do Cariri,Área Nuclear,23,15
+Caatinga,204,Caatingas e Brejos de Altitude do Sertão Central,20402,Savanas Estépicas do Patamar Sertanejo,Área Nuclear,153,123
+Caatinga,204,Caatingas e Brejos de Altitude do Sertão Central,20403,Savanas Estépicas e Matas Secas do Planalto da Borborema,Área Nuclear,116,100
+Caatinga,205,Caatingas e Brejos de Altitude do Sertão Setentrional,20501,Matas Úmidas da Serra da Meruoca,Área Nuclear,1,1
+Caatinga,205,Caatingas e Brejos de Altitude do Sertão Setentrional,20502,Matas Úmidas da Serra de Baturité,Área Nuclear,5,1
+Caatinga,205,Caatingas e Brejos de Altitude do Sertão Setentrional,20503,Matas Úmidas da Serra de Uruburetama,Área Nuclear,3,1
+Caatinga,205,Caatingas e Brejos de Altitude do Sertão Setentrional,20504,Savanas Estépicas da Depressão Sertaneja Setentrional,Área Nuclear,251,218
+Caatinga,205,Caatingas e Brejos de Altitude do Sertão Setentrional,20505,Savanas Estépicas da Serra do Pereiro,Área Nuclear,8,2
+Caatinga,205,Caatingas e Brejos de Altitude do Sertão Setentrional,20506,"Savanas Estépicas das Serras Branca, do Machado e das Matas",Área Nuclear,25,14
+Caatinga,205,Caatingas e Brejos de Altitude do Sertão Setentrional,20507,Savanas Estépicas do Piemonte Oriental da Borborema,Área Nuclear,31,24
+Caatinga,206,Complexo do Espinhaço-Chapada Diamantina,20601,"Campos Rupestres das Serras do Espinhaço Setentrional, Encosto e Boqueirão",Área Nuclear,25,12
+Caatinga,206,Complexo do Espinhaço-Chapada Diamantina,20602,Campos Rupestres das Serras Ocidentais da Diamantina,Área Nuclear,75,62
+Caatinga,206,Complexo do Espinhaço-Chapada Diamantina,20603,Florestas e Ecótonos das Serras e Patamares Orientais da Diamantina,Área Nuclear,83,67
+Caatinga,206,Complexo do Espinhaço-Chapada Diamantina,20604,Savanas Estépicas da Depressão do Paramirim,Área Nuclear,28,20
+Caatinga,207,Litoral Semiárido,20701,Costa dos Deltas,Sistema Costeiro,8,5
+Caatinga,207,Litoral Semiárido,20702,Costa Branca,Sistema Costeiro,7,5
+Caatinga,207,Litoral Semiárido,20703,Costa das Dunas,Sistema Costeiro,16,7
+Caatinga,208,Áreas de Transição entre Domínios,20801,Campos e Florestas do Planalto da Ibiapaba-Serra Grande,Áreas de Transição,39,26
+Caatinga,208,Áreas de Transição entre Domínios,20802,Campos e Matas Secas da Cuesta de Bom Jesus do Gurgueia,Áreas de Transição,51,36
+Caatinga,208,Áreas de Transição entre Domínios,20803,Campos e Matas Secas do Meio Norte da Caatinga,Áreas de Transição,137,103
+Caatinga,208,Áreas de Transição entre Domínios,20804,Ecótonos do Agreste Setentrional,Áreas de Transição,43,29
+Caatinga,208,Áreas de Transição entre Domínios,20805,Matas Secas da Depressão do Médio São Francisco,Áreas de Transição,200,170
+Caatinga,208,Áreas de Transição entre Domínios,20806,Matas Secas das Cabeceiras do Gurgueia e do Baixo Rio Grande,Áreas de Transição,51,38
+Caatinga,305,Campos Rupestres da Serra do Espinhaço,30502,Campos Rupestres do Espinhaço Setentrional,Área Nuclear,1,0
+Caatinga,311,Áreas de Transição entre Domínios,31102,Áreas de Tensão Ecológica das Depressões e Patamares do Vale do Gurgueia-Alto Rio Grande,Áreas de Transição,1,0
+Caatinga,311,Áreas de Transição entre Domínios,31108,Áreas de Tensão Ecológica dos Planaltos e Patamares dos Geraizinhos-Jequitinhonha,Áreas de Transição,1,0
+Caatinga,405,Floresta Densa do Leste e Nordeste Oriental,40506,Florestas dos Tabuleiros Costeiros do Nordeste Oriental,Área Nuclear,1,0
+Cerrado,105,Floresta Densa da Amazônia Oriental,10507,Pantanais do Golfão Maranhense,Área Nuclear,1,0
+Cerrado,112,Floresta Estacional da Amazônia Sul-Ocidental,11202,Florestas da Depressão do Alto Paraguai,Área Nuclear,1,0
+Cerrado,112,Floresta Estacional da Amazônia Sul-Ocidental,11203,Florestas do Patamar de Tangará da Serra,Área Nuclear,1,0
+Cerrado,208,Áreas de Transição entre Domínios,20805,Matas Secas da Depressão do Médio São Francisco,Áreas de Transição,1,0
+Cerrado,301,Savanas Tropicais das Depressões do Brasil Central,30101,Áreas de Tensão Ecológica da Depressão Central do Médio Araguaia,Área Nuclear,63,43
+Cerrado,301,Savanas Tropicais das Depressões do Brasil Central,30102,Savanas da Depressão Central do Médio Araguaia,Área Nuclear,71,46
+Cerrado,301,Savanas Tropicais das Depressões do Brasil Central,30103,Savanas da Depressão Periférica da Ilha do Bananal,Área Nuclear,92,77
+Cerrado,301,Savanas Tropicais das Depressões do Brasil Central,30104,Savanas das Depressões do Alto Tocantins-Alto Araguaia,Área Nuclear,217,168
+Cerrado,301,Savanas Tropicais das Depressões do Brasil Central,30105,Savanas das Serras da Natividade-Santo Antônio,Área Nuclear,12,5
+Cerrado,301,Savanas Tropicais das Depressões do Brasil Central,30106,Savanas e Áreas de Tensão Ecológica do Vão Paranã,Área Nuclear,41,26
+Cerrado,302,Savanas Tropicais dos Chapadões Setentrionais do Brasil Central,30201,Savanas das Chapadas das Mesas - Alpercatas,Área Nuclear,81,61
+Cerrado,302,Savanas Tropicais dos Chapadões Setentrionais do Brasil Central,30202,Savanas das Chapadas e Patamares do Rio Carinhanha,Área Nuclear,57,53
+Cerrado,302,Savanas Tropicais dos Chapadões Setentrionais do Brasil Central,30203,Savanas das Depressões Interplanálticas do Médio Tocantins,Área Nuclear,146,115
+Cerrado,302,Savanas Tropicais dos Chapadões Setentrionais do Brasil Central,30204,Savanas dos Chapadões das Vertentes do São Francisco,Área Nuclear,199,173
+Cerrado,302,Savanas Tropicais dos Chapadões Setentrionais do Brasil Central,30205,Savanas dos Chapadões do Alto Parnaíba,Área Nuclear,226,200
+Cerrado,302,Savanas Tropicais dos Chapadões Setentrionais do Brasil Central,30206,Savanas dos Chapadões do Jalapão,Área Nuclear,77,62
+Cerrado,302,Savanas Tropicais dos Chapadões Setentrionais do Brasil Central,30207,Savanas dos Patamares Posse-Dianópolis,Área Nuclear,38,29
+Cerrado,302,Savanas Tropicais dos Chapadões Setentrionais do Brasil Central,30208,Savanas dos Planaltos do Divisor Médio Tocantins-Baixo Araguaia,Área Nuclear,19,8
+Cerrado,303,Savanas Tropicais dos Planaltos do Brasil Central,30301,Áreas de Tensão Ecológica dos Planaltos Divisores Tocantins-Araguaia,Área Nuclear,62,42
+Cerrado,303,Savanas Tropicais dos Planaltos do Brasil Central,30302,Áreas de Tensão Ecológica dos Planaltos e Patamares do Rio dos Bois,Área Nuclear,50,39
+Cerrado,303,Savanas Tropicais dos Planaltos do Brasil Central,30303,Savanas da Chapada dos Veadeiros,Área Nuclear,40,28
+Cerrado,303,Savanas Tropicais dos Planaltos do Brasil Central,30304,Savanas das Chapadas e Patamares do Urucuia-Paracatu,Área Nuclear,47,37
+Cerrado,303,Savanas Tropicais dos Planaltos do Brasil Central,30305,Savanas das Vertentes do Alto São Francisco,Área Nuclear,134,109
+Cerrado,303,Savanas Tropicais dos Planaltos do Brasil Central,30306,Savanas do Planalto do Distrito Federal,Área Nuclear,115,100
+Cerrado,303,Savanas Tropicais dos Planaltos do Brasil Central,30307,Savanas dos Planaltos Divisores Verde-Descoberto,Área Nuclear,77,63
+Cerrado,303,Savanas Tropicais dos Planaltos do Brasil Central,30308,Savanas dos Planaltos do Norte de Goiás,Área Nuclear,116,90
+Cerrado,303,Savanas Tropicais dos Planaltos do Brasil Central,30309,Savanas e Áreas de Tensão Ecológica da Serra da Canastra,Área Nuclear,32,19
+Cerrado,304,Savanas Tropicais dos Planaltos Meridionais do Brasil Central,30401,Áreas de Tensão Ecológica dos Planaltos do Baixo Paranaíba,Área Nuclear,87,66
+Cerrado,304,Savanas Tropicais dos Planaltos Meridionais do Brasil Central,30402,Savanas da Chapada dos Guimarães,Área Nuclear,82,68
+Cerrado,304,Savanas Tropicais dos Planaltos Meridionais do Brasil Central,30403,Savanas das Chapadas do Divisor Araguaia-Paranaíba,Área Nuclear,91,72
+Cerrado,304,Savanas Tropicais dos Planaltos Meridionais do Brasil Central,30404,Savanas das Serras de São Jerônimo e Maracaju,Área Nuclear,228,200
+Cerrado,304,Savanas Tropicais dos Planaltos Meridionais do Brasil Central,30405,Savanas das Vertentes Ocidentais do Rio Paraná,Área Nuclear,350,322
+Cerrado,304,Savanas Tropicais dos Planaltos Meridionais do Brasil Central,30406,Savanas do Planalto do Triângulo Mineiro,Área Nuclear,137,106
+Cerrado,304,Savanas Tropicais dos Planaltos Meridionais do Brasil Central,30407,Savanas dos Patamares das Cabeceiras do Araguaia,Área Nuclear,147,127
+Cerrado,304,Savanas Tropicais dos Planaltos Meridionais do Brasil Central,30408,Savanas dos Planaltos e Patamares Triângulo Mineiro-Tibagi,Área Nuclear,125,79
+Cerrado,305,Campos Rupestres da Serra do Espinhaço,30501,Campos Rupestres da Serra do Espinhaço Meridional,Área Nuclear,70,52
+Cerrado,305,Campos Rupestres da Serra do Espinhaço,30502,Campos Rupestres do Espinhaço Setentrional,Área Nuclear,10,5
+Cerrado,306,Savanas Tropicais das Serras do Brasil Centro-Ocidental,30601,Savanas da Depressão Cuiabana e Escarpas da Serra de Maracaju,Área Nuclear,61,51
+Cerrado,306,Savanas Tropicais das Serras do Brasil Centro-Ocidental,30602,Savanas da Depressão Interplanáltica de Paranatinga,Área Nuclear,57,44
+Cerrado,306,Savanas Tropicais das Serras do Brasil Centro-Ocidental,30603,Savanas das Serras e Patamares da Bodoquena,Área Nuclear,62,57
+Cerrado,306,Savanas Tropicais das Serras do Brasil Centro-Ocidental,30604,Savanas das Serras e Depressões Interplanálticas do Alto Paraguai,Área Nuclear,7,6
+Cerrado,307,Savanas Tropicais das Planícies do Bananal,30701,Savanas dos Pantanais e Áreas Úmidas do Bananal,Área Nuclear,199,178
+Cerrado,308,Savanas Tropicais da Depressão e Patamares do Alto e Médio São Francisco,30801,Savanas das Depressões do Alto-Médio São Francisco,Área Nuclear,160,108
+Cerrado,308,Savanas Tropicais da Depressão e Patamares do Alto e Médio São Francisco,30802,Savanas dos Patamares dos Rios Jequitaí-Verde Grande,Área Nuclear,34,27
+Cerrado,309,Savanas Tropicais dos Chapadões Ocidentais do Brasil Central,30901,Savanas da Chapada dos Parecis,Área Nuclear,120,100
+Cerrado,309,Savanas Tropicais dos Chapadões Ocidentais do Brasil Central,30902,Savanas dos Planaltos do Alto Xingu,Área Nuclear,45,35
+Cerrado,309,Savanas Tropicais dos Chapadões Ocidentais do Brasil Central,30903,Savanas e Áreas de Tensão Ecológica do Planalto dos Parecis,Área Nuclear,59,48
+Cerrado,310,Litoral Equatorial Sul,31001,Costa dos Lençois Maranhenses,Sistema Costeiro,9,7
+Cerrado,310,Litoral Equatorial Sul,31002,Costa do Delta do Parnaíba no Cerrado,Sistema Costeiro,5,4
+Cerrado,311,Áreas de Transição entre Domínios,31101,Áreas de Tensão Ecológica da Depressão do Rio Grande,Áreas de Transição,9,5
+Cerrado,311,Áreas de Transição entre Domínios,31102,Áreas de Tensão Ecológica das Depressões e Patamares do Vale do Gurgueia-Alto Rio Grande,Áreas de Transição,87,58
+Cerrado,311,Áreas de Transição entre Domínios,31103,Áreas de Tensão Ecológica das Depressões e Tabuleiros do Baixo Parnaíba,Áreas de Transição,57,39
+Cerrado,311,Áreas de Transição entre Domínios,31104,Áreas de Tensão Ecológica das Serras e Depressões Interplanálticas do Alto Paraguai,Áreas de Transição,16,9
+Cerrado,311,Áreas de Transição entre Domínios,31105,Áreas de Tensão Ecológica dos Patamares do Interflúvio Grajaú-Mearim,Áreas de Transição,214,188
+Cerrado,311,Áreas de Transição entre Domínios,31106,Áreas de Tensão Ecológica dos Patamares e Depressões do Interflúvio Paraopeba-Velhas,Áreas de Transição,8,4
+Cerrado,311,Áreas de Transição entre Domínios,31107,Áreas de Tensão Ecológica dos Patamares e Tabuleiros do Meio Norte do Cerrado,Áreas de Transição,147,123
+Cerrado,311,Áreas de Transição entre Domínios,31108,Áreas de Tensão Ecológica dos Planaltos e Patamares dos Geraizinhos-Jequitinhonha,Áreas de Transição,65,47
+Cerrado,311,Áreas de Transição entre Domínios,31109,Áreas de Tensão Ecológica dos Planaltos Ocidentais dos Parecis,Áreas de Transição,74,56
+Cerrado,311,Áreas de Transição entre Domínios,31110,Áreas de Tensão Ecológica dos Tabuleiros Alpercatas-Mearim,Áreas de Transição,91,72
+Cerrado,311,Áreas de Transição entre Domínios,31111,Áreas de Tensão Ecológica dos Tabuleiros de Barreirinhas,Áreas de Transição,24,17
+Cerrado,311,Áreas de Transição entre Domínios,31112,Savanas com Encraves de Floresta Ombrófila da Depressão de Araguacema,Áreas de Transição,18,12
+Cerrado,311,Áreas de Transição entre Domínios,31113,Áreas de Tensão Ecológica dos Patamares e Depressões do Interflúvio Paraopeba-Velhas,Áreas de Transição,11,7
+Cerrado,311,Áreas de Transição entre Domínios,31114,Áreas de Tensão Ecológica dos Planaltos do Rio Grande,Áreas de Transição,45,28
+Ilhas Oceânicas,701,Ilhas Oceânicas,70101,Rochedos de São Pedro e São Paulo,Ilhas Oceânicas,1,1
+Ilhas Oceânicas,701,Ilhas Oceânicas,70102,Atol das Rocas,Ilhas Oceânicas,1,1
+Ilhas Oceânicas,701,Ilhas Oceânicas,70103,Fernando de Noronha,Ilhas Oceânicas,1,1
+Ilhas Oceânicas,701,Ilhas Oceânicas,70104,Arquipélago de Abrolhos,Ilhas Oceânicas,1,1
+Ilhas Oceânicas,701,Ilhas Oceânicas,70105,Trindade,Ilhas Oceânicas,2,2
+Ilhas Oceânicas,701,Ilhas Oceânicas,70106,Martin Vaz,Ilhas Oceânicas,1,1
+Mata Atlântica,304,Savanas Tropicais dos Planaltos Meridionais do Brasil Central,30408,Savanas dos Planaltos e Patamares Triângulo Mineiro-Tibagi,Área Nuclear,4,0
+Mata Atlântica,311,Áreas de Transição entre Domínios,31101,Áreas de Tensão Ecológica da Depressão do Rio Grande,Áreas de Transição,1,0
+Mata Atlântica,401,Floresta Semidecidual do Sudeste Central,40101,Florestas com Encraves Campestres dos Tabuleiros e Colinas do Vale do Paraíba do Sul,Área Nuclear,82,59
+Mata Atlântica,401,Floresta Semidecidual do Sudeste Central,40102,Florestas das Colinas Costeiras de Campos-Rio das Ostras,Área Nuclear,9,4
+Mata Atlântica,401,Floresta Semidecidual do Sudeste Central,40103,Florestas das Depressões e Patamares do Vale do Rio Doce,Área Nuclear,57,39
+Mata Atlântica,401,Floresta Semidecidual do Sudeste Central,40104,Florestas do Divisor Doce-Mucuri-Jequitinhonha,Área Nuclear,116,96
+Mata Atlântica,401,Floresta Semidecidual do Sudeste Central,40105,Florestas do Patamar do Divisor Doce-Mucuri-Jequitinhonha,Área Nuclear,33,24
+Mata Atlântica,401,Floresta Semidecidual do Sudeste Central,40106,Florestas do Patamar e da Depressão de Varginha e Rio Sapucaí,Área Nuclear,25,15
+Mata Atlântica,401,Floresta Semidecidual do Sudeste Central,40107,Florestas do Planalto de Poços de Caldas,Área Nuclear,26,14
+Mata Atlântica,401,Floresta Semidecidual do Sudeste Central,40108,Florestas dos Planaltos do Centro-Sul Mineiro,Área Nuclear,45,40
+Mata Atlântica,401,Floresta Semidecidual do Sudeste Central,40109,Florestas dos Tabuleiros do Nordeste Fluminense,Área Nuclear,3,1
+Mata Atlântica,401,Floresta Semidecidual do Sudeste Central,40110,Florestas Estacionais da Serra da Mantiqueira Setentrional I,Área Nuclear,53,41
+Mata Atlântica,401,Floresta Semidecidual do Sudeste Central,40111,Florestas Estacionais da Serra da Mantiqueira Setentrional II,Área Nuclear,26,11
+Mata Atlântica,402,Floresta Semidecidual do Oeste Meridional,40201,Floresta Estacional do Planalto Basáltico Baixo Iguaçu-Alto Paranapanema,Área Nuclear,178,142
+Mata Atlântica,402,Floresta Semidecidual do Oeste Meridional,40202,Florestas dos Planaltos das Vertentes do Rio Paraná,Área Nuclear,391,340
+Mata Atlântica,403,Floresta Mista Subtropical - Matas de Araucária,40301,Florestas do Planalto das Araucárias,Área Nuclear,298,238
+Mata Atlântica,403,Floresta Mista Subtropical - Matas de Araucária,40302,Florestas do Primeiro Planalto Paranaense,Área Nuclear,50,40
+Mata Atlântica,403,Floresta Mista Subtropical - Matas de Araucária,40303,Florestas do Segundo Planalto Paranaense - Escarpa Devoniana,Área Nuclear,140,122
+Mata Atlântica,404,Floresta Densa do Sudeste Oriental,40401,Florestas das Colinas e Serras Residuais da Depressão da Guanabara,Área Nuclear,16,12
+Mata Atlântica,404,Floresta Densa do Sudeste Oriental,40402,Florestas das Escarpas da Serra da Mantiqueira,Área Nuclear,7,3
+Mata Atlântica,404,Floresta Densa do Sudeste Oriental,40403,Florestas das Escarpas e Reversos da Serra do Mar Meridional,Área Nuclear,70,56
+Mata Atlântica,404,Floresta Densa do Sudeste Oriental,40404,Florestas das Escarpas e Reversos da Serra do Mar Setentrional,Área Nuclear,79,58
+Mata Atlântica,404,Floresta Densa do Sudeste Oriental,40405,Florestas dos Planaltos de Amparo,Área Nuclear,22,15
+Mata Atlântica,404,Floresta Densa do Sudeste Oriental,40406,Florestas dos Planaltos e Serras de Paranapiacaba,Área Nuclear,38,29
+Mata Atlântica,404,Floresta Densa do Sudeste Oriental,40407,Florestas e Encraves Campestres do Planalto de São Paulo,Área Nuclear,2,2
+Mata Atlântica,404,Floresta Densa do Sudeste Oriental,40408,Florestas Ombrófilas da Zona Carbonífera Catarinense,Área Nuclear,7,4
+Mata Atlântica,405,Floresta Densa do Leste e Nordeste Oriental,40501,Florestas das Encostas Orientais do Planalto da Borborema,Área Nuclear,29,17
+Mata Atlântica,405,Floresta Densa do Leste e Nordeste Oriental,40502,Florestas das Serras do Leste Baiano,Área Nuclear,87,72
+Mata Atlântica,405,Floresta Densa do Leste e Nordeste Oriental,40503,Florestas do Piemonte Oriental do Planalto da Borborema,Área Nuclear,23,16
+Mata Atlântica,405,Floresta Densa do Leste e Nordeste Oriental,40504,Florestas dos Patamares e Serras Residuais do Espírito Santo e Sul da Bahia,Área Nuclear,59,31
+Mata Atlântica,405,Floresta Densa do Leste e Nordeste Oriental,40505,Florestas dos Tabuleiros Costeiros do Brasil Centro Oriental,Área Nuclear,86,68
+Mata Atlântica,405,Floresta Densa do Leste e Nordeste Oriental,40506,Florestas dos Tabuleiros Costeiros do Nordeste Oriental,Área Nuclear,49,36
+Mata Atlântica,405,Floresta Densa do Leste e Nordeste Oriental,40507,Florestas dos Tabuleiros do Recôncavo Baiano,Área Nuclear,28,21
+Mata Atlântica,405,Floresta Densa do Leste e Nordeste Oriental,40508,Florestas dos Tabuleiros Orientais do Nordeste,Área Nuclear,21,15
+Mata Atlântica,405,Floresta Densa do Leste e Nordeste Oriental,40509,Florestas Ombrófilas da Serra da Mantiqueira Setentrional,Área Nuclear,33,24
+Mata Atlântica,406,Litoral do Nordeste Oriental,40601,Costa das Dunas e Falésias,Sistema Costeiro,6,4
+Mata Atlântica,406,Litoral do Nordeste Oriental,40602,Costa das Falésias e Corais,Sistema Costeiro,8,5
+Mata Atlântica,406,Litoral do Nordeste Oriental,40603,Costa de Cordões Arenosos,Sistema Costeiro,11,7
+Mata Atlântica,407,Litoral Oriental,40701,Costa de Estuários,Sistema Costeiro,13,10
+Mata Atlântica,407,Litoral Oriental,40702,Costa dos Deltas,Sistema Costeiro,35,27
+Mata Atlântica,408,Litoral Sudeste Oriental,40801,Costa das Lagunas Fluminenses,Sistema Costeiro,15,8
+Mata Atlântica,408,Litoral Sudeste Oriental,40802,Costões Rochosos da Serra do Mar Catarinense,Sistema Costeiro,6,6
+Mata Atlântica,408,Litoral Sudeste Oriental,40803,Costões Rochosos da Serra do Mar Paulista,Sistema Costeiro,16,14
+Mata Atlântica,408,Litoral Sudeste Oriental,40804,Costa dos Estuários de Paranaguá-Ribeira de Iguape,Sistema Costeiro,18,12
+Mata Atlântica,409,Litoral Sul Setentrional,40901,Costa das Lagunas Catarinenses,Sistema Costeiro,15,9
+Mata Atlântica,410,Áreas de Transição entre Domínios,41001,Área de Tensão Ecológica dos Tabuleiros de Alagoinhas,Áreas de Transição,6,4
+Mata Atlântica,410,Áreas de Transição entre Domínios,41002,Áreas de Tensão Ecológica da Depressão Periférica Paulista,Áreas de Transição,50,37
+Mata Atlântica,410,Áreas de Transição entre Domínios,41003,Áreas de Tensão Ecológica da Serra da Mantiqueira Meridional,Áreas de Transição,55,42
+Mata Atlântica,410,Áreas de Transição entre Domínios,41004,Áreas de Tensão Ecológica das Depressões e Patamares do Médio Jequitinhonha,Áreas de Transição,21,14
+Mata Atlântica,410,Áreas de Transição entre Domínios,41005,Áreas de Tensão Ecológica das Encostas Meridionais da Bacia Sedimentar do Paraná,Áreas de Transição,63,41
+Mata Atlântica,410,Áreas de Transição entre Domínios,41006,Áreas de Tensão Ecológica dos Planaltos do Interflúvio Grande-Piracicaba,Áreas de Transição,18,12
+Mata Atlântica,410,Áreas de Transição entre Domínios,41007,Campos do Planalto de Andrelândia,Áreas de Transição,37,27
+Mata Atlântica,410,Áreas de Transição entre Domínios,41008,Campos e Florestas das Serras do Quadrilátero Ferrífero,Áreas de Transição,16,10
+Mata Atlântica,410,Áreas de Transição entre Domínios,41009,Estepes dos Planaltos dos Campos Gerais,Áreas de Transição,75,58
+Mata Atlântica,410,Áreas de Transição entre Domínios,41010,Matas Secas das Depressões do Baixo Jequitinhonha,Áreas de Transição,21,14
+Mata Atlântica,410,Áreas de Transição entre Domínios,41011,Matas Secas dos Planaltos das Missões e do Alto-Médio Uruguai,Áreas de Transição,66,49
+Mata Atlântica,410,Áreas de Transição entre Domínios,41012,Matas Secas dos Planaltos de Vitória da Conquista,Áreas de Transição,98,72
+Mata Atlântica,410,Áreas de Transição entre Domínios,41013,Áreas de Tensão Ecológica dos Planaltos do Leste de Minas,Áreas de Transição,2,1
+Mata Atlântica,410,Áreas de Transição entre Domínios,41014,Áreas de Tensão Ecológica dos Patamares de Belo Horizonte,Áreas de Transição,8,2
+Mata Atlântica,502,Estepes Subtropicais dos Planaltos e Depressões da Bacia Sedimentar do Paraná,50205,Estepes do Planalto das Missões,Área Nuclear,1,0
+Pampa,410,Áreas de Transição entre Domínios,41005,Áreas de Tensão Ecológica das Encostas Meridionais da Bacia Sedimentar do Paraná,Áreas de Transição,1,0
+Pampa,501,Estepes Subtropicais dos Planaltos do Escudo Sul-Riograndense,50101,Estepes do Planalto de Bagé-Caçapava do Sul,Área Nuclear,43,35
+Pampa,501,Estepes Subtropicais dos Planaltos do Escudo Sul-Riograndense,50102,Estepes do Planalto de Encruzilhada do Sul,Área Nuclear,48,37
+Pampa,502,Estepes Subtropicais dos Planaltos e Depressões da Bacia Sedimentar do Paraná,50201,Campos de Espinhilho do Interflúvio Uruguai-Quaraí,Área Nuclear,12,10
+Pampa,502,Estepes Subtropicais dos Planaltos e Depressões da Bacia Sedimentar do Paraná,50202,Estepes da Depressão do Ibicuí,Área Nuclear,66,56
+Pampa,502,Estepes Subtropicais dos Planaltos e Depressões da Bacia Sedimentar do Paraná,50203,Estepes da Depressão do Jacuí,Área Nuclear,41,29
+Pampa,502,Estepes Subtropicais dos Planaltos e Depressões da Bacia Sedimentar do Paraná,50204,Estepes do Planalto da Campanha Gaúcha,Área Nuclear,106,95
+Pampa,502,Estepes Subtropicais dos Planaltos e Depressões da Bacia Sedimentar do Paraná,50205,Estepes do Planalto das Missões,Área Nuclear,74,57
+Pampa,503,Litoral Sul Meridional,50301,Costa das Lagunas Gaúchas,Sistema Costeiro,108,102
+Pampa,504,Áreas de Transição entre Domínios,50401,Florestas e Áreas de Tensão Ecológica do Planalto de Canguçu à Depressão de Porto Alegre,Áreas de Transição,35,23
+Pantanal,116,Áreas de Transição entre Domínios,11614,Áreas de Tensão Ecológica das Depressões/Patamares do Interflúvio Alto Paraguai-Alto Guaporé,Áreas de Transição,1,0
+Pantanal,601,Pantanais com Savanas Tropicais do Brasil Centro-Ocidental,60101,Savanas do Leque Aluvial do Taquari,Área Nuclear,123,109
+Pantanal,601,Pantanais com Savanas Tropicais do Brasil Centro-Ocidental,60102,Savanas do Leque Aluvial Itiquira-São Lourenço,Área Nuclear,38,33
+Pantanal,601,Pantanais com Savanas Tropicais do Brasil Centro-Ocidental,60103,Savanas dos Leques Aluviais dos Rios Miranda e Negro,Área Nuclear,33,16
+Pantanal,601,Pantanais com Savanas Tropicais do Brasil Centro-Ocidental,60104,Savanas dos Leques Gravitacionais das Rampas de Maracaju,Área Nuclear,6,4
+Pantanal,602,Áreas de Transição entre Domínios,60201,Áreas de Tensão Ecológica da Planície do Pantanal do Corixo Grande,Áreas de Transição,32,26
+Pantanal,602,Áreas de Transição entre Domínios,60202,Áreas de Tensão Ecológica da Planície e Pantanais do Alto Paraguai,Áreas de Transição,99,79
+Pantanal,602,Áreas de Transição entre Domínios,60203,Campos e Matas Secas das Morrarias de Urucum e Amolar,Áreas de Transição,4,3
+Pantanal,602,Áreas de Transição entre Domínios,60204,Savana- Estépicas e Áreas de Tensão Ecológica do Pantanal Chaquenho,Áreas de Transição,70,58

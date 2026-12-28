@@ -2,7 +2,7 @@
 titulo: Espécies brasileiras e espécies ameaçadas — visão geral da base de conhecimento
 projeto: Espécies Ameaçadas (integração de informações espaciais de espécies com o MapBiomas)
 escopo: conhecimento sobre espécies brasileiras (flora, funga e fauna), com destaque para as ameaçadas e sem excluir as não ameaçadas
-atualizado_em: 2026-12-19
+atualizado_em: 2026-12-28
 ---
 
 # Espécies brasileiras e espécies ameaçadas: visão geral
@@ -25,6 +25,7 @@ Documento de entrada da KB. Aqui ficam o que é comum a flora, funga e fauna: o 
 | | `kb/ocorrencias/ifn.md` | Inventário Florestal Nacional (SFB): coletas botânicas em malha sistemática, perfil e relação com o GBIF |
 | | `kb/ocorrencias/piloto_gbif_flora.md` | Piloto: flora do Brasil no GBIF (DOI 10.15468/dl.4qrtve) — proveniência, achados, cenário padrão, primeiro mapa de viés |
 | Grade | `kb/grade/grade_hex_40k_albers.md` | Grade hexagonal de 40.000 ha (Albers SIRGAS 2000): especificação, formatos, atribuição por fórmula, grade anterior |
+| | `kb/grade/biomas_2025_hexagonos.md` | Biomas IBGE 2025 na grade, comparação com 2019, erro corrigido na D10, domínios e regiões naturais |
 
 ## 2. Quadro normativo vigente (em 14/12/2026)
 
@@ -181,16 +182,17 @@ Teste crítico:
 
 **Decisão:** a base de ocorrências de flora (`ocorrencias_flora_integrada.parquet`) junta os eventos de coleta únicos do **GBIF**, no cenário padrão (D4–D6), e **só os eventos do speciesLink que não estão no GBIF**. Os dois passam pelos mesmos filtros: o speciesLink perde também as coordenadas atribuídas pelo município e as suspeitas. O IFN fica fora, como fonte própria (D7). Scripts: `scripts/preparar_ocorrencias_specieslink.py` e `scripts/integrar_ocorrencias_flora.py`.
 
-**Sobreposição medida por evento, com cinco chaves (basta uma):**
+**Sobreposição medida por evento, com seis chaves (basta uma):**
 1. primeira palavra do coletor + número + ano;
 2. sobrenome do coletor + número;
 3. instituição + número de catálogo (registros sem sigla de instituição recebem a sigla pelo `collectionid`, como o HRSN/UNIVASF);
 3b. sigla da coleção + número de catálogo;
 4. sem número de coleta: coordenada + ano + nome.
+4t. sem número de coleta (só speciesLink, aplicada na integração): mesmo nome aceito na FFB, mesmo ano e até 1 km de um evento do GBIF. Aceita em 24/12/2026 depois do teste do SinBiota; retirou 11.422 eventos do SinBiota e 739 de outros registros sem número, sem mudar os pares hexágono × espécie novos.
 
 O casamento só por catálogo ou só pela primeira chave subestima a sobreposição. O INPA, por exemplo, publica no GBIF sem ano e com o nome do coletor em outra ordem.
 
-**Cobertura:** completa desde 24/12/2026 (27 UFs, em quatro partes). O speciesLink acrescenta 226.380 eventos aos 3.832.706 do GBIF (12,4% dos eventos utilizáveis do speciesLink). Os 28 pontos massivos próprios do speciesLink foram revisados pelo Mario e aplicados às duas fontes: o GBIF lê `pontos_massivos_revisados_todos.csv` (256 + 28 pontos), porque uma coordenada classificada vale para qualquer fonte. Planilha "Revisão dos pontos massivos — speciesLink flora" (https://claude.ai/artifact/PBGNjcNnAKuaoNV6o4pgZi). Detalhe em `kb/ocorrencias/specieslink_api.md` §9.2–§9.6.
+**Cobertura:** completa desde 24/12/2026 (27 UFs, em quatro partes). O speciesLink acrescenta 204.169 eventos aos 3.814.525 do GBIF, já com a chave 4 tolerante e sem os eventos fora dos hexágonos com área no Brasil (em análise, sem algas: 196.913 e 3.765.710). Até 24/12/2026 a integração não descartava esses eventos, e a métrica de hexágonos que passam a ter dados estava inflada (1.659; o valor correto é 320). Ver `kb/ocorrencias/specieslink_api.md` §9.8. Os 28 pontos massivos próprios do speciesLink foram revisados pelo Mario e aplicados às duas fontes: o GBIF lê `pontos_massivos_revisados_todos.csv` (256 + 28 pontos), porque uma coordenada classificada vale para qualquer fonte. Planilha "Revisão dos pontos massivos — speciesLink flora" (https://claude.ai/artifact/PBGNjcNnAKuaoNV6o4pgZi). Detalhe em `kb/ocorrencias/specieslink_api.md` §9.2–§9.6.
 
 **Natureza:** reversível. A base é regerada a cada mudança nas regras ou nas revisões.
 
@@ -199,6 +201,8 @@ Teste crítico:
 1. **Erros de casamento nos dois sentidos.** Grafias muito diferentes do coletor escapam e inflam o "novo". Sobrenomes comuns com número baixo podem casar por acaso e esconder registros novos. Não há conjunto de referência para medir as duas taxas. Uma amostra conferida à mão daria a ordem de grandeza; deve começar pelas coleções grandes que publicam nas duas redes (INPA, UnB, IBGE, RON, HSTM).
 2. **O GBIF tem precedência sem critério de qualidade.** Quando o evento existe nas duas bases, fica a versão do GBIF, mesmo que a do speciesLink tenha coordenada melhor. Para o diagnóstico na grade, o efeito deve ser pequeno, mas não foi medido.
 3. **Falhas de metadado de coleção inflam o acréscimo.** A coleção 719 (HRSN/UNIVASF) vinha sem sigla, e cerca de 14 mil eventos dela pareciam novos. A checagem das coleções com 1.000 ou mais eventos novos (§9.6) não achou outro caso igual, mas a checagem não cobre as coleções menores.
+6. **Pontos fora da grade.** A integração descarta eventos em hexágonos sem área no Brasil (18 mil do GBIF, 10 mil do speciesLink). Junto com os erros de coordenada saem registros de praia ou mangue com coordenada um pouco mar adentro.
+5. **Chave 4 tolerante pode retirar coleta legítima.** Duas coletas diferentes da mesma espécie, no mesmo ano e a menos de 1 km, num sítio muito coletado, passam por duplicata. Como a regra só atinge registros sem número de coleta e não mudou os pares hexágono × espécie novos, a perda de informação medida é nula; a perda de esforço real, se houver, não foi medida.
 4. **Pontos massivos** precisam de revisão manual sempre que o speciesLink for baixado de novo: coordenadas novas com 1.000 ou mais registros aparecem sem classificação.
 
 ### D9. Escopo das análises: plantas terrestres; diagnóstico sobre ocorrências (24/12/2026)
@@ -207,16 +211,114 @@ Teste crítico:
 1. **Algas ficam na base como registros, mas saem das análises** de viés, completude e riqueza, nas duas fontes. Na base integrada, a coluna `grupo_ffb` vem da FFB e `em_analise` = FALSE para `grupo_ffb` = Algas. Entram nas análises: angiospermas, gimnospermas, samambaias e licófitas, briófitas.
 2. **O diagnóstico é sobre ocorrências, não sobre coleções.** Registros que não são espécimes de herbário ficam: inventários do SinBiota (FAPESP), observações derivadas do HbVirtFlBras, MachineObservation (FMM) e, no GBIF, as observações (iNaturalist sem coordenada oculta e outras). A coluna `tipo_evidencia` identifica cada tipo.
 
-Efeito: saem das análises 51.801 eventos do GBIF e 8.560 do speciesLink (algas). Ficam em análise 3.780.905 eventos do GBIF e 217.820 do speciesLink. Na grade (só nativas): 1.659 hexágonos sem registro no GBIF ganham dados, 395 passam a suficientes, e 562 espécies nativas só aparecem no speciesLink (eram 1.270 com as algas), 28 delas ameaçadas (20 EN, 4 CR, 4 VU). Script: `scripts/integrar_ocorrencias_flora.py` (novo argumento: a lista de nomes aceitos da FFB).
+Efeito: saem das análises 51.801 eventos do GBIF e 8.560 do speciesLink (algas). Ficam em análise 3.780.905 eventos do GBIF e 217.820 do speciesLink (206.132 depois da chave 4 tolerante). Na grade (só nativas): 1.659 hexágonos sem registro no GBIF ganham dados, 395 passam a suficientes, e 562 espécies nativas só aparecem no speciesLink (eram 1.270 com as algas), 28 delas ameaçadas (20 EN, 4 CR, 4 VU). Script: `scripts/integrar_ocorrencias_flora.py` (novo argumento: a lista de nomes aceitos da FFB).
 
 **Natureza:** reversível. As algas continuam na base; basta mudar `GRUPOS_FORA_DA_ANALISE` no script.
 
 Teste crítico:
 
-1. **Ocorrência sem número de coleta é deduplicada pior.** SinBiota e FMM só casam com o GBIF pela chave 4 (coordenada + ano + nome). Se um inventário do SinBiota tem vouchers num herbário que publica no GBIF com coordenada um pouco diferente, o mesmo evento entra duas vezes. Isso infla o esforço justamente onde o SinBiota se concentra (SP, 24 mil eventos). **Resultado do teste (24/12/2026, `scripts/teste_duplicacao_sinbiota_sp.py`):** a duplicação é provável. 93% dos 17,3 mil eventos do SinBiota no SP têm no GBIF a mesma espécie, no mesmo ano, a menos de 100 m (referência, outros espécimes novos do speciesLink: 70%). O SinBiota acrescenta 0,015 par hexágono × espécie novo por evento (referência: 0,44), e em 98% dos casos a espécie já estava no hexágono. Com o número de eventos controlado por rarefação, tirar o SinBiota não reduz as espécies por evento; elas sobem um pouco. Conclusão: o SinBiota soma esforço sem somar informação. Ver `kb/ocorrencias/specieslink_api.md` §9.7. Proposta em aberto: tornar a chave 4 tolerante (mesma espécie aceita, mesmo ano, até 1 km) para registros sem número de coleta, em todas as fontes.
+1. **Ocorrência sem número de coleta é deduplicada pior.** SinBiota e FMM só casam com o GBIF pela chave 4 (coordenada + ano + nome). Se um inventário do SinBiota tem vouchers num herbário que publica no GBIF com coordenada um pouco diferente, o mesmo evento entra duas vezes. Isso infla o esforço justamente onde o SinBiota se concentra (SP, 24 mil eventos). **Resultado do teste (24/12/2026, `scripts/teste_duplicacao_sinbiota_sp.py`, corrigido no mesmo dia):** 61% dos 17,3 mil eventos do SinBiota no SP têm no GBIF a mesma espécie, no mesmo ano, a menos de 100 m, contra 7% na referência (outros espécimes novos do speciesLink). O SinBiota acrescenta 0,015 par hexágono × espécie novo por evento (referência: 0,44). Resolvido com a chave 4 tolerante (D8, item 4t). Ver `kb/ocorrencias/specieslink_api.md` §9.7.
 2. **Observações históricas derivadas repetem espécimes.** O HbVirtFlBras (1825–1840) reproduz coletas históricas de herbários europeus, que podem estar no GBIF com outra coordenada. O efeito fica restrito ao período histórico (D6), que já é tratado à parte.
 3. **Unidades de esforço diferentes.** Um inventário de parcela gera muitos eventos num ponto e numa data; uma coleta de herbário, poucos. Contar eventos mistura os dois. Para o diagnóstico de onde há informação, isso é aceitável; para riqueza padronizada por esforço, `tipo_evidencia` deve entrar como estrato ou covariável.
 4. **Registros fora da FFB.** Cianobactérias e outros grupos sem casamento com a FFB já ficam fora das métricas por `origem` = fora_da_ffb. Um nome de planta terrestre sem casamento com a FFB fica com `grupo_ffb` vazio e `em_analise` = TRUE, mas também fora das métricas de nativas.
+
+### D10. Riqueza por hexágono: padronização por cobertura, primeiro corte 0,7 (24/12/2026)
+
+**Decisão:** a riqueza de flora nativa por hexágono será comparada padronizada por cobertura amostral (Chao & Jost 2012), com **cobertura 0,7** como primeiro corte. Entram os hexágonos que já têm cobertura de 0,7 ou mais (rarefação) e os que chegam a 0,7 extrapolando até o dobro da amostra (Chao et al. 2014), com os mínimos de 20 eventos e 10 espécies. A visão nacional continua sendo de esforço e de onde há informação; a riqueza será lida em recortes regionais, como os biomas. Script: `scripts/hex_padronizaveis_cobertura.py`.
+
+**Hexágonos padronizáveis a 0,7** (de 21.880 com área no Brasil):
+
+| Janela temporal | Eventos de nativas | Já com 0,7 | Chegam a 0,7 extrapolando | Total | % do país |
+|---|---|---|---|---|---|
+| Todos os anos | 2.971.965 | 2.810 | 2.742 | 5.552 | 25,4 |
+| A partir de 1985 | 2.485.650 | 2.475 | 2.533 | 5.008 | 22,9 |
+| A partir de 2000 | 2.010.041 | 2.014 | 2.153 | 4.167 | 19,0 |
+
+**Níveis alcançáveis** (todos os anos; mapa `mapa_hex_niveis_padronizacao.png`). Como a cobertura extrapolada a 2n nunca é menor que a observada, "padronizável a C" equivale a cobertura(2n) ≥ C, e as classes são encaixadas. Hexágonos padronizáveis em cada nível (acumulado): 0,5: 7.427; 0,6: 6.659; 0,7: 5.552; 0,8: 4.171; 0,9: 2.212. Sem dados suficientes ou com cobertura abaixo de 0,5: 9.517; sem eventos de nativas: 4.936. Esse mapa mostra até que nível cada hexágono é comparável; um mapa de riqueza, ao contrário, deve usar um nível só, porque misturar níveis compara hexágonos com completudes diferentes.
+
+> **NÃO USAR a tabela por bioma abaixo (aviso de 28/12/2026).** Um erro no script deu o bioma dominante errado a cerca de 820 hexágonos de borda. As contagens de hexágonos corretas, com os biomas de 2025, são: Amazônia 10.838, Cerrado 5.027, Mata Atlântica 2.873, Caatinga 2.186, Pampa 534, Pantanal 406 e 581 de transição. As colunas de eventos, padronizáveis e completude, e as leituras que saem delas, aguardam recálculo com a base integrada de ocorrências. Os totais nacionais acima não são afetados. Detalhes: `kb/grade/biomas_2025_hexagonos.md`, §3.
+
+**Biomas (24/12/2026).** Camada: IBGE, Biomas do Brasil 1:250.000, 2019 (`lm_bioma_250.shp`, SIRGAS 2000, 6 biomas), enviada pelo Mario. Cada hexágono recebe a fração de cada bioma e o bioma dominante (simplificação de 100 m nos polígonos); 1.640 hexágonos são de transição (bioma dominante com menos de 75% da área) e 10 ficam sem bioma (ilhas oceânicas). Script: `scripts/biomas_hexagonos_completude.py`; saída `biomas_flora_hex_bioma.parquet`.
+
+| Bioma | Hexágonos | Eventos de nativas | Padronizáveis a 0,7: todos os anos | a partir de 1985 | a partir de 2000 | Espécies da FFB no domínio registradas no bioma |
+|---|---|---|---|---|---|---|
+| Amazônia | 11.047 | 490.005 | 1.329 (12,0%) | 1.047 (9,5%) | 705 (6,4%) | 85,5% de 13.413 |
+| Caatinga | 2.379 | 516.578 | 1.044 (43,9%) | 967 (40,6%) | 892 (37,5%) | 87,9% de 5.235 |
+| Cerrado | 5.004 | 720.851 | 1.623 (32,4%) | 1.480 (29,6%) | 1.161 (23,2%) | 81,8% de 13.289 |
+| Mata Atlântica | 2.647 | 1.169.297 | 1.341 (50,7%) | 1.312 (49,6%) | 1.236 (46,7%) | 83,7% de 18.111 |
+| Pampa | 466 | 38.121 | 130 (27,9%) | 123 (26,4%) | 119 (25,5%) | 69,0% de 3.095 |
+| Pantanal | 327 | 36.953 | 84 (25,7%) | 78 (23,9%) | 53 (16,2%) | 63,3% de 1.783 |
+
+Leitura e cuidados:
+- **A comparação com a FFB é circular em parte.** Os domínios que a FFB atribui às espécies vêm em boa parte dos mesmos espécimes de herbário que estão no GBIF e no speciesLink. Uma porcentagem alta (82%–88% nos quatro maiores biomas) é esperada e não prova completude; o que informa são as lacunas: Pampa e Pantanal (63%–69%) e, por grupo, as briófitas do Pantanal (10%) e do Pampa (43%). Tabela por grupo em `biomas_flora_completude_ffb_grupos.csv`.
+- **Espécies registradas fora da lista da FFB do domínio** (de 1.208 no Pampa a 6.930 na Caatinga): somam três efeitos que esta conta não separa: atribuição do evento ao bioma dominante do hexágono, diferença entre os biomas do IBGE e os domínios da FFB (enclaves, como a Chapada Diamantina dentro da Caatinga do IBGE) e erros de identificação ou de coordenada.
+- **Janela temporal:** a Amazônia e o Pantanal são os biomas mais sensíveis. De todos os anos para a partir de 2000, os padronizáveis caem 47% na Amazônia e 37% no Pantanal, contra 8% na Mata Atlântica.
+
+**Janela temporal (decidida pelo Mario em 24/12/2026):** a mesma para todos os biomas, com os três cortes apresentados lado a lado nesta fase exploratória: todos os anos, a partir de 1985 e a partir de 2000. A partir de 1985 coincide com o início da série do MapBiomas.
+
+**Em aberto:** estratificação por tipo de evidência.
+
+#### O "mapa errado": registros excluídos pelos filtros (24/12/2026)
+
+Para apresentar ao GT o efeito dos filtros de qualidade. Script: `scripts/mapa_registros_excluidos.py`; figuras `registros_excluidos_tres_mapas.png` (sem filtros | só excluídos | mantidos) e `registros_excluidos_por_motivo.png` (seis motivos); funil em `registros_excluidos_funil.csv`. Cada registro excluído conta em um só motivo, o primeiro desta ordem: fora do Brasil, coordenada do município, sede ou cidade, grosseiro, uma casa decimal, coordenada suspeita, incerteza alta ou oculta, reúso histórico-GPS, outros.
+
+| Etapa (registros de flora com coordenada) | GBIF | speciesLink |
+|---|---|---|
+| Registros com coordenada | 5.885.625 | 6.921.277 |
+| Fora do Brasil | 28.484 | 50.208 |
+| Coordenada atribuída pelo município | — | 2.900.541 |
+| Sede, cidade ou herbário (revisão manual) | 148.926 | 108.988 |
+| Coordenada grosseira (revisão manual) | 281.862 | 178.916 |
+| Uma casa decimal | 77.112 | 66.447 |
+| Fora do município declarado | — | 874.060 |
+| Incerteza alta ou coordenada oculta | 165.296 | — |
+| Reúso histórico-GPS | 126.096 | 81.302 |
+| Outros (tipo excluído, identificação automática) | 135.058 | 4.127 |
+| Registros mantidos | 4.922.791 | 2.656.688 |
+| Eventos únicos na base integrada | 3.814.525 | 204.169 (sem duplicatas do GBIF) |
+| Eventos em análise (sem algas) | 3.765.710 | 196.913 |
+
+Leitura:
+- **As exclusões se concentram.** Os 718 mil registros de sede, cidade, herbário e coordenada grosseira caem em só 141 hexágonos. Os 2,9 milhões de coordenadas atribuídas pelo município caem em 3.835 hexágonos, um ponto por município. Sem filtro, esses pontos viram falsos centros de diversidade.
+- **O mapa sem filtros parece completo e enganosamente uniforme no Sudeste e no Nordeste:** 40% dos registros com coordenada saem nos filtros, e mais 1,4 milhão de eventos saem na deduplicação.
+- **Riqueza observada sem e com filtros** (`scripts/mapa_riqueza_sem_com_filtros.py`; figura `riqueza_sem_com_filtros.png`; tabela dos 20 maiores falsos centros em `riqueza_sem_com_filtros_falsos_centros.csv`). Mesmo universo nos dois mapas: espécies nativas de plantas terrestres com nome aceito na FFB. Sem filtros, 326 hexágonos passam de 1.000 espécies; com filtros, 99. Em 1.649 hexágonos aparecem mais de 100 espécies só nos dados crus, e em 82 mais de 1.000. Os casos mais fortes: São José do Xingu (MT), 4.447 espécies sem filtros contra 4 com filtros (ponto revisado como grosseiro); Peixoto de Azevedo (MT), 3.719 contra 375; Tapauá (AM), 2.623 contra 0; Augusto de Lima (MG), 2.742 contra 109; Altamira (PA), 1.794 contra 2. Nas capitais (São Paulo, Rio de Janeiro, Belo Horizonte, Brasília, Manaus), a riqueza crua dobra ou triplica por causa de herbários e de coordenadas da sede. A riqueza com filtros continua sendo observada, dependente do esforço: o par serve para mostrar o erro, não como mapa de riqueza.
+- **Ponto a revisar:** "fora do município declarado" (874 mil registros do speciesLink) se espalha pelo país inteiro, com mais força nos limites municipais. Parte pode ser coordenada boa com município mal declarado ou divisa recente. É o filtro mais conservador, e seu custo não foi medido.
+
+**Natureza:** reversível. O nível é um parâmetro do script.
+
+Teste crítico:
+
+1. **0,7 compara sobretudo as espécies comuns.** A esse nível, a riqueza padronizada reflete a fração dominante da comunidade; diferenças entre hexágonos em espécies raras, onde estão muitas ameaçadas e endêmicas, ficam de fora. Para essas, a riqueza padronizada não é a métrica certa. Teste de sensibilidade: repetir a 0,6 e a 0,8 e ver se a ordem dos hexágonos se mantém.
+2. **Coletas de herbário não são amostras ao acaso.** Coletores evitam recoletar espécies comuns e procuram as raras, o que infla os singletons, baixa a cobertura estimada e altera a riqueza extrapolada. O viés atinge toda a base; a comparação entre hexágonos é mais confiável que os valores absolutos.
+3. **Os hexágonos padronizáveis não são uma amostra do país.** Concentram-se no Sudeste, no Sul, no litoral nordestino, no DF e em torno de cidades e rios da Amazônia. Um padrão de riqueza só com eles pode reproduzir o mapa do esforço. Antes de interpretar, testar a representatividade ambiental (classes do MapBiomas, relevo, clima) dos hexágonos padronizáveis em relação ao bioma.
+4. **Extrapolação perto do limite é instável.** Metade dos hexágonos padronizáveis (2.742) depende de extrapolação. Os resultados devem informar se cada valor vem de rarefação ou de extrapolação (coluna `modo`).
+
+### D11. Uso e cobertura por hexágono: MapBiomas Coleção 11, legenda até o nível 3 e perfil fisionômico (25/12/2026)
+
+**Contexto:** o foco do GT é a perda, a dinâmica e a composição do uso com o MapBiomas. A grade de 40.000 ha (D5) recebe métricas agregadas por hexágono; ponto de ocorrência não é cruzado com pixel (D4).
+
+**Decisão (Mario):**
+1. Só a **Coleção 11** (1985–2025, 30 m). Nenhuma série mistura coleções.
+2. Legenda **agregada nos níveis 1, 2 e 3**, com cada nível separado nos resultados. O nível 3 só existe na agricultura (lavoura temporária e perene); o nível 4 (culturas) fica fora.
+3. **Perfil de cada hexágono pela composição da vegetação natural**, em três grupos: florestal (F: 3, 6, 5, 49), savânica (S: 4, 7) e campestre e arbustiva (C: 12, 77, 11, 84, 50, 32, 29).
+4. **Perfil composto (25/12/2026):** além do grupo dominante, o perfil mostra a diversidade de fisionomias: código ordenado dos grupos com pelo menos 10% da nativa, tipologia ternária (puros, mosaicos de dois, mosaico triplo), número de grupos, Shannon e equitabilidade, e diversidade de classes nativas de nível 2.
+5. **Estado e dinâmica da vegetação nativa:** incluir os vetores do módulo de degradação do MapBiomas (ATBD v2, beta): fragmentos e tamanho, borda e idade da borda, isolamento, morfologia, fogo, idade da vegetação secundária e, na Amazônia, distúrbio de dossel e corte seletivo. Os vetores de paisagem do módulo foram feitos sobre a LULC col. 10.1: recalcular com a col. 11 ou usar como exceção documentada (em aberto).
+
+Especificação técnica (asset, tabela de legenda, métricas, execução) em `kb/mapbiomas/metricas_col11_hexagonos.md`, a partir da base de conhecimento do MapBiomas do Mario (pasta KB_MapBiomas no Google Drive, v0.11).
+
+**Em aberto:** limiares da tipologia ternária e do código composto; separar C seco (12, 77, 29, 50) de C úmido (11, 84, 32) ou não; manter 29 e 32 na vegetação nativa (o módulo de degradação não os conta); vetores de degradação recalculados com a col. 11 ou usados do módulo (col. 10.1); distâncias de borda a reportar; script em Python ou JavaScript.
+
+**Natureza:** reversível. A tabela de legenda e os grupos ficam em parâmetros do script.
+
+Teste crítico:
+
+1. **O agrupamento F/S/C não é o nível 1 do MapBiomas.** No MapBiomas a savana está dentro de "Floresta". Quem comparar nossos números de nível 1 com o perfil fisionômico vai ver "Floresta" maior que F. Os resultados precisam trazer as duas leituras, com essa explicação.
+2. **O grupo C não é homogêneo entre biomas.** A classe 77 só existe na Caatinga, e o afloramento rochoso (29) voltou a incluir campo e cerrado rupestre. Um mesmo pC significa fisionomias diferentes na Caatinga e no Espinhaço. Comparar o perfil dentro de cada bioma, não entre biomas.
+3. **A perda de S e C é mais incerta que a de F.** A pastagem tem omissão de 25% no início da série e 12% nos anos recentes, confundida com formação florestal e savânica; a acurácia de nível 2 no Cerrado é de 79,9%. Mapas de perda por fisionomia devem vir com essa ressalva, e as transições lentas (campo↔savana) não se justificam pela acurácia oficial.
+4. **Mosaico de Usos (21) decide parte da perda.** Na col. 10, 42,8% dos pontos de 21 eram vegetação natural em 2023. Toda métrica de perda sai com 21 como uso e como incerto.
+6. **Diversidade de fisionomias depende da legenda, não só da paisagem.** Um hexágono "FSC" na Amazônia pode ser floresta com savana arborizada classificada como floresta e campinarana como campo; no Cerrado, o mesmo código descreve outra coisa. A diversidade de fisionomias compara bem dentro de um bioma; entre biomas, só com a Tabela 1 do ATBD de degradação ao lado.
+7. **Vetores de degradação em outra coleção.** Os do módulo vêm da LULC 10.1 e do Fogo 4.1. Combinar com a col. 11 sem recalcular viola a regra da própria base de conhecimento (nunca misturar coleções). Se usados, só como indicadores de estado por hexágono, nunca cruzados classe a classe.
+5. **Camada de biomas desatualizada em relação ao MapBiomas.** A D10 usou o IBGE 2019; o MapBiomas usa o IBGE 2025. **Resolvido em 28/12/2026:** a camada de 2025 está na grade; só 76 hexágonos trocam de bioma dominante, todos entre Cerrado e Mata Atlântica.
 
 ## 4. Regras comuns de uso dos dados
 
@@ -254,6 +356,12 @@ Teste crítico:
 | Fauna: comparação | `dados/comparacao_fauna_148_2022_vs_2026.csv` | `scripts/comparar_listas_fauna.py` |
 | Ocorrências: speciesLink preparado (D8) | `specieslink_plantae_preparado.parquet` (todas as partes juntas) (fora do repositório, por tamanho) + `_resumo_uf.csv` | `scripts/baixar_specieslink.py` (roda no computador do Mario), `scripts/preparar_ocorrencias_specieslink.py` |
 | Ocorrências: base integrada GBIF + speciesLink (D8, D9: colunas `grupo_ffb` e `em_analise`) | `ocorrencias_flora_integrada.parquet` (fora do repositório, por tamanho) + `_efeito_specieslink.json` | `scripts/integrar_ocorrencias_flora.py` |
+| Mapas de esforço e completude da base integrada (D8, D9) | `mapa_flora_integrada_esforco.png`, `_completude.png`, `_por_hex.parquet`, `_resumo.json` | `scripts/mapa_esforco_completude_integrada.py` |
+| Hexágonos padronizáveis por cobertura (D10) | `hex_padronizaveis_cob07_todos.parquet`, `_resumo.json`, `mapa_hex_padronizaveis_cob07.png`, `hex_niveis_padronizacao_todos.parquet`, `mapa_hex_niveis_padronizacao.png` | `scripts/hex_padronizaveis_cobertura.py` |
+| Biomas por hexágono e completude por bioma contra a FFB (D10) | `biomas_flora_hex_bioma.parquet`, `_resumo_biomas.csv`, `_completude_ffb_grupos.csv` | `scripts/biomas_hexagonos_completude.py` |
+| Biomas 2019 e 2025, domínio e região por hexágono (sem ocorrências) | `biomas_2025/dados/hex_biomas_2019_2025.parquet` e `.csv`, `manchas_que_mudaram.gpkg`, resumos | `scripts/biomas_hexagonos_2019_vs_2025.py`, `scripts/mapa_mudancas_biomas.py` |
+| "Mapa errado": registros excluídos por motivo | `registros_excluidos_tres_mapas.png`, `_por_motivo.png`, `_funil.csv`, `_por_hex.parquet` | `scripts/mapa_registros_excluidos.py` |
+| Riqueza observada sem e com filtros (falsos centros) | `riqueza_sem_com_filtros.png`, `_por_hex.parquet`, `_falsos_centros.csv` | `scripts/mapa_riqueza_sem_com_filtros.py` |
 | Teste de duplicação do SinBiota no SP (D9) | `dados/ocorrencias/specieslink/teste_sinbiota_sp_*.csv` | `scripts/teste_duplicacao_sinbiota_sp.py` |
 | Grade de análise (D5) | `dados/grade/hex_40k_albers.gpkg`, `.parquet`, `_parametros.json`, `_bordas_diagnostico.json` | `scripts/gerar_grade_hex_40k_albers.py`, depois `scripts/classificar_bordas_grade.py` (limites: IBGE `BR_Pais_2025.shp` e `datasets/geo-countries`, fora do repositório) |
 
@@ -273,16 +381,30 @@ Reprodutibilidade: todos os CSVs podem ser regenerados a partir dos PDFs e do Dw
 - [ ] D4: definir a deduplicação entre portais por provedor original antes de medir a complementaridade (GBIF agrega parte do speciesLink e todo o iNaturalist de grau de pesquisa).
 - [ ] D1 × GT: verificar se o GT tem acesso às categorias globais da IUCN, além dos polígonos.
 - [x] D6: coordenada reutilizada → variante A, fora do mapa, com a revisão manual prevalecendo (20/12/2026).
+- [x] D10: camada de biomas (IBGE 1:250.000, 2019) carregada e atribuída aos hexágonos (24/12/2026); atribuição com erro, substituída em 28/12/2026.
+- [x] D10: janela temporal decidida (24/12/2026): três cortes iguais para todos os biomas (todos os anos, a partir de 1985, a partir de 2000).
+- [ ] D10: decidir a estratificação por tipo de evidência.
+- [ ] Avaliar o custo do filtro "fora do município declarado" do speciesLink (874 mil registros): amostra conferida à mão ou distância até o limite municipal.
+  - Hipótese do Mario (24/12/2026): parte desses registros vem de municípios desmembrados depois da coleta (o rótulo traz o município de origem; a checagem usaria a malha atual). Teste proposto: (1) município atual onde o ponto cai; (2) pela evolução da divisão territorial do IBGE, verificar se o município declarado era, no ano da coleta, o de origem desse território: se sim, recuperar o registro; (3) separar os pontos a poucos km do limite do município declarado (divisa ou precisão). Antes: confirmar com o CRIA se o teste de consistência usa a malha atual ou uma malha datada. [VERIFICAR] nome, formato e cobertura temporal do produto histórico do IBGE.
+- [ ] D10: completude por bioma contra a lista da FFB por domínio: feita em 24/12/2026 com erro de bioma dominante, a refazer; comparação em parte circular.
+- [ ] D10: separar, nas espécies registradas fora da lista da FFB do domínio, o efeito de borda (atribuição pelo bioma dominante) do efeito de enclave e de erro.
+- [ ] D10: testar a representatividade ambiental dos hexágonos padronizáveis; sensibilidade a 0,6 e 0,8.
+- [ ] D11: decidir limiares do perfil composto, divisão do grupo C, 29 e 32 na nativa, vetores de degradação (recalcular com a col. 11 ou usar os do módulo), distâncias de borda e linguagem do script.
+- [x] D11: camada de biomas do IBGE 2025 atribuída à grade (28/12/2026) → `kb/grade/biomas_2025_hexagonos.md`.
+- [ ] D10: **recalcular a tabela por bioma** com o script corrigido e os biomas de 2025 (precisa de `ocorrencias_flora_integrada.parquet`).
+- [ ] D10/D11: decidir se os domínios naturais do IBGE entram como estrato secundário dentro do bioma.
+- [ ] D11: obter o ATBD do módulo de degradação correspondente à col. 11 (o Mario vai buscar). O lido em 25/12/2026 (versão 2, beta, maio de 2026) está desatualizado: usa LULC col. 10.1 e Fogo 4.1. Revisar a seção 3.1 de `kb/mapbiomas/metricas_col11_hexagonos.md` e a decisão sobre recalcular os vetores quando chegar.
+- [ ] D11: escrever e rodar o script GEE (área por classe e ano por hexágono; transições por grupo; estabilidade).
 - [ ] D8: conferir à mão uma amostra do casamento por evento; começar pelas coleções grandes que publicam nas duas redes.
 - [x] D9: teste de duplicação do SinBiota no SP feito (24/12/2026): duplicação provável.
-- [ ] D8/D9: decidir se a chave 4 passa a ser tolerante (mesma espécie aceita, mesmo ano, até 1 km) para registros sem número de coleta.
+- [x] D8: chave 4 tolerante aplicada (24/12/2026).
 - [x] Versionar dados e scripts em git → https://github.com/barroso2501/especies (14/12/2026).
 - [ ] Adicionar ao repositório um arquivo de licença e a atribuição das fontes, porque a Flora e Funga do Brasil exige atribuição (CC BY 4.0).
 
 **Flora**
 - [ ] Verificar no CNCFlora as 61 saídas que a FFB indica como reais, entre elas *Ocotea porosa*, *O. odorifera* e *O. catharinensis*.
 - [ ] Resolver o conflito *Barbacenia squamata* (CR e EN herdadas de dois sinônimos).
-- [ ] Decidir se as algas (5.106 espécies na FFB) entram no escopo "flora".
+- [x] Algas (5.106 espécies na FFB): ficam como registros, fora das análises (D9, 24/12/2026).
 
 **Funga**
 - [ ] Conferir a lista de 24 espécies no PDF certificado do DOU.

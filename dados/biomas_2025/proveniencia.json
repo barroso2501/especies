@@ -1,0 +1,21 @@
+{
+  "entradas_sha256": {
+    "hex_40k_albers.parquet": "66c83ab4680c3fa2d9b29e83f3ac8d236851d85a53a359975b9ab71fa4fa5e02",
+    "biomes_2019.parquet": "3ef8c7d8e40593494b975d3d8d80fcd97245e09ffef60c39074142c2e67043cb",
+    "dmRgNtTrBmBr_v2025_regioes_vetor_e250K.shp": "6ba51a5653367c09b2d9bbc29881a2899a29455f64d7aba0ea103b8a9975356b"
+  },
+  "hexagonos": 21884,
+  "sem_bioma_2019": 13,
+  "sem_bioma_2025": 13,
+  "transicao_2019": 636,
+  "transicao_2025": 581,
+  "mudaram_de_bioma": 83,
+  "alguma_fracao_mudou_mais_de_1pp": 181,
+  "frac_regiao_>=_0.75": 18172,
+  "frac_dominio_>=_0.75": 19530,
+  "python": "3.13.18",
+  "geopandas": "1.2.1",
+  "shapely": "2.2.0",
+  "pandas": "3.0.5",
+  "numpy": "2.5.3"
+}
