@@ -1,0 +1,15 @@
+{
+  "entradas_sha256": {
+    "ocorrencias_flora_integrada (24/12/2026 19:10 no zip, arquivo _5)": "2c891f25460cb512f4273777502597b255cfec548c55d571456c92700da615ff",
+    "ffb_393.434_flora_nomes_aceitos.csv": "8f6d1d1a81a7d375fc9ea0a635c8e6f73a9aef18d199a7f50d265e4dc5c50c1d",
+    "hex_40k_albers.parquet (regenerada)": "66c83ab4680c3fa2d9b29e83f3ac8d236851d85a53a359975b9ab71fa4fa5e02",
+    "regioes_v2025.shp": "6ba51a5653367c09b2d9bbc29881a2899a29455f64d7aba0ea103b8a9975356b"
+  },
+  "script_sha256": "408238b329e546886a98eb012f211f1ee6f6f9d587548cc8fb028df7b5e6c111",
+  "controle": "o script antigo, com esta base, reproduz a tabela da D10 de 24/12/2026",
+  "python": "3.13.18",
+  "duckdb": "2.0.1",
+  "geopandas": "1.2.1",
+  "shapely": "2.2.0",
+  "pandas": "3.0.5"
+}

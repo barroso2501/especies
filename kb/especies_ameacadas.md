@@ -236,23 +236,22 @@ Teste crítico:
 
 **Níveis alcançáveis** (todos os anos; mapa `mapa_hex_niveis_padronizacao.png`). Como a cobertura extrapolada a 2n nunca é menor que a observada, "padronizável a C" equivale a cobertura(2n) ≥ C, e as classes são encaixadas. Hexágonos padronizáveis em cada nível (acumulado): 0,5: 7.427; 0,6: 6.659; 0,7: 5.552; 0,8: 4.171; 0,9: 2.212. Sem dados suficientes ou com cobertura abaixo de 0,5: 9.517; sem eventos de nativas: 4.936. Esse mapa mostra até que nível cada hexágono é comparável; um mapa de riqueza, ao contrário, deve usar um nível só, porque misturar níveis compara hexágonos com completudes diferentes.
 
-> **NÃO USAR a tabela por bioma abaixo (aviso de 28/12/2026).** Um erro no script deu o bioma dominante errado a cerca de 820 hexágonos de borda. As contagens de hexágonos corretas, com os biomas de 2025, são: Amazônia 10.838, Cerrado 5.027, Mata Atlântica 2.873, Caatinga 2.186, Pampa 534, Pantanal 406 e 581 de transição. As colunas de eventos, padronizáveis e completude, e as leituras que saem delas, aguardam recálculo com a base integrada de ocorrências. Os totais nacionais acima não são afetados. Detalhes: `kb/grade/biomas_2025_hexagonos.md`, §3.
-
-**Biomas (24/12/2026).** Camada: IBGE, Biomas do Brasil 1:250.000, 2019 (`lm_bioma_250.shp`, SIRGAS 2000, 6 biomas), enviada pelo Mario. Cada hexágono recebe a fração de cada bioma e o bioma dominante (simplificação de 100 m nos polígonos); 1.640 hexágonos são de transição (bioma dominante com menos de 75% da área) e 10 ficam sem bioma (ilhas oceânicas). Script: `scripts/biomas_hexagonos_completude.py`; saída `biomas_flora_hex_bioma.parquet`.
+**Biomas (recalculado em 28/12/2026).** Camada: IBGE, Biomas 1:250.000, versão **2025**, obtida do vetor de Domínios e Regiões Naturais. Cada hexágono recebe a fração de cada bioma e o bioma dominante; 581 hexágonos são de transição (dominante com menos de 75%) e 20 ficam sem bioma (ilhas oceânicas e pontas de costa e fronteira). Script: `scripts/biomas_hexagonos_completude.py`; saídas `biomas2025_flora_*`. **Esta tabela substitui a de 24/12/2026**, que tinha o bioma dominante errado em cerca de 820 hexágonos (`kb/grade/biomas_2025_hexagonos.md`, §3).
 
 | Bioma | Hexágonos | Eventos de nativas | Padronizáveis a 0,7: todos os anos | a partir de 1985 | a partir de 2000 | Espécies da FFB no domínio registradas no bioma |
 |---|---|---|---|---|---|---|
-| Amazônia | 11.047 | 490.005 | 1.329 (12,0%) | 1.047 (9,5%) | 705 (6,4%) | 85,5% de 13.413 |
-| Caatinga | 2.379 | 516.578 | 1.044 (43,9%) | 967 (40,6%) | 892 (37,5%) | 87,9% de 5.235 |
-| Cerrado | 5.004 | 720.851 | 1.623 (32,4%) | 1.480 (29,6%) | 1.161 (23,2%) | 81,8% de 13.289 |
-| Mata Atlântica | 2.647 | 1.169.297 | 1.341 (50,7%) | 1.312 (49,6%) | 1.236 (46,7%) | 83,7% de 18.111 |
-| Pampa | 466 | 38.121 | 130 (27,9%) | 123 (26,4%) | 119 (25,5%) | 69,0% de 3.095 |
-| Pantanal | 327 | 36.953 | 84 (25,7%) | 78 (23,9%) | 53 (16,2%) | 63,3% de 1.783 |
+| Amazônia | 10.838 | 480.353 | 1.281 (11,8%) | 1.004 (9,3%) | 683 (6,3%) | 85,3% de 13.413 |
+| Caatinga | 2.186 | 454.624 | 960 (43,9%) | 888 (40,6%) | 823 (37,6%) | 86,8% de 5.235 |
+| Cerrado | 5.027 | 683.196 | 1.598 (31,8%) | 1.453 (28,9%) | 1.133 (22,5%) | 81,2% de 13.289 |
+| Mata Atlântica | 2.873 | 1.265.588 | 1.450 (50,5%) | 1.414 (49,2%) | 1.319 (45,9%) | 84,3% de 18.111 |
+| Pampa | 534 | 43.244 | 147 (27,5%) | 139 (26,0%) | 134 (25,1%) | 70,9% de 3.095 |
+| Pantanal | 406 | 42.853 | 112 (27,6%) | 106 (26,1%) | 71 (17,5%) | 66,2% de 1.783 |
 
 Leitura e cuidados:
-- **A comparação com a FFB é circular em parte.** Os domínios que a FFB atribui às espécies vêm em boa parte dos mesmos espécimes de herbário que estão no GBIF e no speciesLink. Uma porcentagem alta (82%–88% nos quatro maiores biomas) é esperada e não prova completude; o que informa são as lacunas: Pampa e Pantanal (63%–69%) e, por grupo, as briófitas do Pantanal (10%) e do Pampa (43%). Tabela por grupo em `biomas_flora_completude_ffb_grupos.csv`.
-- **Espécies registradas fora da lista da FFB do domínio** (de 1.208 no Pampa a 6.930 na Caatinga): somam três efeitos que esta conta não separa: atribuição do evento ao bioma dominante do hexágono, diferença entre os biomas do IBGE e os domínios da FFB (enclaves, como a Chapada Diamantina dentro da Caatinga do IBGE) e erros de identificação ou de coordenada.
-- **Janela temporal:** a Amazônia e o Pantanal são os biomas mais sensíveis. De todos os anos para a partir de 2000, os padronizáveis caem 47% na Amazônia e 37% no Pantanal, contra 8% na Mata Atlântica.
+- **As conclusões de 24/12 se mantêm:** as proporções mudaram no máximo 3 pontos percentuais, e a ordem dos biomas em completude é a mesma. O que muda são as contagens (Pantanal: 84 para 112 padronizáveis; Mata Atlântica: 1.341 para 1.450; Caatinga: 1.044 para 960).
+- **A comparação com a FFB é circular em parte.** Os domínios que a FFB atribui às espécies vêm em boa parte dos mesmos espécimes de herbário que estão no GBIF e no speciesLink. Uma porcentagem alta (81%–87% nos quatro maiores biomas) é esperada e não prova completude; o que informa são as lacunas: Pampa e Pantanal (71% e 66%) e, por grupo, as briófitas do Pantanal (15%) e do Pampa (46%). Tabela por grupo em `biomas2025_flora_completude_ffb_grupos.csv`.
+- **Espécies registradas fora da lista da FFB do domínio:** de 1.403 no Pampa a 5.970 na Caatinga (eram 1.208 e 6.930 com o erro). **O efeito de borda explica pouco:** só 12% dos casos (de 4% na Amazônia a 20% no Cerrado) vêm apenas de hexágonos com mais de um bioma; os demais têm registro em hexágono inteiramente dentro do bioma. Restam enclaves, lacunas da FFB e erros de identificação ou de coordenada, ainda não separados. De 28% a 44% dos casos têm um único evento no bioma.
+- **Janela temporal:** a Amazônia e o Pantanal continuam os mais sensíveis. De todos os anos para a partir de 2000, os padronizáveis caem 47% na Amazônia e 37% no Pantanal, contra 9% na Mata Atlântica.
 
 **Janela temporal (decidida pelo Mario em 24/12/2026):** a mesma para todos os biomas, com os três cortes apresentados lado a lado nesta fase exploratória: todos os anos, a partir de 1985 e a partir de 2000. A partir de 1985 coincide com o início da série do MapBiomas.
 
@@ -358,7 +357,7 @@ Teste crítico:
 | Ocorrências: base integrada GBIF + speciesLink (D8, D9: colunas `grupo_ffb` e `em_analise`) | `ocorrencias_flora_integrada.parquet` (fora do repositório, por tamanho) + `_efeito_specieslink.json` | `scripts/integrar_ocorrencias_flora.py` |
 | Mapas de esforço e completude da base integrada (D8, D9) | `mapa_flora_integrada_esforco.png`, `_completude.png`, `_por_hex.parquet`, `_resumo.json` | `scripts/mapa_esforco_completude_integrada.py` |
 | Hexágonos padronizáveis por cobertura (D10) | `hex_padronizaveis_cob07_todos.parquet`, `_resumo.json`, `mapa_hex_padronizaveis_cob07.png`, `hex_niveis_padronizacao_todos.parquet`, `mapa_hex_niveis_padronizacao.png` | `scripts/hex_padronizaveis_cobertura.py` |
-| Biomas por hexágono e completude por bioma contra a FFB (D10) | `biomas_flora_hex_bioma.parquet`, `_resumo_biomas.csv`, `_completude_ffb_grupos.csv` | `scripts/biomas_hexagonos_completude.py` |
+| Biomas por hexágono e completude por bioma contra a FFB (D10) | `biomas2025_flora_hex_bioma.parquet`, `_resumo_biomas.csv`, `_completude_ffb_grupos.csv` (os `biomas_flora_*` de 24/12 estão errados) | `scripts/biomas_hexagonos_completude.py` |
 | Biomas 2019 e 2025, domínio e região por hexágono (sem ocorrências) | `biomas_2025/dados/hex_biomas_2019_2025.parquet` e `.csv`, `manchas_que_mudaram.gpkg`, resumos | `scripts/biomas_hexagonos_2019_vs_2025.py`, `scripts/mapa_mudancas_biomas.py` |
 | "Mapa errado": registros excluídos por motivo | `registros_excluidos_tres_mapas.png`, `_por_motivo.png`, `_funil.csv`, `_por_hex.parquet` | `scripts/mapa_registros_excluidos.py` |
 | Riqueza observada sem e com filtros (falsos centros) | `riqueza_sem_com_filtros.png`, `_por_hex.parquet`, `_falsos_centros.csv` | `scripts/mapa_riqueza_sem_com_filtros.py` |
@@ -386,12 +385,12 @@ Reprodutibilidade: todos os CSVs podem ser regenerados a partir dos PDFs e do Dw
 - [ ] D10: decidir a estratificação por tipo de evidência.
 - [ ] Avaliar o custo do filtro "fora do município declarado" do speciesLink (874 mil registros): amostra conferida à mão ou distância até o limite municipal.
   - Hipótese do Mario (24/12/2026): parte desses registros vem de municípios desmembrados depois da coleta (o rótulo traz o município de origem; a checagem usaria a malha atual). Teste proposto: (1) município atual onde o ponto cai; (2) pela evolução da divisão territorial do IBGE, verificar se o município declarado era, no ano da coleta, o de origem desse território: se sim, recuperar o registro; (3) separar os pontos a poucos km do limite do município declarado (divisa ou precisão). Antes: confirmar com o CRIA se o teste de consistência usa a malha atual ou uma malha datada. [VERIFICAR] nome, formato e cobertura temporal do produto histórico do IBGE.
-- [ ] D10: completude por bioma contra a lista da FFB por domínio: feita em 24/12/2026 com erro de bioma dominante, a refazer; comparação em parte circular.
-- [ ] D10: separar, nas espécies registradas fora da lista da FFB do domínio, o efeito de borda (atribuição pelo bioma dominante) do efeito de enclave e de erro.
+- [x] D10: completude por bioma contra a lista da FFB por domínio (refeita em 28/12/2026); comparação em parte circular.
+- [ ] D10: separar, nas espécies registradas fora da lista da FFB do domínio, o efeito de enclave do de erro e de lacuna da FFB. O efeito de borda foi medido em 28/12/2026: 12% dos casos.
 - [ ] D10: testar a representatividade ambiental dos hexágonos padronizáveis; sensibilidade a 0,6 e 0,8.
 - [ ] D11: decidir limiares do perfil composto, divisão do grupo C, 29 e 32 na nativa, vetores de degradação (recalcular com a col. 11 ou usar os do módulo), distâncias de borda e linguagem do script.
 - [x] D11: camada de biomas do IBGE 2025 atribuída à grade (28/12/2026) → `kb/grade/biomas_2025_hexagonos.md`.
-- [ ] D10: **recalcular a tabela por bioma** com o script corrigido e os biomas de 2025 (precisa de `ocorrencias_flora_integrada.parquet`).
+- [x] D10: tabela por bioma recalculada com o script corrigido e os biomas de 2025 (28/12/2026).
 - [ ] D10/D11: decidir se os domínios naturais do IBGE entram como estrato secundário dentro do bioma.
 - [ ] D11: obter o ATBD do módulo de degradação correspondente à col. 11 (o Mario vai buscar). O lido em 25/12/2026 (versão 2, beta, maio de 2026) está desatualizado: usa LULC col. 10.1 e Fogo 4.1. Revisar a seção 3.1 de `kb/mapbiomas/metricas_col11_hexagonos.md` e a decisão sobre recalcular os vetores quando chegar.
 - [ ] D11: escrever e rodar o script GEE (área por classe e ano por hexágono; transições por grupo; estabilidade).
