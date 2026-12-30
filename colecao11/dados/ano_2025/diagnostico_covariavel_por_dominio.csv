@@ -1,0 +1,52 @@
+﻿bioma,dominio,hexagonos,padronizaveis,faixa_p5,faixa_p95,pct_na_faixa
+Amazônia,Floresta Densa da Amazônia Central,861,108,64.7,100.0,92.2
+Amazônia,Floresta Densa da Amazônia Centro-Meridional,727,38,25.0,99.7,91.3
+Amazônia,Floresta Densa da Amazônia Centro-Ocidental,1463,93,56.3,100.0,98.0
+Amazônia,Floresta Densa da Amazônia Norte-Oriental,312,24,97.3,100.0,98.4
+Amazônia,Floresta Densa da Amazônia Oriental,694,93,13.6,99.9,97.1
+Amazônia,Floresta Densa da Amazônia Setentrional,627,26,74.3,100.0,97.9
+Amazônia,Floresta Densa da Amazônia Norte-Ocidental,431,25,98.2,100.0,99.5
+Amazônia,Floresta Aberta da Amazônia Sul-Oriental,814,18,18.9,99.5,96.2
+Amazônia,Floresta Aberta da Amazônia Sul-Ocidental,818,87,14.1,99.8,96.5
+Amazônia,Floresta Aberta da Amazônia Ocidental,979,41,23.2,100.0,98.9
+Amazônia,Floresta Sempre Verde da Amazônia Meridional,448,27,22.4,72.6,66.1
+Amazônia,Floresta Estacional da Amazônia Sul-Ocidental,127,9,14.1,74.0,83.5
+Amazônia,Campinarana Equatorial,1000,97,97.7,100.0,98.8
+Amazônia,Savana da Amazônia Setentrional,137,12,61.5,96.5,56.9
+Amazônia,Litoral Equatorial Norte,195,29,41.0,99.9,99.5
+Amazônia,Áreas de Transição entre Domínios,1203,102,22.3,100.0,97.2
+Caatinga,Caatingas do Sertão do Raso da Catarina,84,32,15.3,93.6,90.5
+Caatinga,Caatingas do Sertão Meridional,626,187,20.2,91.8,89.3
+Caatinga,Caatingas do Sertão Pré-Litorâneo,94,36,14.7,81.1,92.6
+Caatinga,Caatingas e Brejos de Altitude do Sertão Central,291,105,37.4,90.4,94.5
+Caatinga,Caatingas e Brejos de Altitude do Sertão Setentrional,324,103,33.5,91.2,88.9
+Caatinga,Complexo do Espinhaço-Chapada Diamantina,213,94,42.0,96.5,91.1
+Caatinga,Litoral Semiárido,31,13,15.3,52.3,74.2
+Caatinga,Áreas de Transição entre Domínios,523,71,17.5,97.3,92.2
+Cerrado,Savanas Tropicais das Depressões do Brasil Central,495,43,18.4,82.2,92.7
+Cerrado,Savanas Tropicais dos Chapadões Setentrionais do Brasil Central,843,140,26.2,99.4,95.4
+Cerrado,Savanas Tropicais dos Planaltos do Brasil Central,674,147,18.1,94.6,92.1
+Cerrado,Savanas Tropicais dos Planaltos Meridionais do Brasil Central,1247,174,11.3,59.3,91.3
+Cerrado,Campos Rupestres da Serra do Espinhaço,81,36,55.5,95.1,81.5
+Cerrado,Savanas Tropicais das Serras do Brasil Centro-Ocidental,188,20,30.0,74.5,81.9
+Cerrado,Savanas Tropicais das Planícies do Bananal,199,12,69.0,94.4,53.8
+Cerrado,Savanas Tropicais da Depressão e Patamares do Alto e Médio São Francisco,194,14,18.4,69.4,89.7
+Cerrado,Savanas Tropicais dos Chapadões Ocidentais do Brasil Central,224,16,20.4,82.6,78.6
+Cerrado,Litoral Equatorial Sul,14,3,67.9,75.3,0.0
+Cerrado,Áreas de Transição entre Domínios,868,114,8.1,96.5,92.3
+Mata Atlântica,Floresta Semidecidual do Sudeste Central,477,65,14.9,75.1,91.4
+Mata Atlântica,Floresta Semidecidual do Oeste Meridional,568,107,5.3,62.3,98.1
+Mata Atlântica,Floresta Mista Subtropical - Matas de Araucária,490,128,18.3,74.5,89.2
+Mata Atlântica,Floresta Densa do Sudeste Oriental,242,153,14.6,94.5,94.6
+Mata Atlântica,Floresta Densa do Leste e Nordeste Oriental,415,186,7.0,78.1,96.1
+Mata Atlântica,Litoral do Nordeste Oriental,25,20,12.4,57.3,84.0
+Mata Atlântica,Litoral Oriental,48,29,22.7,81.6,85.4
+Mata Atlântica,Litoral Sudeste Oriental,53,34,25.1,98.4,90.6
+Mata Atlântica,Litoral Sul Setentrional,15,8,12.6,49.0,80.0
+Mata Atlântica,Áreas de Transição entre Domínios,538,137,8.8,87.4,95.9
+Pampa,Estepes Subtropicais dos Planaltos do Escudo Sul-Riograndense,91,15,52.5,92.3,84.6
+Pampa,Estepes Subtropicais dos Planaltos e Depressões da Bacia Sedimentar do Paraná,300,26,17.0,95.3,90.3
+Pampa,Litoral Sul Meridional,102,16,17.4,76.4,82.4
+Pampa,Áreas de Transição entre Domínios,35,14,34.9,73.8,94.3
+Pantanal,Pantanais com Savanas Tropicais do Brasil Centro-Ocidental,200,15,50.3,99.8,95.5
+Pantanal,Áreas de Transição entre Domínios,206,40,39.9,100.0,97.1

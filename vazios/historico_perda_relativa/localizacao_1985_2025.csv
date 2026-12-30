@@ -1,0 +1,105 @@
+﻿alternativa,classe,spearman_dominios,Mata Atlântica,Cerrado,Caatinga,Pampa,Amazônia,Pantanal
+referência,1 Convertido sem registro (até 1984),0.9999999999999999,78.4,15.3,3.3,3.1,,
+referência,2 Conhecimento anterior a 1985,1.0,21.9,25.8,14.9,2.0,33.8,1.5
+referência,3 Perdido sem registro (em 1985-2025),1.0,0.4,25.3,1.1,2.3,70.2,0.7
+referência,4 Registro em 1985-1999,0.9999999999999999,23.9,29.6,14.5,2.7,26.6,2.7
+referência,5 Bem amostrado desde 2000,1.0,33.0,21.3,24.0,2.4,17.5,1.8
+referência,6 Vazio com potencial de coleta,1.0,0.0,3.5,1.1,0.3,93.5,1.4
+referência,7 Registrado antes da perda,1.0,8.8,48.3,9.3,4.0,28.6,1.0
+referência,8 Vazio em conversão,1.0,0.6,20.7,1.9,1.3,73.9,1.6
+convertido em 1985: menos de 5%,1 Convertido sem registro (até 1984),0.7449979204614442,87.5,4.2,4.2,4.2,,
+convertido em 1985: menos de 5%,2 Conhecimento anterior a 1985,1.0,21.9,25.8,14.9,2.0,33.8,1.5
+convertido em 1985: menos de 5%,3 Perdido sem registro (em 1985-2025),0.995507134835376,0.9,25.9,1.1,2.4,69.1,0.7
+convertido em 1985: menos de 5%,4 Registro em 1985-1999,0.9999999999999999,23.9,29.6,14.5,2.7,26.6,2.7
+convertido em 1985: menos de 5%,5 Bem amostrado desde 2000,1.0,33.0,21.3,24.0,2.4,17.5,1.8
+convertido em 1985: menos de 5%,6 Vazio com potencial de coleta,1.0,0.0,3.5,1.1,0.3,93.5,1.4
+convertido em 1985: menos de 5%,7 Registrado antes da perda,0.9971919018071471,9.6,48.7,9.3,3.9,27.6,1.0
+convertido em 1985: menos de 5%,8 Vazio em conversão,1.0,0.6,20.7,1.9,1.3,73.9,1.6
+convertido em 1985: menos de 10%,1 Convertido sem registro (até 1984),0.8714656774688719,90.6,3.9,2.5,3.0,,
+convertido em 1985: menos de 10%,2 Conhecimento anterior a 1985,1.0,21.9,25.8,14.9,2.0,33.8,1.5
+convertido em 1985: menos de 10%,3 Perdido sem registro (em 1985-2025),0.9988911988911988,0.7,25.9,1.1,2.3,69.3,0.7
+convertido em 1985: menos de 10%,4 Registro em 1985-1999,0.9999999999999999,23.9,29.6,14.5,2.7,26.6,2.7
+convertido em 1985: menos de 10%,5 Bem amostrado desde 2000,1.0,33.0,21.3,24.0,2.4,17.5,1.8
+convertido em 1985: menos de 10%,6 Vazio com potencial de coleta,1.0,0.0,3.5,1.1,0.3,93.5,1.4
+convertido em 1985: menos de 10%,7 Registrado antes da perda,0.9972824856198198,9.5,48.7,9.3,3.9,27.7,1.0
+convertido em 1985: menos de 10%,8 Vazio em conversão,1.0,0.6,20.7,1.9,1.3,73.9,1.6
+convertido em 1985: menos de 30%,1 Convertido sem registro (até 1984),0.9071038646235035,63.7,27.5,3.3,5.3,0.1,
+convertido em 1985: menos de 30%,2 Conhecimento anterior a 1985,1.0,21.9,25.8,14.9,2.0,33.8,1.5
+convertido em 1985: menos de 30%,3 Perdido sem registro (em 1985-2025),0.9663330334101127,0.3,24.3,1.0,2.1,71.6,0.7
+convertido em 1985: menos de 30%,4 Registro em 1985-1999,0.9999999999999999,23.9,29.6,14.5,2.7,26.6,2.7
+convertido em 1985: menos de 30%,5 Bem amostrado desde 2000,1.0,33.0,21.3,24.0,2.4,17.5,1.8
+convertido em 1985: menos de 30%,6 Vazio com potencial de coleta,1.0,0.0,3.5,1.1,0.3,93.5,1.4
+convertido em 1985: menos de 30%,7 Registrado antes da perda,0.9938630859225352,7.7,47.8,9.1,4.0,30.3,1.1
+convertido em 1985: menos de 30%,8 Vazio em conversão,0.9504544265506001,0.5,20.6,1.9,1.3,74.0,1.6
+perda de 20% ou mais,1 Convertido sem registro (até 1984),0.9999999999999999,78.4,15.3,3.3,3.1,,
+perda de 20% ou mais,2 Conhecimento anterior a 1985,1.0,21.9,25.8,14.9,2.0,33.8,1.5
+perda de 20% ou mais,3 Perdido sem registro (em 1985-2025),0.9931391349181324,0.8,24.5,1.3,2.3,70.4,0.7
+perda de 20% ou mais,4 Registro em 1985-1999,0.9999999999999999,23.9,29.6,14.5,2.7,26.6,2.7
+perda de 20% ou mais,5 Bem amostrado desde 2000,1.0,33.0,21.3,24.0,2.4,17.5,1.8
+perda de 20% ou mais,6 Vazio com potencial de coleta,0.9980392156862745,0.0,2.9,1.0,0.3,94.3,1.4
+perda de 20% ou mais,7 Registrado antes da perda,0.963617046342544,12.3,44.9,11.5,4.1,26.1,1.1
+perda de 20% ou mais,8 Vazio em conversão,1.0,0.6,20.7,1.9,1.3,73.9,1.6
+perda de 50% ou mais,1 Convertido sem registro (até 1984),0.9999999999999999,78.4,15.3,3.3,3.1,,
+perda de 50% ou mais,2 Conhecimento anterior a 1985,1.0,21.9,25.8,14.9,2.0,33.8,1.5
+perda de 50% ou mais,3 Perdido sem registro (em 1985-2025),0.9087706583875372,,26.1,0.2,2.3,71.0,0.4
+perda de 50% ou mais,4 Registro em 1985-1999,0.9999999999999999,23.9,29.6,14.5,2.7,26.6,2.7
+perda de 50% ou mais,5 Bem amostrado desde 2000,1.0,33.0,21.3,24.0,2.4,17.5,1.8
+perda de 50% ou mais,6 Vazio com potencial de coleta,0.9887375630942584,0.0,4.5,1.2,0.3,92.6,1.4
+perda de 50% ou mais,7 Registrado antes da perda,0.7824624869984524,5.6,45.6,5.2,2.8,40.2,0.7
+perda de 50% ou mais,8 Vazio em conversão,1.0,0.6,20.7,1.9,1.3,73.9,1.6
+perda de 20 pontos ou mais,1 Convertido sem registro (até 1984),0.9999999999999999,78.4,15.3,3.3,3.1,,
+perda de 20 pontos ou mais,2 Conhecimento anterior a 1985,1.0,21.9,25.8,14.9,2.0,33.8,1.5
+perda de 20 pontos ou mais,3 Perdido sem registro (em 1985-2025),0.9316542814764717,0.3,23.3,1.1,1.8,72.0,1.5
+perda de 20 pontos ou mais,4 Registro em 1985-1999,0.9999999999999999,23.9,29.6,14.5,2.7,26.6,2.7
+perda de 20 pontos ou mais,5 Bem amostrado desde 2000,1.0,33.0,21.3,24.0,2.4,17.5,1.8
+perda de 20 pontos ou mais,6 Vazio com potencial de coleta,0.9983193277310924,0.0,2.9,1.1,0.3,94.4,1.2
+perda de 20 pontos ou mais,7 Registrado antes da perda,0.9294141626966983,5.5,46.4,9.0,4.0,33.3,1.8
+perda de 20 pontos ou mais,8 Vazio em conversão,1.0,0.6,20.7,1.9,1.3,73.9,1.6
+fim em 2025,1 Convertido sem registro (até 1984),0.9999999999999999,78.4,15.3,3.3,3.1,,
+fim em 2025,2 Conhecimento anterior a 1985,1.0,21.9,25.8,14.9,2.0,33.8,1.5
+fim em 2025,3 Perdido sem registro (em 1985-2025),0.9993531993531993,0.4,25.5,1.1,2.2,70.2,0.7
+fim em 2025,4 Registro em 1985-1999,0.9999999999999999,23.9,29.6,14.5,2.7,26.6,2.7
+fim em 2025,5 Bem amostrado desde 2000,1.0,33.0,21.3,24.0,2.4,17.5,1.8
+fim em 2025,6 Vazio com potencial de coleta,0.999813258636788,0.0,3.4,1.2,0.4,93.6,1.4
+fim em 2025,7 Registrado antes da perda,0.9978939743041935,8.4,48.6,9.9,4.0,28.1,1.0
+fim em 2025,8 Vazio em conversão,0.9918559103916729,0.6,21.1,2.0,1.3,73.3,1.8
+nativa hoje: 70% ou mais,1 Convertido sem registro (até 1984),0.9999999999999999,78.4,15.3,3.3,3.1,,
+nativa hoje: 70% ou mais,2 Conhecimento anterior a 1985,1.0,21.9,25.8,14.9,2.0,33.8,1.5
+nativa hoje: 70% ou mais,3 Perdido sem registro (em 1985-2025),1.0,0.4,25.3,1.1,2.3,70.2,0.7
+nativa hoje: 70% ou mais,4 Registro em 1985-1999,0.9999999999999999,23.9,29.6,14.5,2.7,26.6,2.7
+nativa hoje: 70% ou mais,5 Bem amostrado desde 2000,1.0,33.0,21.3,24.0,2.4,17.5,1.8
+nativa hoje: 70% ou mais,6 Vazio com potencial de coleta,0.9974789915966386,0.0,3.3,0.9,0.3,94.1,1.4
+nativa hoje: 70% ou mais,7 Registrado antes da perda,1.0,8.8,48.3,9.3,4.0,28.6,1.0
+nativa hoje: 70% ou mais,8 Vazio em conversão,1.0,0.6,20.7,1.9,1.3,73.9,1.6
+nativa hoje: 80% ou mais,1 Convertido sem registro (até 1984),0.9999999999999999,78.4,15.3,3.3,3.1,,
+nativa hoje: 80% ou mais,2 Conhecimento anterior a 1985,1.0,21.9,25.8,14.9,2.0,33.8,1.5
+nativa hoje: 80% ou mais,3 Perdido sem registro (em 1985-2025),1.0,0.4,25.3,1.1,2.3,70.2,0.7
+nativa hoje: 80% ou mais,4 Registro em 1985-1999,0.9999999999999999,23.9,29.6,14.5,2.7,26.6,2.7
+nativa hoje: 80% ou mais,5 Bem amostrado desde 2000,1.0,33.0,21.3,24.0,2.4,17.5,1.8
+nativa hoje: 80% ou mais,6 Vazio com potencial de coleta,0.9879666664401202,,2.8,0.7,0.2,95.1,1.2
+nativa hoje: 80% ou mais,7 Registrado antes da perda,1.0,8.8,48.3,9.3,4.0,28.6,1.0
+nativa hoje: 80% ou mais,8 Vazio em conversão,1.0,0.6,20.7,1.9,1.3,73.9,1.6
+"cobertura 0,6",1 Convertido sem registro (até 1984),0.9999999999999999,78.4,15.3,3.3,3.1,,
+"cobertura 0,6",2 Conhecimento anterior a 1985,1.0,21.9,25.8,14.9,2.0,33.8,1.5
+"cobertura 0,6",3 Perdido sem registro (em 1985-2025),1.0,0.4,25.3,1.1,2.3,70.2,0.7
+"cobertura 0,6",4 Registro em 1985-1999,0.9999999999999999,23.9,29.6,14.5,2.7,26.6,2.7
+"cobertura 0,6",5 Bem amostrado desde 2000,0.9811534200117484,32.5,22.9,22.6,2.9,17.5,1.7
+"cobertura 0,6",6 Vazio com potencial de coleta,1.0,0.0,3.5,1.1,0.3,93.5,1.4
+"cobertura 0,6",7 Registrado antes da perda,1.0,8.8,48.3,9.3,4.0,28.6,1.0
+"cobertura 0,6",8 Vazio em conversão,1.0,0.6,20.7,1.9,1.3,73.9,1.6
+"cobertura 0,8",1 Convertido sem registro (até 1984),0.9999999999999999,78.4,15.3,3.3,3.1,,
+"cobertura 0,8",2 Conhecimento anterior a 1985,1.0,21.9,25.8,14.9,2.0,33.8,1.5
+"cobertura 0,8",3 Perdido sem registro (em 1985-2025),1.0,0.4,25.3,1.1,2.3,70.2,0.7
+"cobertura 0,8",4 Registro em 1985-1999,0.9999999999999999,23.9,29.6,14.5,2.7,26.6,2.7
+"cobertura 0,8",5 Bem amostrado desde 2000,0.9777144281784739,32.4,20.4,26.1,1.9,17.9,1.3
+"cobertura 0,8",6 Vazio com potencial de coleta,1.0,0.0,3.5,1.1,0.3,93.5,1.4
+"cobertura 0,8",7 Registrado antes da perda,1.0,8.8,48.3,9.3,4.0,28.6,1.0
+"cobertura 0,8",8 Vazio em conversão,1.0,0.6,20.7,1.9,1.3,73.9,1.6
+até 4 eventos contam como nenhum,1 Convertido sem registro (até 1984),0.9072198625601562,78.4,16.2,3.5,1.9,,
+até 4 eventos contam como nenhum,2 Conhecimento anterior a 1985,0.9707905335083035,27.5,24.5,15.6,1.7,29.5,1.2
+até 4 eventos contam como nenhum,3 Perdido sem registro (em 1985-2025),0.9337298648522003,1.3,35.0,1.9,3.1,57.7,1.0
+até 4 eventos contam como nenhum,4 Registro em 1985-1999,0.9743891402714931,29.0,29.5,14.3,2.4,21.6,3.1
+até 4 eventos contam como nenhum,5 Bem amostrado desde 2000,1.0,33.0,21.3,24.0,2.4,17.5,1.8
+até 4 eventos contam como nenhum,6 Vazio com potencial de coleta,0.9353951784713328,0.3,7.0,3.1,0.4,87.3,1.9
+até 4 eventos contam como nenhum,7 Registrado antes da perda,0.9437260809956192,11.0,48.5,10.3,3.6,25.7,0.8
+até 4 eventos contam como nenhum,8 Vazio em conversão,0.9461503904420339,1.4,30.5,4.2,2.2,59.8,1.8

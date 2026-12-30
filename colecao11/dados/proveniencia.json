@@ -1,0 +1,33 @@
+{
+  "entradas_sha256": {
+    "area_classes_2024.csv": "af7864727713d0dadd765b5d32a2872c911bd4701026955817122cdb0ea58203",
+    "area_classes_referencia.csv": "11fa32114a6347af3c77f7eaf81beb2d99bceb3b1b8bbe1616dd600b654c001a"
+  },
+  "corte_presente": 0.1,
+  "corte_puro": 0.7,
+  "corte_classe": 0.01,
+  "grupos": {
+    "F": [
+      3,
+      5,
+      6,
+      49
+    ],
+    "S": [
+      4,
+      7
+    ],
+    "C": [
+      12,
+      77,
+      50,
+      11,
+      84,
+      29,
+      32
+    ]
+  },
+  "python": "3.13.18",
+  "pandas": "3.1.2",
+  "numpy": "2.6.0"
+}

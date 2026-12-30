@@ -1,0 +1,6 @@
+regra,duplicatas_gbif,eventos_nativas,hexagonos_com_dados,padronizaveis_0.5,padronizaveis_0.6,padronizaveis_0.7,padronizaveis_0.8,padronizaveis_0.9
+atual,0,2971965,16944,7427,6659,5552,4171,2212
+"mesma data, mesmo hexágono, até 1 km",521134,2472372,16944,5634,4477,3186,1933,777
+"mesma data, mesmo hexágono",547746,2446718,16944,5505,4346,3080,1852,743
+mesma data,622985,2374844,16661,5304,4161,2965,1773,721
+todas (mesmo ano),651103,2348760,16630,5134,3984,2820,1689,692

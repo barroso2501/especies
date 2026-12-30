@@ -1,0 +1,7 @@
+﻿bioma,padronizaveis,pct_hex_na_faixa,pct_padronizaveis_acima_90,pct_hex_acima_90,rho_ano_1985,rho_ano_perda,rho_nativa_eventos_pad,rho_nativa_cobertura_pad,pct_77_na_nativa,hex_77_acima_10pct
+Amazônia,829,94.85,54.16,67.82,0.72,-0.92,-0.07,-0.05,0.0,0
+Caatinga,641,90.44,11.7,13.04,0.87,-0.43,-0.03,0.17,1.08,53
+Cerrado,719,89.56,11.13,11.84,0.76,-0.3,0.12,-0.0,0.0,0
+Mata Atlântica,867,93.9,4.04,1.99,0.9,0.15,0.23,0.06,0.0,0
+Pampa,71,88.83,7.04,5.87,0.81,-0.42,0.47,-0.02,0.0,0
+Pantanal,55,96.55,61.82,57.88,0.79,-0.98,-0.13,0.04,0.0,0

@@ -1,0 +1,17 @@
+"bioma","dominios","espacial","ganho_pct","z"
+"Amazônia",TRUE,TRUE,-0.069352,-1.7522
+"Amazônia",FALSE,TRUE,-0.051042,-1.3162
+"Caatinga",TRUE,TRUE,-1.0333,-2.0423
+"Caatinga",FALSE,TRUE,-0.99986,-2.2663
+"Cerrado",TRUE,TRUE,-0.58018,-1.6406
+"Cerrado",FALSE,TRUE,-0.23775,-0.5275
+"Mata Atlântica",TRUE,TRUE,-0.54911,-1.6654
+"Mata Atlântica",FALSE,TRUE,-0.33373,-1.132
+"Amazônia",TRUE,FALSE,-0.13034,-1.0831
+"Amazônia",FALSE,FALSE,-0.056686,-0.55468
+"Caatinga",TRUE,FALSE,0.4611,0.5187
+"Caatinga",FALSE,FALSE,0.49294,0.64847
+"Cerrado",TRUE,FALSE,0.7799,1.1381
+"Cerrado",FALSE,FALSE,1.6131,1.7244
+"Mata Atlântica",TRUE,FALSE,-0.15675,-0.37637
+"Mata Atlântica",FALSE,FALSE,0.16477,0.31909

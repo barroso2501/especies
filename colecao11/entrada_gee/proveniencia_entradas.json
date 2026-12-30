@@ -1,0 +1,41 @@
+{
+  "hexagonos": 21884,
+  "hexagonos_teste": [
+    "H-64_32",
+    "H-40_47",
+    "H-36_79",
+    "H-17_-34",
+    "H-17_-26",
+    "H-11_-19",
+    "H8_-102",
+    "H9_-88",
+    "H46_-30",
+    "H58_-48",
+    "H72_-59",
+    "H82_5",
+    "H85_-50",
+    "H103_-32"
+  ],
+  "pontos": 22605,
+  "pontos_por_situacao_malha": {
+    "indefinida": 13519,
+    "com_arvore": 7619,
+    "zero": 628,
+    "regeneracao": 124
+  },
+  "pontos_fora_da_malha": 715,
+  "pontos_sem_ano": 13400,
+  "sem_hexagono": 0,
+  "entradas_sha256": {
+    "hex_40k_albers.parquet": "66c83ab4680c3fa2d9b29e83f3ac8d236851d85a53a359975b9ab71fa4fa5e02",
+    "hex_biomas_2019_2025.parquet": "41cedd0e881d57b8f12995f98e426f22341c53a504b4e2e124580377ea39bfb8",
+    "states_2020_simplified_geobr_v2.0.0.parquet": "008a0e967eb4664442e7c3cdc2bf2272e58a3c839d353b5aa562201f5652c7a2",
+    "especies_por_uf_ifn_brasil_21_05_2024.csv": "0db29b7bc1283399d09402ec0ef231a57fb5aab766d9db897d987ffa451a6308"
+  },
+  "saidas_sha256": {
+    "hex_40k_gee.zip": "b0e721effa6e1e4700bbea681910f10dbfe19183de5f0d48013399b6b345b96b",
+    "ifn_pontos_gee.zip": "cbaf58e313d507b78c3287368ef56d8f7520a30dbb98442943d7dfd578e42681"
+  },
+  "python": "3.13.18",
+  "geopandas": "1.2.1"
+}

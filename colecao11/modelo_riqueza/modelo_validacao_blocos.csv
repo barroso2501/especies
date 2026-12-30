@@ -1,0 +1,81 @@
+"bioma","dominios","espacial","modelo","ganho_pct","z"
+"Amazônia",TRUE,TRUE,"nativa_pct",-0.11296,-1.8887
+"Amazônia",TRUE,TRUE,"sec",-0.21196,-2.6098
+"Amazônia",TRUE,TRUE,"fogo",-0.17839,-1.0093
+"Amazônia",TRUE,TRUE,"sec+fogo",-0.46957,-1.8956
+"Amazônia",TRUE,TRUE,"nativa_pct+sec+fogo",-0.61391,-2.4343
+"Amazônia",FALSE,TRUE,"nativa_pct",-0.083145,-1.4481
+"Amazônia",FALSE,TRUE,"sec",-0.17141,-2.429
+"Amazônia",FALSE,TRUE,"fogo",-0.26864,-1.4525
+"Amazônia",FALSE,TRUE,"sec+fogo",-0.51681,-2.0255
+"Amazônia",FALSE,TRUE,"nativa_pct+sec+fogo",-0.63585,-2.4563
+"Caatinga",TRUE,TRUE,"nativa_pct",-0.58693,-2.0497
+"Caatinga",TRUE,TRUE,"sec",-0.10407,-0.18957
+"Caatinga",TRUE,TRUE,"fogo",-1.1921,-2.2877
+"Caatinga",TRUE,TRUE,"sec+fogo",-1.1611,-1.6121
+"Caatinga",TRUE,TRUE,"nativa_pct+sec+fogo",-1.436,-1.8296
+"Caatinga",FALSE,TRUE,"nativa_pct",-0.34262,-2.9329
+"Caatinga",FALSE,TRUE,"sec",-0.40352,-0.90185
+"Caatinga",FALSE,TRUE,"fogo",-1.2119,-2.4518
+"Caatinga",FALSE,TRUE,"sec+fogo",-1.477,-2.333
+"Caatinga",FALSE,TRUE,"nativa_pct+sec+fogo",-1.304,-1.8556
+"Cerrado",TRUE,TRUE,"nativa_pct",-0.40992,-0.57029
+"Cerrado",TRUE,TRUE,"sec",-0.067565,-0.35026
+"Cerrado",TRUE,TRUE,"fogo",-0.085152,-0.59503
+"Cerrado",TRUE,TRUE,"sec+fogo",-0.024129,-0.083978
+"Cerrado",TRUE,TRUE,"nativa_pct+sec+fogo",-0.24983,-0.29239
+"Cerrado",FALSE,TRUE,"nativa_pct",-0.030359,-0.03649
+"Cerrado",FALSE,TRUE,"sec",-0.11477,-0.54558
+"Cerrado",FALSE,TRUE,"fogo",-0.25103,-2.0934
+"Cerrado",FALSE,TRUE,"sec+fogo",-0.23684,-0.91107
+"Cerrado",FALSE,TRUE,"nativa_pct+sec+fogo",0.00022338,0.00024166
+"Mata Atlântica",TRUE,TRUE,"nativa_pct",1.3669,1.8671
+"Mata Atlântica",TRUE,TRUE,"sec",0.93268,1.2704
+"Mata Atlântica",TRUE,TRUE,"fogo",-0.12463,-0.28222
+"Mata Atlântica",TRUE,TRUE,"sec+fogo",0.66356,0.84336
+"Mata Atlântica",TRUE,TRUE,"nativa_pct+sec+fogo",0.80074,0.89833
+"Mata Atlântica",FALSE,TRUE,"nativa_pct",1.506,1.7981
+"Mata Atlântica",FALSE,TRUE,"sec",0.92733,1.268
+"Mata Atlântica",FALSE,TRUE,"fogo",-0.35382,-0.81038
+"Mata Atlântica",FALSE,TRUE,"sec+fogo",0.45591,0.63623
+"Mata Atlântica",FALSE,TRUE,"nativa_pct+sec+fogo",0.78049,0.82185
+"Amazônia",TRUE,FALSE,"nativa_pct",-0.11793,-0.72419
+"Amazônia",TRUE,FALSE,"sec",-0.16872,-1.6339
+"Amazônia",TRUE,FALSE,"fogo",-0.055119,-0.39957
+"Amazônia",TRUE,FALSE,"sec+fogo",-0.24334,-1.624
+"Amazônia",TRUE,FALSE,"nativa_pct+sec+fogo",-0.50313,-2.481
+"Amazônia",FALSE,FALSE,"nativa_pct",-0.12312,-1.2285
+"Amazônia",FALSE,FALSE,"sec",-0.15783,-2.3723
+"Amazônia",FALSE,FALSE,"fogo",-0.1692,-2.0733
+"Amazônia",FALSE,FALSE,"sec+fogo",-0.36196,-3.781
+"Amazônia",FALSE,FALSE,"nativa_pct+sec+fogo",-0.55314,-3.8737
+"Caatinga",TRUE,FALSE,"nativa_pct",1.4592,1.1164
+"Caatinga",TRUE,FALSE,"sec",2.6435,1.6394
+"Caatinga",TRUE,FALSE,"fogo",-0.52394,-0.93192
+"Caatinga",TRUE,FALSE,"sec+fogo",2.0068,1.212
+"Caatinga",TRUE,FALSE,"nativa_pct+sec+fogo",1.3149,0.7606
+"Caatinga",FALSE,FALSE,"nativa_pct",-0.29296,-0.33122
+"Caatinga",FALSE,FALSE,"sec",1.2638,0.94608
+"Caatinga",FALSE,FALSE,"fogo",-0.66167,-1.1942
+"Caatinga",FALSE,FALSE,"sec+fogo",0.58594,0.41293
+"Caatinga",FALSE,FALSE,"nativa_pct+sec+fogo",0.21534,0.1436
+"Cerrado",TRUE,FALSE,"nativa_pct",1.9188,1.7345
+"Cerrado",TRUE,FALSE,"sec",0.63299,1.0347
+"Cerrado",TRUE,FALSE,"fogo",0.1725,0.35395
+"Cerrado",TRUE,FALSE,"sec+fogo",0.48195,0.6777
+"Cerrado",TRUE,FALSE,"nativa_pct+sec+fogo",1.6392,1.4639
+"Cerrado",FALSE,FALSE,"nativa_pct",4.0292,2.2557
+"Cerrado",FALSE,FALSE,"sec",1.0585,1.334
+"Cerrado",FALSE,FALSE,"fogo",0.89887,0.87663
+"Cerrado",FALSE,FALSE,"sec+fogo",1.1871,1.0689
+"Cerrado",FALSE,FALSE,"nativa_pct+sec+fogo",3.6251,2.0503
+"Mata Atlântica",TRUE,FALSE,"nativa_pct",2.4877,2.6218
+"Mata Atlântica",TRUE,FALSE,"sec",2.171,2.0167
+"Mata Atlântica",TRUE,FALSE,"fogo",0.2059,0.33359
+"Mata Atlântica",TRUE,FALSE,"sec+fogo",2.0972,1.8193
+"Mata Atlântica",TRUE,FALSE,"nativa_pct+sec+fogo",2.3982,2.0256
+"Mata Atlântica",FALSE,FALSE,"nativa_pct",5.056,3.1914
+"Mata Atlântica",FALSE,FALSE,"sec",4.3854,2.8176
+"Mata Atlântica",FALSE,FALSE,"fogo",-0.3647,-0.64073
+"Mata Atlântica",FALSE,FALSE,"sec+fogo",3.8765,2.4798
+"Mata Atlântica",FALSE,FALSE,"nativa_pct+sec+fogo",4.6747,2.7826

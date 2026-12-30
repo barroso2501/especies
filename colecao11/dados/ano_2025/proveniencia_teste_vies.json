@@ -1,0 +1,13 @@
+{
+  "entradas_sha256": {
+    "perfil_hexagonos.csv": "8a1eac11cea66aa8e0e90bcae5a48370f9d6c021be75b6edd880bb5dafc1cbd2",
+    "area_classes_referencia.csv": "11fa32114a6347af3c77f7eaf81beb2d99bceb3b1b8bbe1616dd600b654c001a",
+    "hex_dominio_padronizavel.parquet": "66d025436bb28987e68b917d482dc674271a031d324f47186a2b199b23ef7027"
+  },
+  "semente": 20261228,
+  "n_sim": 1999,
+  "n_sim_sensibilidade": 499,
+  "python": "3.13.18",
+  "pandas": "3.1.2",
+  "numpy": "2.6.0"
+}

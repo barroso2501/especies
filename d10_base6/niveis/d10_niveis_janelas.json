@@ -1,0 +1,118 @@
+{
+  "base_5": {
+    "todos os anos": {
+      "eventos_nativas": 2971965,
+      "hex_com_dados": 16944,
+      "ja_com_0_7": 2810,
+      "chegam_extrapolando": 2742,
+      "niveis": {
+        "0.5": 7427,
+        "0.6": 6659,
+        "0.7": 5552,
+        "0.8": 4171,
+        "0.9": 2212
+      },
+      "pct_do_pais_0_7": 25.4,
+      "sem_nivel": 9517,
+      "sem_eventos": 4940
+    },
+    "a partir de 1985": {
+      "eventos_nativas": 2485650,
+      "hex_com_dados": 15492,
+      "ja_com_0_7": 2475,
+      "chegam_extrapolando": 2533,
+      "niveis": {
+        "0.5": 6615,
+        "0.6": 5965,
+        "0.7": 5008,
+        "0.8": 3745,
+        "0.9": 1966
+      },
+      "pct_do_pais_0_7": 22.9,
+      "sem_nivel": 8877,
+      "sem_eventos": 6392
+    },
+    "a partir de 2000": {
+      "eventos_nativas": 2010041,
+      "hex_com_dados": 14312,
+      "ja_com_0_7": 2014,
+      "chegam_extrapolando": 2153,
+      "niveis": {
+        "0.5": 5585,
+        "0.6": 4988,
+        "0.7": 4167,
+        "0.8": 3109,
+        "0.9": 1621
+      },
+      "pct_do_pais_0_7": 19.0,
+      "sem_nivel": 8727,
+      "sem_eventos": 7572
+    }
+  },
+  "base_6": {
+    "todos os anos": {
+      "eventos_nativas": 2472372,
+      "hex_com_dados": 16944,
+      "ja_com_0_7": 1068,
+      "chegam_extrapolando": 2118,
+      "niveis": {
+        "0.5": 5634,
+        "0.6": 4477,
+        "0.7": 3186,
+        "0.8": 1933,
+        "0.9": 777
+      },
+      "pct_do_pais_0_7": 14.6,
+      "sem_nivel": 11310,
+      "sem_eventos": 4940
+    },
+    "a partir de 1985": {
+      "eventos_nativas": 2050576,
+      "hex_com_dados": 15492,
+      "ja_com_0_7": 809,
+      "chegam_extrapolando": 1711,
+      "niveis": {
+        "0.5": 4693,
+        "0.6": 3610,
+        "0.7": 2520,
+        "0.8": 1439,
+        "0.9": 506
+      },
+      "pct_do_pais_0_7": 11.5,
+      "sem_nivel": 10799,
+      "sem_eventos": 6392
+    },
+    "a partir de 2000": {
+      "eventos_nativas": 1677126,
+      "hex_com_dados": 14312,
+      "ja_com_0_7": 714,
+      "chegam_extrapolando": 1468,
+      "niveis": {
+        "0.5": 3959,
+        "0.6": 3062,
+        "0.7": 2182,
+        "0.8": 1303,
+        "0.9": 456
+      },
+      "pct_do_pais_0_7": 10.0,
+      "sem_nivel": 10353,
+      "sem_eventos": 7572
+    }
+  },
+  "mudanca_0_7": {
+    "não padronizável": 16316,
+    "continua": 3170,
+    "deixa de ser": 2382,
+    "passa a ser": 16
+  },
+  "proveniencia": {
+    "python": "3.13.18",
+    "duckdb": "2.0.1",
+    "pandas": "3.0.5",
+    "sha256": {
+      "ocorrencias_flora_integrada_5.parquet": "2c891f25460cb512f4273777502597b255cfec548c55d571456c92700da615ff",
+      "b6.parquet": "1f6542863f47690101dea3b79dd0e9b96c123929ee48ed2dcfdec0c24106f4cf",
+      "hex_40k_albers.parquet": "66c83ab4680c3fa2d9b29e83f3ac8d236851d85a53a359975b9ab71fa4fa5e02"
+    }
+  }
+}

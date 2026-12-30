@@ -1,0 +1,21 @@
+﻿bioma,malha_boa,pad,indefinida,regeneracao,zero
+Amazônia,False,False,7915,20,52
+Amazônia,False,True,528,4,4
+Amazônia,True,False,60,5,8
+Amazônia,True,True,6,2,0
+Caatinga,False,False,266,2,12
+Caatinga,False,True,32,1,7
+Caatinga,True,False,295,6,32
+Caatinga,True,True,146,1,11
+Cerrado,False,False,1212,27,195
+Cerrado,False,True,170,5,22
+Cerrado,True,False,432,29,68
+Cerrado,True,True,69,1,17
+Mata Atlântica,False,False,1116,2,18
+Mata Atlântica,False,True,402,1,19
+Mata Atlântica,True,False,178,11,34
+Mata Atlântica,True,True,107,4,11
+Pampa,False,False,187,1,103
+Pampa,False,True,18,2,12
+Pantanal,False,False,328,0,2
+Pantanal,False,True,52,0,1

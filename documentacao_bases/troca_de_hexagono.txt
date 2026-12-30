@@ -1,0 +1,5 @@
+erro de 0.5 km: 2.9% trocam de hexágono
+erro de 1 km: 5.9% trocam de hexágono
+erro de 3 km: 17.4% trocam de hexágono
+erro de 5 km: 28.5% trocam de hexágono
+erro de 10 km: 54.6% trocam de hexágono

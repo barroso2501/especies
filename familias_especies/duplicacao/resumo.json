@@ -1,0 +1,16 @@
+{
+  "eventos_gbif_na_base": 3814525,
+  "testaveis": 2394965,
+  "duplicatas": 651103,
+  "cobertura_obs_mediana_atual": 0.5855479318253763,
+  "cobertura_obs_mediana_sem_dup": 0.38340822459386475,
+  "padronizaveis_perdidos": 2759,
+  "ganhos": 27,
+  "hexagonos_sem_registro_depois": 314,
+  "pct_dup_ameacadas": 21.0,
+  "pct_dup_demais": 21.0,
+  "ameacadas_1_a_5": [
+    844,
+    1063
+  ]
+}
