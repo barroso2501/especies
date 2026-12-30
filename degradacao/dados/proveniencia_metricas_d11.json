@@ -1,0 +1,14 @@
+{
+ "entradas": {
+  "degradacao_hexagonos.csv": "6ac1c8274d5673687d8423355aad8e1ccf262a907f0ce4651f094479b453197d",
+  "degradacao_classe77_caatinga.csv": "f9af964c14286101912a6ccc204f72983d9c059ba8a106f09941ecfca84526fe",
+  "area_classes_referencia.csv": "11fa32114a6347af3c77f7eaf81beb2d99bceb3b1b8bbe1616dd600b654c001a"
+ },
+ "saida": {
+  "metricas_degradacao_d11.csv": "1ce076af60b3a16dab152eed594a6fc5f83b1a0f5b2793e14d155c4ec56491a2",
+  "metricas_degradacao_d11_2024.csv": "a1b6df88ae5bc93c4a9b9a7ad4f34522f9294d1d2fff31755fde7d210022b507"
+ },
+ "area_minima_grupo_ha": 400,
+ "pandas": "3.0.5",
+ "numpy": "2.5.3"
+}

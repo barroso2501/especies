@@ -1,0 +1,43 @@
+bioma,fracao,tipo,hexagonos,razao_todas,razao_se_padronizavel,pct_continua_padronizavel
+Amazônia,0.1,ao acaso,71.0,0.811,0.676,7.394
+Amazônia,0.1,por ano,57.0,0.547,0.381,38.339
+Amazônia,0.25,ao acaso,71.0,0.943,0.846,44.859
+Amazônia,0.25,por ano,65.0,0.822,0.703,68.753
+Amazônia,0.5,ao acaso,71.0,0.991,0.99,97.817
+Amazônia,0.5,por ano,67.0,0.902,0.9,96.941
+Caatinga,0.1,ao acaso,121.0,0.817,0.724,10.537
+Caatinga,0.1,por ano,117.0,0.525,0.375,42.095
+Caatinga,0.25,ao acaso,121.0,0.935,0.894,52.769
+Caatinga,0.25,por ano,117.0,0.735,0.675,83.813
+Caatinga,0.5,ao acaso,121.0,0.992,0.991,97.479
+Caatinga,0.5,por ano,118.0,0.894,0.893,99.609
+Cerrado,0.1,ao acaso,105.0,0.806,0.675,7.905
+Cerrado,0.1,por ano,97.0,0.53,0.363,39.975
+Cerrado,0.25,ao acaso,105.0,0.932,0.917,46.333
+Cerrado,0.25,por ano,99.0,0.761,0.689,72.659
+Cerrado,0.5,ao acaso,105.0,0.994,0.993,98.19
+Cerrado,0.5,por ano,100.0,0.89,0.882,95.266
+Mata Atlântica,0.1,ao acaso,278.0,0.778,0.735,6.187
+Mata Atlântica,0.1,por ano,277.0,0.535,0.373,35.288
+Mata Atlântica,0.25,ao acaso,278.0,0.918,0.913,47.194
+Mata Atlântica,0.25,por ano,273.0,0.753,0.693,78.614
+Mata Atlântica,0.5,ao acaso,278.0,0.991,0.99,98.076
+Mata Atlântica,0.5,por ano,275.0,0.898,0.895,98.993
+Pampa,0.1,ao acaso,7.0,0.784,0.466,2.143
+Pampa,0.1,por ano,7.0,0.596,0.394,14.291
+Pampa,0.25,ao acaso,7.0,0.902,0.822,38.571
+Pampa,0.25,por ano,7.0,0.837,0.69,65.933
+Pampa,0.5,ao acaso,7.0,1.0,0.991,98.571
+Pampa,0.5,por ano,7.0,0.935,0.935,100.0
+Pantanal,0.1,ao acaso,8.0,0.886,0.743,6.25
+Pantanal,0.1,por ano,7.0,0.53,0.412,45.777
+Pantanal,0.25,ao acaso,8.0,0.943,0.936,53.125
+Pantanal,0.25,por ano,8.0,0.747,0.715,82.639
+Pantanal,0.5,ao acaso,8.0,0.996,0.996,99.375
+Pantanal,0.5,por ano,8.0,0.908,0.908,100.0
+Todos,0.1,ao acaso,590.0,0.8,0.719,7.483
+Todos,0.1,por ano,562.0,0.534,0.375,37.693
+Todos,0.25,ao acaso,590.0,0.929,0.902,47.881
+Todos,0.25,por ano,569.0,0.757,0.692,77.421
+Todos,0.5,ao acaso,590.0,0.992,0.991,97.966
+Todos,0.5,por ano,575.0,0.896,0.893,98.259

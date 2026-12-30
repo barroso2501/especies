@@ -1,0 +1,20 @@
+{
+ "cortes": {
+  "resta": 30,
+  "perda_grupo_a_parte": 30,
+  "potencial": 50,
+  "cobertura": 0.7,
+  "fim": 2024
+ },
+ "semente": 20261230,
+ "hexagonos": 21851,
+ "sha256": {
+  "eventos": "1f6542863f47690101dea3b79dd0e9b96c123929ee48ed2dcfdec0c24106f4cf",
+  "dominio": "66d025436bb28987e68b917d482dc674271a031d324f47186a2b199b23ef7027",
+  "uso": "4475ca0974361197a7382356c0e4b0bddb9dcb81435db0353c7e8c37fcee50a1"
+ },
+ "python": "3.13.18",
+ "pandas": "3.0.5",
+ "numpy": "2.5.3",
+ "duckdb": "2.0.1"
+}

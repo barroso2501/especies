@@ -3,7 +3,7 @@ titulo: Biomas IBGE 2025 na grade de 40.000 ha e outras camadas do vetor de Dom�
 grupo: GRADE ESPACIAL
 visao_geral: kb/especies_ameacadas.md (D10 e D11)
 scripts: scripts/biomas_hexagonos_2019_vs_2025.py, scripts/mapa_mudancas_biomas.py, scripts/biomas_hexagonos_completude.py (corrigido)
-dados: biomas_2025/ nos arquivos do projeto (ainda não estão no GitHub)
+dados: biomas_2025/ nos arquivos do projeto; no GitHub, dados/biomas_2025/
 gerado_em: 2026-12-28
 status: camada de 2025 atribuída à grade; tabela por bioma da D10 recalculada em 28/12/2026
 ---
@@ -45,7 +45,7 @@ Só o limite entre Mata Atlântica e Cerrado. Os outros quatro biomas não mudar
 - **Cerca de 820 hexágonos** saíram com o bioma dominante errado, dez vezes mais do que a troca de 2019 para 2025. O viés segue o alfabeto: Amazônia e Caatinga inflados; Mata Atlântica, Pampa e Pantanal reduzidos.
 - **Não usar** a tabela por bioma da D10, `biomas_flora_hex_bioma.parquet`, `_resumo_biomas.csv` nem `_completude_ffb_grupos.csv` gerados em 24/12/2026.
 - **Não foram afetados:** grade, mapas de esforço, completude e riqueza por hexágono, e os 5.552 hexágonos padronizáveis do país. Nenhum deles usa o bioma.
-- **Recálculo (28/12/2026):** com a última base de ocorrências de 24/12 (a única das seis versões sem eventos fora do Brasil; 2.971.965 eventos de nativas), o script antigo reproduz a tabela publicada e o corrigido gera a nova, na D10. As proporções mudam no máximo 3 pontos.
+- **Recálculo (28/12/2026):** com a última base de ocorrências de 24/12 (a única das seis versões sem eventos fora do Brasil; 2.971.965 eventos de nativas), o script antigo reproduz a tabela publicada e o corrigido gera a nova, na D10. As proporções mudam no máximo 3 pontos. **Em 29/12/2026 a base _5 foi substituída pela _6 (D12)**, e os padronizáveis caíram de 5.552 para 3.186.
 - **Correção:** script corrigido, com uma trava que compara a soma das frações com a área de cada bioma (desvio máximo hoje: 0,13%).
 
 ## 4. Outras informações do vetor e para que servem
@@ -69,4 +69,4 @@ Teste crítico:
 
 ## 5. Reprodutibilidade
 
-Nível: scripts reexecutáveis, hashes das entradas e versões das bibliotecas em `proveniencia.json`. A grade foi regenerada com `gerar_grade_hex_40k_albers.py` e o `country_2025` do geobr: 21.947 células, com a mesma contagem interior/borda (20.681 / 1.203 / 63) da original. Os biomas 2019 vieram do geobr (`biomes_2019`), não do `lm_bioma_250.shp` enviado pelo Mario; as áreas coincidem com as da nota do IBGE. Falta: versionar esta pasta no GitHub.
+Nível: scripts reexecutáveis, hashes das entradas e versões das bibliotecas em `proveniencia.json`. A grade foi regenerada com `gerar_grade_hex_40k_albers.py` e o `country_2025` do geobr: 21.947 células, com a mesma contagem interior/borda (20.681 / 1.203 / 63) da original. Os biomas 2019 vieram do geobr (`biomes_2019`), não do `lm_bioma_250.shp` enviado pelo Mario; as áreas coincidem com as da nota do IBGE. Versionada no GitHub em `dados/biomas_2025/`.

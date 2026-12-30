@@ -1,0 +1,15 @@
+{
+  "sha256": {
+    "ocorrencias": "1f6542863f47690101dea3b79dd0e9b96c123929ee48ed2dcfdec0c24106f4cf",
+    "ffb": "8f6d1d1a81a7d375fc9ea0a635c8e6f73a9aef18d199a7f50d265e4dc5c50c1d",
+    "hex_bioma": "74cc28ca1ada25b340e1bcbc33918956cd8534b6b9392c2a0edd9d21ef0a26f5",
+    "script": "64e9ec1dff1506f2dd48c8e9fa5d4204a17303f1506edb55ba7bf66f1b0c3d15"
+  },
+  "python": "3.13.18",
+  "duckdb": "2.0.1",
+  "pandas": "3.0.5",
+  "limiares": {
+    "poucos": 5,
+    "ano_recente": 2000
+  }
+}

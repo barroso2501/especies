@@ -1,0 +1,7 @@
+b8762ba27f1bb3b65edbc80f0b4615c23d7ad8cf906e6ba747efacbae567935e  /mnt/project-files/vazios/scripts/coleta_e_perda_1985_2025.py
+a3630d13249851adfa668085bda6adb5c956c32c66da78724a02eadac4889c22  /mnt/project-files/vazios/scripts/estabilidade_dominios.py
+8df34bcdbf2eeff91f4659f2f8784bdab648f010d72f56da0379e99d161f40e5  /mnt/project-files/vazios/scripts/figuras_1985_2025.py
+d614c83163c8ca5fdcc37a44faeaabe528f84e9daa75f477ec7374b4221942c7  /mnt/project-files/vazios/scripts/figuras_vazios.py
+ed49833614912afdc47887db7bebd6aa338760f5f7b7a41646361de460556901  /mnt/project-files/vazios/scripts/vazios_por_ambiente.py
+fa82c3179c75e1518e4e9ceac65c2de9d4bdd8bf9dfa85953c066ce33da6fe76  /mnt/project-files/vazios/scripts/verificar_corte_30.py
+fc771d02ab721efc2e68546b3645be80c6dd3835c6a04994a86faf9fe05e37d9  /mnt/project-files/vazios/scripts/versao_restante.py

@@ -1,0 +1,5 @@
+R version 4.3.3 (2024-02-29)
+mgcv 1.9.1
+dados_modelo.csv eb1c6093b3fedbe1310d3b2bac1a27b6
+ambiente_hexagonos_limpo.csv db8bca68fff9b81e0ac5f2b5409a05c5
+modelo_riqueza.R 3cf13f2a5b31bc9e4dbd0d7c8ab649e8

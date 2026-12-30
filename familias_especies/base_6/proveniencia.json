@@ -1,0 +1,22 @@
+{
+  "eventos_5": 4018694,
+  "eventos_6": 3497560,
+  "nativas_5": 2971965,
+  "nativas_6": 2472372,
+  "retirados": 521134,
+  "a_revisar": 129969,
+  "especies_e_hexagonos_5": [
+    37584,
+    17547
+  ],
+  "especies_e_hexagonos_6": [
+    37584,
+    17547
+  ],
+  "sha256": {
+    "base_5": "2c891f25460cb512f4273777502597b255cfec548c55d571456c92700da615ff",
+    "duplicatas": "74fa63c46b48bccbcd0fa507f0913eb7b5b3bb04cbc155fa266199264a6da961",
+    "base_6": "1f6542863f47690101dea3b79dd0e9b96c123929ee48ed2dcfdec0c24106f4cf"
+  },
+  "duckdb": "2.0.1"
+}

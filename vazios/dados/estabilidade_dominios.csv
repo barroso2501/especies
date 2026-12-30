@@ -1,0 +1,52 @@
+﻿nm_dominio,bioma,vezes_em_9,vazio_min,vazio_max,conv_min,conv_max,criticos_min,criticos_max
+Floresta Estacional da Amazônia Sul-Ocidental,Amazônia,9,59.7,94.5,53.1,56.0,0.6,0.9
+Savanas Tropicais das Depressões do Brasil Central,Cerrado,8,45.1,94.4,55.5,58.8,1.5,2.0
+Savanas Tropicais dos Planaltos Meridionais do Brasil Central,Cerrado,8,43.9,87.9,73.7,74.3,26.7,29.3
+Floresta Semidecidual do Oeste Meridional,Mata Atlântica,7,35.1,84.5,88.4,89.1,19.3,22.0
+Estepes Subtropicais dos Planaltos e Depressões da Bacia Sedimentar do Paraná,Pampa,7,41.4,87.8,57.0,61.0,2.4,3.3
+Savanas Tropicais da Depressão e Patamares do Alto e Médio São Francisco,Cerrado,7,44.4,88.5,55.6,58.6,0.5,0.7
+Savanas Tropicais dos Planaltos do Brasil Central,Cerrado,5,27.2,81.2,58.6,60.8,2.9,4.5
+Litoral Sul Meridional,Pampa,4,23.1,72.1,62.6,66.7,0.8,1.3
+Floresta Semidecidual do Sudeste Central,Mata Atlântica,4,27.2,75.1,69.8,71.4,5.1,6.7
+Litoral Semiárido,Caatinga,3,15.2,57.0,56.6,61.2,0.4,0.5
+Áreas de Transição entre Domínios,Mata Atlântica,2,13.1,60.3,63.1,65.8,1.8,4.4
+Floresta Mista Subtropical - Matas de Araucária,Mata Atlântica,1,9.4,53.2,67.3,70.6,1.4,2.9
+Caatingas do Sertão do Raso da Catarina,Caatinga,0,7.2,68.2,49.1,67.1,0.1,0.4
+Campinarana Equatorial,Amazônia,0,78.3,95.2,0.1,0.2,,
+Caatingas e Brejos de Altitude do Sertão Setentrional,Caatinga,0,26.3,71.3,32.0,33.7,0.1,0.3
+Campos Rupestres da Serra do Espinhaço,Cerrado,0,6.2,42.0,32.9,42.0,,
+Caatingas e Brejos de Altitude do Sertão Central,Caatinga,0,24.1,63.3,30.8,34.4,0.1,0.1
+Caatingas do Sertão Pré-Litorâneo,Caatinga,0,13.6,65.4,35.5,40.5,0.1,0.1
+Caatingas do Sertão Meridional,Caatinga,0,19.2,73.3,33.5,40.5,0.5,1.9
+Floresta Densa da Amazônia Oriental,Amazônia,0,69.6,89.3,43.3,43.9,3.4,5.9
+Floresta Densa da Amazônia Norte-Oriental,Amazônia,0,84.4,97.1,0.1,0.3,,
+Floresta Densa da Amazônia Norte-Ocidental,Amazônia,0,87.8,97.9,0.1,0.1,,
+Floresta Densa da Amazônia Centro-Ocidental,Amazônia,0,86.8,97.1,1.9,2.4,,
+Floresta Densa da Amazônia Centro-Meridional,Amazônia,0,89.3,96.6,25.9,27.2,2.7,5.0
+Floresta Densa da Amazônia Central,Amazônia,0,70.6,90.6,8.0,8.6,0.1,0.1
+Floresta Aberta da Amazônia Sul-Oriental,Amazônia,0,92.5,98.3,21.4,22.6,2.0,3.5
+Floresta Aberta da Amazônia Sul-Ocidental,Amazônia,0,72.0,91.0,32.1,36.5,4.5,6.5
+Floresta Aberta da Amazônia Ocidental,Amazônia,0,76.8,95.7,4.6,7.6,0.3,0.5
+Estepes Subtropicais dos Planaltos do Escudo Sul-Riograndense,Pampa,0,14.0,74.9,35.8,40.8,,
+Complexo do Espinhaço-Chapada Diamantina,Caatinga,0,9.4,53.5,15.9,29.7,,
+Litoral Equatorial Sul,Cerrado,0,14.8,68.6,9.8,43.9,0.1,0.2
+Floresta Sempre Verde da Amazônia Meridional,Amazônia,0,80.4,95.8,34.5,37.4,0.3,0.5
+Floresta Densa da Amazônia Setentrional,Amazônia,0,89.6,98.8,1.2,1.6,,
+Floresta Densa do Sudeste Oriental,Mata Atlântica,0,1.3,15.4,42.6,54.8,0.1,0.4
+Floresta Densa do Leste e Nordeste Oriental,Mata Atlântica,0,6.2,37.9,77.7,85.1,1.5,3.8
+Litoral do Nordeste Oriental,Mata Atlântica,0,0.1,5.0,72.7,100.0,0.1,0.1
+Litoral Sul Setentrional,Mata Atlântica,0,0.0,0.0,100.0,100.0,0.1,0.1
+Litoral Sudeste Oriental,Mata Atlântica,0,0.0,6.0,2.6,15.0,0.1,0.1
+Litoral Oriental,Mata Atlântica,0,1.5,16.4,27.4,54.4,0.1,0.1
+Litoral Equatorial Norte,Amazônia,0,64.1,85.7,0.9,1.4,,
+Savanas Tropicais das Planícies do Bananal,Cerrado,0,59.8,98.5,15.6,18.7,,
+Savana da Amazônia Setentrional,Amazônia,0,71.0,92.7,6.3,6.8,,
+Pantanais com Savanas Tropicais do Brasil Centro-Ocidental,Pantanal,0,59.2,93.4,15.8,17.1,,
+Savanas Tropicais dos Chapadões Setentrionais do Brasil Central,Cerrado,0,44.4,90.0,32.0,34.6,1.3,1.8
+Savanas Tropicais dos Chapadões Ocidentais do Brasil Central,Cerrado,0,68.8,97.8,45.0,47.3,0.8,1.3
+Savanas Tropicais das Serras do Brasil Centro-Ocidental,Cerrado,0,35.2,85.9,43.0,44.0,0.1,0.1
+Áreas de Transição entre Domínios,Amazônia,0,72.6,93.3,18.7,21.5,1.6,2.5
+Áreas de Transição entre Domínios,Caatinga,0,43.3,84.3,25.8,28.7,0.1,0.4
+Áreas de Transição entre Domínios,Cerrado,0,45.4,89.9,26.3,29.3,1.5,2.4
+Áreas de Transição entre Domínios,Pampa,0,11.8,55.8,42.8,45.9,,
+Áreas de Transição entre Domínios,Pantanal,0,41.6,80.6,11.1,13.3,,

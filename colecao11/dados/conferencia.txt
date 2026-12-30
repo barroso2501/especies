@@ -1,0 +1,6 @@
+Hexágonos: 21884 (esperado no país: 21.884). Anos: [1985, 2000, 2024, 2025]
+OK    todo hexágono tem todos os anos: 0 de 21884 linhas com problema
+OK    área total a até 0.5% de 40.000 ha: 0 de 87536 linhas com problema
+OK    soma das classes igual ao total: 0 de 87536 linhas com problema
+OK    nenhuma classe fora da legenda: 0 de 87536 linhas com problema
+ERRO  área mapeada não é menor que a parte no Brasil (folga de 2 pontos): 84 de 87536 linhas com problema

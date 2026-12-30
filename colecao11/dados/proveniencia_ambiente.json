@@ -1,0 +1,8 @@
+{
+  "python": "3.13.18",
+  "pandas": "3.1.2",
+  "sha256": {
+    "ambiente_hexagonos.csv": "bc0ca29a109c3239fc063579cc81cf0de33a0b03ff8fc25a935a9f1dd6679b80",
+    "perfil_hexagonos.csv": "4475ca0974361197a7382356c0e4b0bddb9dcb81435db0353c7e8c37fcee50a1"
+  }
+}

@@ -1,0 +1,8 @@
+# Cache do Python
+__pycache__/
+# Chave pessoal da API do speciesLink: nunca publicar
+apikey.txt
+# Ocorrências: não publicar (ver ARQUIVOS_FORA_DO_REPOSITORIO.md)
+ocorrencias_flora_integrada*.parquet
+copias_a_revisar.parquet
+duplicatas_gbif.parquet

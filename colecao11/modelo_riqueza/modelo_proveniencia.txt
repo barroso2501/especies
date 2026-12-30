@@ -1,0 +1,4 @@
+R version 4.3.3 (2024-02-29)
+mgcv 1.9.1
+semente 20261230
+dados md5 eb1c6093b3fedbe1310d3b2bac1a27b6

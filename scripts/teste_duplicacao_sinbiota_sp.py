@@ -28,7 +28,7 @@ con.execute(f"""CREATE TABLE ev AS
  WHERE i.em_analise AND i.origem='nativa' AND i.hex_id IN (SELECT hex_id FROM hsp)""")
 print(con.execute("SELECT grupo, count(*) eventos, count(DISTINCT hex_id) hex, count(DISTINCT esp) esp FROM ev GROUP BY 1 ORDER BY 2 DESC").df().to_string())
 
-# Teste 1: vizinho no GBIF, mesma espécie e mesmo ano, a <1 km e <5 km (distância aproximada em km)
+# Teste 1 (corrigido em 24/12/2026: eventos sem vizinho contam como 0 no denominador): vizinho no GBIF, mesma espécie e mesmo ano, a <1 km e <5 km (distância aproximada em km)
 t1=con.execute("""
  WITH a AS (SELECT * FROM ev WHERE grupo<>'GBIF'), g AS (SELECT * FROM ev WHERE grupo='GBIF'),
  m AS (SELECT a.grupo, a.id_fonte,
@@ -36,9 +36,9 @@ t1=con.execute("""
        FROM a JOIN g ON g.esp=a.esp AND g.ano=a.ano AND abs(g.lat-a.lat)<0.05 AND abs(g.lon-a.lon)<0.05
        GROUP BY 1,2)
  SELECT a.grupo, count(*) eventos,
-   round(100*avg((m.d<1)::int),1) pct_gbif_mesma_esp_ano_1km,
-   round(100*avg((m.d<5)::int),1) pct_gbif_mesma_esp_ano_5km,
-   round(100*avg((m.d<0.1)::int),1) pct_gbif_mesma_esp_ano_100m
+   round(100*avg(coalesce(m.d<1, FALSE)::int),1) pct_gbif_mesma_esp_ano_1km,
+   round(100*avg(coalesce(m.d<5, FALSE)::int),1) pct_gbif_mesma_esp_ano_5km,
+   round(100*avg(coalesce(m.d<0.1, FALSE)::int),1) pct_gbif_mesma_esp_ano_100m
  FROM a LEFT JOIN m USING (grupo, id_fonte) GROUP BY 1 ORDER BY 2 DESC""").df()
 t1=t1.fillna(0); print(t1.to_string())
 

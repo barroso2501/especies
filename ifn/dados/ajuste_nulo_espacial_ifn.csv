@@ -1,0 +1,31 @@
+﻿bioma,distancia_hex,pares_observados,pares_nulo_mediana
+Amazônia,1,1209,1198.0
+Amazônia,2,857,921.0
+Amazônia,4,571,534.0
+Amazônia,8,422,389.0
+Amazônia,16,330,324.5
+Caatinga,1,1573,1526.0
+Caatinga,2,1387,1400.5
+Caatinga,4,1210,1196.5
+Caatinga,8,1030,1001.0
+Caatinga,16,696,694.0
+Cerrado,1,2190,2037.0
+Cerrado,2,1847,1907.0
+Cerrado,4,1664,1664.5
+Cerrado,8,1367,1287.0
+Cerrado,16,1033,997.0
+Mata Atlântica,1,2658,2533.5
+Mata Atlântica,2,2309,2305.5
+Mata Atlântica,4,1919,1923.5
+Mata Atlântica,8,1402,1397.0
+Mata Atlântica,16,843,833.5
+Pampa,1,142,137.5
+Pampa,2,111,122.5
+Pampa,4,98,100.0
+Pampa,8,71,60.0
+Pampa,16,20,22.0
+Pantanal,1,136,111.0
+Pantanal,2,88,89.0
+Pantanal,4,63,61.0
+Pantanal,8,42,37.0
+Pantanal,16,12,13.0

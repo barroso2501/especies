@@ -1,0 +1,37 @@
+{
+  "hexagonos": 21884,
+  "esforco": {
+    "eventos_em_analise": 3441784,
+    "hex_com_eventos": 17545,
+    "eventos_especime": 2968504,
+    "eventos_obs_outros": 473280,
+    "eventos_gbif": 3244871,
+    "eventos_specieslink": 196913
+  },
+  "completude": {
+    "eventos_nativas": 2472372,
+    "hex_com_nativas": 16944,
+    "hex_cobertura_estimada": 8617,
+    "hex_cobertura_ge_0.5": 3134,
+    "hex_cobertura_ge_0.7": 1068,
+    "hex_cobertura_ge_0.8": 433,
+    "hex_cobertura_ge_0.9": 68
+  },
+  "so_gbif": {
+    "eventos_nativas": 2349183,
+    "hex_com_nativas": 16624,
+    "hex_cobertura_estimada": 8253,
+    "hex_cobertura_ge_0.5": 3006,
+    "hex_cobertura_ge_0.7": 1029,
+    "hex_cobertura_ge_0.8": 417,
+    "hex_cobertura_ge_0.9": 62
+  },
+  "mudanca_specieslink": {
+    "passa a ter dados": 320,
+    "cobertura passa a ser estimável": 347,
+    "cobertura passa a ≥ 0,8": 28
+  },
+  "hex_caem_abaixo_de_0_8": 17,
+  "hex_caem_abaixo_de_0_9": 4,
+  "hex_sobem_a_0_9": 9
+}

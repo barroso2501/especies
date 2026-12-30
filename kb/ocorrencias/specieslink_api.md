@@ -441,21 +441,55 @@ A CR é *Lavoisiera angustifolia* (3 eventos). As ameaçadas presentes só no sp
 
 ## 9.7 Teste de duplicação do SinBiota no SP (24/12/2026)
 
-**Pergunta (D9, teste crítico, item 1):** os eventos do SinBiota, que não têm número de coleta e só casam com o GBIF pela chave 4, repetem eventos do GBIF? Script: `scripts/teste_duplicacao_sinbiota_sp.py`. Universo: hexágonos com coordenada consistente do speciesLink do SP (787 hexágonos), só nativas em análise. Referência: os outros eventos novos do speciesLink no SP que são espécimes.
+**Pergunta (D9, teste crítico, item 1):** os eventos do SinBiota, que não têm número de coleta e só casam com o GBIF pela chave 4, repetem eventos do GBIF? Script: `scripts/teste_duplicacao_sinbiota_sp.py`. Universo: hexágonos com coordenada consistente do speciesLink do SP (787 hexágonos), só nativas em análise, base antes da chave 4 tolerante. Referência: os outros eventos novos do speciesLink no SP que são espécimes.
+
+**Correção:** a primeira rodada deste teste tinha um erro no cálculo de proximidade: eventos sem nenhum vizinho no GBIF ficavam fora do denominador, o que inflava as porcentagens (93% e 70% a menos de 100 m). A tabela abaixo é a corrigida. As medidas de pares novos e de rarefação não tinham o erro.
 
 | Grupo | Eventos | GBIF com a mesma espécie e ano a < 100 m | a < 1 km | a < 5 km | Pares hexágono × espécie novos por evento | Espécie já presente no hexágono |
 |---|---|---|---|---|---|---|
-| SinBiota | 17.327 | 93,3% | 95,3% | 99,6% | 0,015 | 97,9% |
-| Outros espécimes do speciesLink (referência) | 5.977 | 69,7% | 79,8% | 95,4% | 0,443 | 44,6% |
+| SinBiota | 17.327 | 60,8% | 62,1% | 64,9% | 0,015 | 97,9% |
+| Outros espécimes do speciesLink (referência) | 5.977 | 6,6% | 7,5% | 9,0% | 0,443 | 44,6% |
 
-**Rarefação** (espécies esperadas em 50 e 100 eventos, nos mesmos hexágonos com e sem os eventos do SinBiota): com o SinBiota, a mediana fica 0,3 espécie abaixo a 50 eventos (155 hexágonos) e 0,9 abaixo a 100 eventos (136 hexágonos). Tirar o SinBiota não reduz as espécies por evento.
+**Rarefação** (espécies esperadas em 50 e 100 eventos, nos mesmos hexágonos com e sem os eventos do SinBiota): com o SinBiota, a mediana fica 0,4 espécie abaixo a 50 eventos (155 hexágonos) e 1,0 abaixo a 100 eventos (136 hexágonos). Tirar o SinBiota não reduz as espécies por evento.
 
 **Leitura:**
-- Os três indícios apontam na mesma direção: o SinBiota soma esforço sem somar informação. A explicação mais provável é duplicação, porque a chave 4 exige a mesma coordenada em 3 casas decimais e o nome igual ao publicado, e sinônimos ou coordenadas ligeiramente diferentes escapam. A outra explicação possível, inventário de parcela que repete espécies comuns, não produziria 93% de coincidência no mesmo ano a menos de 100 m.
-- **Especificidade limitada:** a referência também tem 70% de coincidência a menos de 100 m. Parte disso pode ser duplicata que as chaves não pegaram, parte coleta repetida no mesmo sítio. O teste mede o excesso do SinBiota, não uma taxa absoluta de duplicação.
+- Cerca de 60% dos eventos do SinBiota têm um par no GBIF com a mesma espécie, no mesmo ano, a menos de 100 m, contra 7% na referência. É duplicação que a chave 4 não pegava, porque ela exige a mesma coordenada em 3 casas decimais e o nome igual ao publicado.
+- Os outros cerca de 40% têm a espécie já presente no hexágono, mas em outro ano ou mais longe: são ocorrências repetidas, não duplicatas demonstráveis. Ficam na base (D9).
+- Em conjunto, o SinBiota soma esforço sem somar informação nova: 0,015 par hexágono × espécie novo por evento, contra 0,44 na referência.
 - **Peso no SP:** o SinBiota está em 162 hexágonos, com mediana de 11% dos eventos do hexágono; é maioria em só 2.
 
-**Proposta em aberto:** chave 4 tolerante para registros sem número de coleta, em todas as fontes: mesmo nome aceito na FFB, mesmo ano e distância até 1 km. No SinBiota, isso tiraria cerca de 95% dos eventos e manteria os 261 pares hexágono × espécie novos. Ainda não aplicada.
+**Regra aplicada (aceita pelo Mario em 24/12/2026): chave 4 tolerante,** em `scripts/integrar_ocorrencias_flora.py`. Um registro do speciesLink sem número de coleta sai como duplicata quando o GBIF tem evento com o mesmo nome aceito na FFB, no mesmo ano, a até 1 km. Vale para todos os registros sem número (constante `APENAS_SINBIOTA = False`), mas quase só atinge o SinBiota:
+
+| | Retirados pela regra |
+|---|---|
+| SinBiota | 11.422 |
+| Outros registros sem número de coleta (25,5 mil candidatos) | 739 |
+
+Efeito na base: o speciesLink passa de 226.380 para **214.219 eventos** (206.132 em análise). Os pares hexágono × espécie novos ficam praticamente iguais (59.969, eram 59.970), os 1.659 hexágonos que ganham dados e os 395 que passam a suficientes não mudam. A regra tira redundância sem tirar informação.
+
+## 9.8 Correção: pontos fora da grade e mapas da base integrada (24/12/2026)
+
+**Erro encontrado ao refazer os mapas.** A integração não descartava eventos cujo hexágono não tem área no Brasil. Isso afetou as duas fontes: 18.181 eventos do GBIF e 10.050 do speciesLink. São dois casos:
+- pontos de litoral um pouco mar adentro (Camaçari, Coruripe, Salvador, Tamandaré);
+- coordenadas com sinal trocado ou latitude e longitude invertidas, como 29°N 50°E para Torres (RS) ou −46°, −23° para Jacareí (SP). No speciesLink, esses pontos vinham classificados como `consistent`.
+
+Os mapas nunca usaram esses pontos, porque a junção com a grade já os descartava. Mas as métricas de efeito do speciesLink os contavam: cada hexágono fora da grade aparecia como "hexágono sem GBIF que passa a ter dados". **Os valores dessa métrica em §9.2–§9.7 estão inflados** e ficam substituídos pelos daqui. A integração agora recebe a grade e descarta esses eventos (`removidos_fora_da_grade` no JSON).
+
+**Efeito do speciesLink, valores corrigidos** (27 UFs, só nativas em análise):
+
+| Medida | Antes da correção | Corrigido |
+|---|---|---|
+| Eventos do speciesLink na base | 214.219 | 204.169 (196.913 em análise) |
+| Eventos do GBIF na base | 3.832.706 | 3.814.525 (3.765.710 em análise) |
+| Hexágonos sem nenhum evento de nativa no GBIF, que passam a ter dados | 1.659 | **320** |
+| Passam de menos de 20 para 20 ou mais eventos | 395 | 338 |
+| Pares hexágono × espécie novos | 59.969 | 54.682 |
+| Espécies nativas sem nenhum evento utilizável no GBIF | 562 | 549 (27 ameaçadas: 20 EN, 4 CR, 3 VU) |
+
+**Mapas** (`scripts/mapa_esforco_completude_integrada.py`; saídas `mapa_flora_integrada_esforco.png`, `_completude.png`, `_por_hex.parquet`, `_resumo.json`):
+- **Esforço:** 3.962.623 eventos em análise em 17.545 dos 21.880 hexágonos com área no Brasil. Espécimes: 3.489.343 eventos em 17.335 hexágonos. Observações, inventários e registros sem tipo: 473.280 eventos em 8.805 hexágonos, concentrados no Sudeste, no Sul e nas capitais.
+- **Completude** (nativas, Chao & Jost 2012, n ≥ 20 e S ≥ 10): cobertura estimada em 8.964 hexágonos; 1.417 com cobertura ≥ 0,8 (6,5% do país), contra 1.416 só com o GBIF.
+- **O que o speciesLink muda:** 320 hexágonos passam a ter dados, 333 passam a ter cobertura estimável e 40 sobem para ≥ 0,8, sobretudo na Amazônia, no Maranhão e no interior do Sudeste. Ao mesmo tempo, 50 hexágonos caem para menos de 0,8: o speciesLink traz espécies com um só registro (singletons), que baixam a cobertura estimada. O saldo nacional é praticamente nulo (+1). **O ganho do speciesLink é de alcance (onde há dados), não de completude.**
 
 ## 10. Pendências para a próxima rodada
 

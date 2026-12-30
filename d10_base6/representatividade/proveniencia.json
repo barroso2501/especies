@@ -1,0 +1,17 @@
+{
+  "entradas_sha256": {
+    "hex_40k_albers.parquet": "66c83ab4680c3fa2d9b29e83f3ac8d236851d85a53a359975b9ab71fa4fa5e02",
+    "dmRgNtTrBmBr_v2025_regioes_vetor_e250K.shp": "6ba51a5653367c09b2d9bbc29881a2899a29455f64d7aba0ea103b8a9975356b",
+    "biomas2025_flora_hex_bioma.parquet": "74cc28ca1ada25b340e1bcbc33918956cd8534b6b9392c2a0edd9d21ef0a26f5",
+    "b6.parquet": "1f6542863f47690101dea3b79dd0e9b96c123929ee48ed2dcfdec0c24106f4cf"
+  },
+  "semente": 20261228,
+  "n_sim": 999,
+  "n_sim_sensibilidade": 299,
+  "python": "3.13.18",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "pandas": "3.0.5",
+  "geopandas": "1.2.1",
+  "duckdb": "2.0.1"
+}

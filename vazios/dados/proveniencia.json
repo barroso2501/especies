@@ -1,0 +1,40 @@
+{
+ "min_eventos": 20,
+ "ano": 2000,
+ "semente": 20261230,
+ "limites_classes_ambientais": {
+  "deficit_anual": [
+   1.26,
+   124.76,
+   235.97,
+   411.9,
+   1298.86
+  ],
+  "temp_media": [
+   13.94,
+   24.57,
+   26.31,
+   28.46
+  ],
+  "declividade_media": [
+   0.06,
+   1.88,
+   3.86,
+   30.99
+  ]
+ },
+ "hexagonos_sem_classe_ambiental": 1,
+ "sha256": {
+  "eventos": "1f6542863f47690101dea3b79dd0e9b96c123929ee48ed2dcfdec0c24106f4cf",
+  "dominio": "66d025436bb28987e68b917d482dc674271a031d324f47186a2b199b23ef7027",
+  "regiao": "41cedd0e881d57b8f12995f98e426f22341c53a504b4e2e124580377ea39bfb8",
+  "cobertura": "9339b9a8cfaa58069c8a7ae5088364f526e6ad00f184510a2c73c7618486c966",
+  "uso": "4475ca0974361197a7382356c0e4b0bddb9dcb81435db0353c7e8c37fcee50a1",
+  "ambiente": "d47f503d3cebfeb1a3e70f6bced3e5b6eb7c903944a9c7531b70b6951183620a",
+  "degradacao": "a1b6df88ae5bc93c4a9b9a7ad4f34522f9294d1d2fff31755fde7d210022b507"
+ },
+ "python": "3.13.18",
+ "pandas": "3.0.5",
+ "numpy": "2.5.3",
+ "duckdb": "2.0.1"
+}

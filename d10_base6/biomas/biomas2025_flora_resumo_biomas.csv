@@ -1,0 +1,19 @@
+bioma,janela,hexagonos,eventos_nativas,hex_com_dados,hex_padronizaveis_0_7,pct_padronizaveis_0_7,especies_ffb_no_dominio,registradas_no_bioma,pct_da_lista_ffb,registradas_fora_da_lista_ffb_do_dominio
+Amazônia,todos os anos,10838,402652,6452,829,7.6,13413,11447,85.3,3336
+Caatinga,todos os anos,2186,371324,2132,641,29.3,5235,4545,86.8,5970
+Cerrado,todos os anos,5027,571001,4682,719,14.3,13289,10794,81.2,5378
+Mata Atlântica,todos os anos,2873,1049950,2840,867,30.2,18111,15259,84.3,5490
+Pampa,todos os anos,534,38805,483,71,13.3,3095,2195,70.9,1403
+Pantanal,todos os anos,406,36690,344,55,13.5,1783,1180,66.2,2301
+Amazônia,a partir de 1985,10838,262032,5199,478,4.4,13413,11447,85.3,3336
+Caatinga,a partir de 1985,2186,329355,2111,567,25.9,5235,4545,86.8,5970
+Cerrado,a partir de 1985,5027,461131,4540,576,11.5,13289,10794,81.2,5378
+Mata Atlântica,a partir de 1985,2873,929315,2820,788,27.4,18111,15259,84.3,5490
+Pampa,a partir de 1985,534,33309,479,62,11.6,3095,2195,70.9,1403
+Pantanal,a partir de 1985,406,33601,333,45,11.1,1783,1180,66.2,2301
+Amazônia,a partir de 2000,10838,199322,4348,379,3.5,13413,11447,85.3,3336
+Caatinga,a partir de 2000,2186,269794,2084,522,23.9,5235,4545,86.8,5970
+Cerrado,a partir de 2000,5027,357575,4343,468,9.3,13289,10794,81.2,5378
+Mata Atlântica,a partir de 2000,2873,794500,2779,718,25.0,18111,15259,84.3,5490
+Pampa,a partir de 2000,534,30363,474,52,9.7,3095,2195,70.9,1403
+Pantanal,a partir de 2000,406,23881,274,39,9.6,1783,1180,66.2,2301

@@ -1,0 +1,14 @@
+{
+  "hexagonos_com_bioma": 21864,
+  "hexagonos_sem_bioma": 20,
+  "hexagonos_transicao": 581,
+  "hex_por_bioma": {
+    "Amazônia": 10838,
+    "Cerrado": 5027,
+    "Mata Atlântica": 2873,
+    "Caatinga": 2186,
+    "Pampa": 534,
+    "Pantanal": 406
+  },
+  "especies_ffb_terrestres_sem_dominio": 7660
+}
