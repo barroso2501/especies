@@ -7,6 +7,7 @@ fontes:
   - Base de conhecimento MapBiomas do Mario (pasta KB_MapBiomas no Google Drive, versão 0.11, captura 2026-10-15/2026-11-18): 03_produtos_assets.md, 04_legenda_lulc.md, 05_atbds.md, 06_metodos_col11.md, 07_pontos_de_atencao.md
   - MapBiomas, Factsheet Coleção 11 (12/08/2026)
   - MapBiomas, ATBD do Módulo de Degradação, versão 2 (beta), maio de 2026, enviado pelo Mario (25/12/2026)
+  - MapBiomas, Factsheet do Módulo de Degradação, versão 2.1 (29/10/2026)
 criado_em: 2026-12-25
 status: especificação em discussão; nada calculado ainda
 ---
@@ -20,8 +21,9 @@ As marcas [D], [C], [H], [L] e [E] seguem a base de conhecimento do MapBiomas (d
 | Item | Valor | Fonte |
 |---|---|---|
 | Produto | LULC Coleção 11, 30 m, 1985–2025 | `03_produtos_assets.md` [D]; factsheet col. 11 |
-| Asset | `projects/mapbiomas-public/assets/brazil/lulc/collection11/mapbiomas_brazil_collection11_coverage_v3` | `03_produtos_assets.md` [D], gerado do `user-toolkit` @ `332116ce` |
-| Bandas | uma por ano; o nome `classification_AAAA` segue as coleções anteriores | [C] — [VERIFICAR] no GEE |
+| Asset | `projects/mapbiomas-public/assets/brazil/lulc/collection11/mapbiomas_brazil_collection11_coverage_v3` | `03_produtos_assets.md` [D], gerado do `user-toolkit` @ `332116ce`; reconferido em 28/12/2026 no commit `2dfb446a` (17/12/2026), sem mudança |
+| Bandas | uma por ano, `classification_AAAA`, 1985 a 2025 | [D] script oficial `mapbiomas-user-toolkit-calculate-area-using-vector.js`, que usa a col. 11 com esse nome (conferido em 28/12/2026) |
+| Legenda | 33 códigos, iguais aos da seção 2 e às culturas do nível 4; não há código para "sem dado" | [D] CSV oficial da col. 11 (`legend_code_mapbiomas_brazil_collection_11.csv`), conferido em 28/12/2026 |
 | Vegetação secundária | `projects/mapbiomas-public/assets/brazil/lulc/collection11/mapbiomas_brazil_collection11_deforestation_secondary_vegetation_v5`, 1987–2025 | `03_produtos_assets.md` [D]; codificação das classes [L] |
 | Limites de bioma usados pelo MapBiomas | IBGE 2025, 1:250.000, a partir da col. 10.1 | `05_atbds.md` [D] |
 | Acurácia | nível 1: 93,4% (85,9%–95,9% entre biomas); nível 2: 89,5%; Cerrado nível 2: 79,9% | `05_atbds.md`, `06_metodos_col11.md` [D] |
@@ -63,7 +65,7 @@ Pontos da legenda que afetam o perfil:
 - **77 só existe na Caatinga** [D]. O grupo C da Caatinga inclui formações arbustivas que em outros biomas cairiam em 12 ou 4. Comparações do grupo C entre biomas precisam dessa ressalva.
 - **29 voltou ao conceito amplo** na col. 11, incluindo campo e cerrado rupestre [D]. Nas serras (Espinhaço, Canastra), parte do que seria 12 ou 4 está em 29 [C]. Fica no grupo C.
 - **7 e 84 são beta** [D].
-- **Vegetação nativa no módulo de degradação é mais estreita.** O módulo considera nativas as formações florestal, savânica, mangue, floresta alagável, restinga arbórea, campo alagado, campestre e restinga herbácea; afloramento rochoso (29), apicum (32) e água não geram borda [D, ATBD Degradação v2, seções 2.1 e 2.4]. Nosso grupo C inclui 29 e 32. Como o 29 da col. 11 inclui vegetação rupestre, ele fica, mas os resultados saem também sem 29 e 32 (sensibilidade) para comparar com o módulo.
+- **Vegetação nativa no módulo de degradação é mais estreita.** O módulo considera nativas as formações florestal, savânica, mangue, floresta alagável, restinga arbórea, campo alagado, campestre e restinga herbácea; afloramento rochoso (29), apicum (32) e água não geram borda [D, ATBD Degradação v2, seções 2.1 e 2.4]. Na máscara de fragmentos, porém, o código inclui 29 e 32 [C] (§3.1). Nosso grupo C inclui 29 e 32. Como o 29 da col. 11 inclui vegetação rupestre, ele fica, mas os resultados saem também sem 29 e 32 (sensibilidade) para comparar com o módulo.
 - **O que cada classe significa muda por bioma** [D, ATBD Degradação v2, Tabela 1]. Exemplos: na Amazônia, savana arborizada entra em formação florestal e a formação campestre inclui savanas, savana parque e campinarana; no Cerrado, a formação florestal inclui cerradão e mata seca, a savânica inclui cerrado rupestre, e a campestre inclui campo sujo, campo limpo, campo rupestre e parte do cerrado rupestre; na Caatinga, savana estépica florestada entra em formação florestal. F, S e C são categorias do mapeamento, não fitofisionomias equivalentes entre biomas.
 - **21 é a classe "não resolvida", não "antrópica"** (`06`, `07` E01 [E]). Na amostragem da col. 10, 42,8% dos pontos de 21 eram vegetação natural em 2023 [D]. Toda métrica de perda é calculada com 21 como uso e como incerto (teste de sensibilidade).
 
@@ -89,7 +91,43 @@ Anos de referência: **1985, 2000 e 2025**, alinhados aos três cortes temporais
 
 ### 3.1 Estado e dinâmica da vegetação nativa (a partir do módulo de degradação)
 
-> **Pendente:** esta seção se baseia no ATBD v2 (maio de 2026), que o Mario considera desatualizado. Ele vai buscar a versão correspondente à col. 11; revisar a seção e o plano de cada vetor quando chegar.
+> **Estado em 28/12/2026 (corrigido no mesmo dia, após aviso do Mario):** o produto vigente é a **versão 2.1, lançada em 29/10/2026, sobre a LULC col. 11 e o Fogo col. 5**, período oficial 1986–2024 [D, factsheet v2.1]. O ATBD publicado (v2, beta, maio de 2026) descreve a versão anterior (col. 10.1 e Fogo 4.1) e ainda não foi atualizado. Usá-lo para conceitos, não para citar dados, anos ou classes. Avaliação completa e perguntas para a equipe: [Módulo de degradação do MapBiomas nos hexágonos](https://claude.ai/artifact/KbjinNKkb651ssbiCreJXd).
+>
+> **Proposta de 28/12/2026, superada pela decisão de 29/12/2026 (ver "País", abaixo):** usar o produto 2.1 pronto, sem recalcular, em quatro métricas: (1) % da nativa em fragmentos ≤ 50, ≤ 100 e > 1.000 ha; (2) % da nativa a até 150 m de uso antrópico (30 e 300 m como sensibilidade); (3) % de F queimada e, à parte, frequência média de fogo em S e C; (4) % da nativa que é secundária (produto v5 da col. 11). Anos: 1986, 2000 e 2024. Recalcular só a borda numa amostra, para testar a classe 21 e a reprodutibilidade, ou tudo, se os rasters não forem liberados. Fora: isolamento, morfologia, número de fragmentos e corte seletivo. Dossel só como complemento da Amazônia; idade da borda e tempo desde o fogo, adiados. A tabela de vetores abaixo (25/12/2026) descreve a v2; suas colunas "Base no módulo" e "Plano" estão superadas.
+
+**Conferido nas tabelas 11.1a da versão nova** (`github.com/dh-conciani/forest-exposure-brazil`, `data/raw/col11/`, 18/12/2026; vão de 1985 a 2025):
+- A soma da borda em 2024 reproduz o factsheet: 37 Mha a até 30 m e 102 Mha a até 150 m.
+- 29 e 32 entram nos fragmentos e ficam fora da borda, do fogo e da vegetação secundária.
+- A idade da borda é calculada por distância, como diz o ATBD. A suspeita de idade única até 7 km, levantada pelo código, não se confirma nas estatísticas; no raster, [VERIFICAR].
+- **77 e 84:** o factsheet diz que 77 é somada à savana e 84 à área úmida [D]. **As tabelas 11.1a não trazem 7, 77 nem 84, nem somadas a outra classe** (conferido em 29/12/2026: as demais classes batem isoladamente); os rasters cobrem 77. Na D11, 77 está em C: não comparar por fisionomia com o módulo na Caatinga.
+
+**Lido só no código** ([C], commit `b45a9c8`):
+- Borda calculada por bioma em separado (uso do outro lado do limite não conta). Praia, duna e areal (23) gera borda.
+- Rios separam fragmentos fora do Pantanal.
+- Dossel e corte seletivo ainda usam a col. 10.1. Isolamento: o script do módulo está na 10.1; há versão col. 11 no repositório do artigo da equipe.
+- Corte seletivo só é mapeado em áreas com referência do Imazon ou do INPE [D, ATBD v2, p. 15 do PDF]: zero não é ausência.
+
+**Assets:** os rasters da col. 11 estão em `projects/mapbiomas-brazil/assets/DEGRADATION/COLLECTION-11/` (`public/degradation_edge_area_col11_v1`, `area/degradation_patch_size_col11_<ano>_v1` e outros), usados em scripts da equipe; **leitura confirmada na conta do Mario em 29/12/2026**: distância à borda, idade da borda, frequência de fogo e tamanho do fragmento com 41 anos (1985–2025); tempo desde o fogo, 40 (1986–2025); desmatamento e vegetação secundária, 39 (1987–2025). O raster de idade da borda tem uma banda por ano, sem dimensão de distância; a que distância ela se refere [VERIFICAR]. Script de extração: `degradacao/scripts/degradacao_por_hexagono.js` (país rodado e conferido em 29/12/2026). As fisionomias F/S/C saem da cobertura da col. 11, não das classes do módulo, o que contorna a diferença da classe 77. A lista pública oficial (`mapbiomas/user-toolkit`, 17/12/2026) e as páginas do site só trazem a col. 10.1.
+
+**Teste de 14 hexágonos (29/12/2026; 1985, 2000, 2024 e 2025):** a nativa por fisionomia bate com a tabela de áreas da col. 11 nos 42 pares hexágono-ano comuns (diferença máxima 0,009 ha; 2024 não tem par). Nenhuma violação de ordem ou de soma entre as métricas; nenhuma nativa sem dado de fogo.
+- **Fragmentos < 0,5 ha ficam sem valor de tamanho** (`semfrag_*`): o módulo grava hectares inteiros, e o valor zero é mascarado [C, nota da equipe em `forest-exposure-brazil`, `gee/col11/revision_runs/revision_runs.py`, commit `4f367f8`; a ligação com o nosso resíduo é inferência, não vista no raster]. No teste somam 0,03% da nativa, no máximo 0,4% num hexágono, mas 5,4% do grupo C em H-17_-34 (2024). **Somar `semfrag` a `frag50` e `frag100`.** O corte em 50 ha equivale, na prática, a 50,5 ha.
+
+**País (29/12/2026; `degradacao_hexagonos.csv`, 21.884 hexágonos × 1985, 2000, 2024 e 2025): extração validada.**
+- Nenhum hexágono faltando ou repetido, nenhuma violação entre métricas, nenhuma nativa sem dado de fogo. A nativa bate com a tabela de áreas da col. 11 (diferença máxima 0,014 ha; 2024 sem par).
+- Contra as tabelas 11.1a, soma do Brasil: F difere no máximo 0,025% em todas as métricas. S e C passam disso (até 3,5% na borda de C) porque as tabelas omitem as classes 7, 77 e 84. Em 2025: 0,17, 0,63 e 0,01 Mha.
+- Por bioma, a % da nativa difere em até 0,6 ponto (fogo no Pantanal: até 1,2). Aqui o hexágono foi repartido pela fração de área de cada bioma; as somas nacionais batem, logo a diferença é atribuída à divisa [inferência].
+- `semfrag`: 0,02% da nativa do país em 2024; passa de 1% em 77 hexágonos-ano (com nativa ≥ 400 ha), máximo 4,0%.
+- **77 é cerca de 60% do grupo C da Caatinga em 2024** (0,60 de 0,99 Mha). A decisão sobre 77 define o que C significa ali.
+- **Redundância (2024, dentro do bioma, 21.260 hexágonos com ≥ 50% no Brasil e ≥ 400 ha de nativa):** Spearman com a % de nativa, em módulo: fragmento ≤ 100 ha 0,74–0,97; borda 150 m 0,68–0,89; secundária 0,54–0,85; fogo em F 0,04–0,78 (Amazônia a mais alta); fogo em S e C 0,23–0,54. Parte é mecânica, pois a nativa é o denominador. Limiares são quase intercambiáveis na ordenação: 50 × 100 ha e 30 × 150 × 300 m, ≥ 0,97. Na Mata Atlântica, 28% dos hexágonos têm mais de 90% da nativa a até 150 m da borda (saturação).
+- **Decidido pelo Mario (29/12/2026, D11):** fogo e vegetação secundária entram; fragmento só como descrição; borda não entra; 77 em C e separada na Caatinga; **ano: 2024**, com 2025 como sensibilidade (teste crítico 11 da D11). O custo de excluir a borda está no teste crítico da D11 (`degradacao/teste/perda_sem_borda.py`).
+- **Definições:** secundária = `sec` ÷ (`nat_F`+`nat_S`+`nat_C`), sem 29 e 32, que o CSV não extrai para essa métrica. Fogo = `fogo1_F` ÷ `nat_F` e, à parte, `fogosoma` ÷ `nat` em S e C. A covariável nativa é outra: as 13 classes, com 77, 29 e 32, ÷ `terrestre_ha` (`colecao11/dados/perfil_hexagonos.csv`).
+- **77 separada:** a área já está na tabela de áreas. fogo e secundária só da 77 vêm de `degradacao/scripts/degradacao_classe77_caatinga.js` (rodado e conferido em 29/12/2026: área igual à da tabela de cobertura, dif. máx. 0,005 ha; nenhuma métrica passa do grupo C). C sem 77 sai por subtração. A 77 ocorre em 160 hexágonos, todos com Caatinga dominante; em 2024, 95 têm ao menos 400 ha dela, e 20 concentram 57% da área.
+- **A 77 se comporta de outro modo na Caatinga (2024):** queimada ao menos uma vez, 1,5% contra 29,6% no restante do campo (savana 15,6%; floresta 6,3%); secundária, 2,2% contra 21,2%. Somada ao campo, ela esconde a diferença.
+- **Área da 77: 0,37 Mha em 1985 e 0,60 em 2024**, com só 2,2% de secundária em 2024. O aumento, portanto, não aparece como regeneração. Pode ser troca com outra classe nativa ou efeito de classificação [H]; a tabela de transições, ainda não rodada, pode separar a origem.
+- **Tabela final da D11:** `degradacao/dados/metricas_degradacao_d11.csv` (87.536 linhas; 1985, 2000, 2024 e 2025) e o recorte do ano decidido, `metricas_degradacao_d11_2024.csv`, gerados por `degradacao/scripts/montar_metricas_d11.py`, com proveniência ao lado. No recorte de 2024, as porcentagens ficam vazias onde o grupo tem menos de 400 ha (D11, item 9); o arquivo completo não tem corte.
+- Scripts e tabela de comparação: `degradacao/teste/`.
+
+**Recorte:** os rasters são calculados no país inteiro e cada pixel leva o tamanho do fragmento completo; basta resumir por hexágono.
 
 O módulo de degradação do MapBiomas (ATBD v2, beta) mapeia **vetores de degradação** sobre a vegetação nativa, ano a ano, de 1986 a 2024 [D]. Eles descrevem estado (configuração) e dinâmica (exposição ao longo do tempo) e podem ser resumidos por hexágono como fração da vegetação nativa do hexágono.
 
@@ -108,9 +146,9 @@ O módulo de degradação do MapBiomas (ATBD v2, beta) mapeia **vetores de degra
 
 **Leitura ecológica do ATBD** [D, paráfrase]: fragmentos menores perdem espécies por falta de área e de recolonização; a borda altera microclima e favorece espécies de distúrbio, e o efeito cresce com a idade da borda; fragmentos pequenos e longe de fontes têm maior risco de extinção local; fogo é vetor de degradação em florestas, mas em savanas e campos depende do regime (frequência acima da natural degrada).
 
-**Conflito com a D11 (só col. 11):** os vetores de paisagem do módulo foram calculados sobre a LULC **col. 10.1** e os de fogo sobre o **Fogo col. 4.1** [D]. Usá-los junto com a col. 11 mistura coleções. Duas saídas: (a) recalcular os vetores com a col. 11, usando o código aberto do módulo (`github.com/mapbiomas/brazil-degradation`) e o pacote `lsmetrics`; (b) usar os produtos do módulo como exceção documentada, só como indicadores de estado, sem cruzar classe a classe com a col. 11. Borda, idade da borda e vegetação secundária são simples de refazer no GEE; fragmentos, tamanho e morfologia pedem processamento fora do GEE, porque os componentes conexos do GEE vão até 1.024 pixels (cerca de 92 ha).
+**Conflito com a D11 (só col. 11): resolvido pela versão 2.1,** feita com a col. 11 e o Fogo 5. Resta a documentação: até sair o ATBD novo, citar o produto (versão 2.1), a data de acesso e o commit do código, e informar que o ATBD publicado é da versão anterior.
 
-**Inconsistências do ATBD v2:** o período aparece como 1986–2023 na introdução e 1986–2024 na seção de métodos; a frequência de fogo é descrita para 1986–2023 com 38 classes; o tempo desde o último fogo cita o Fogo col. 2, enquanto a introdução cita o Fogo 4.1. IDs dos assets da versão 2 não estão no documento [L]; a base de conhecimento só tem os da versão 1 (`*_col9_v1`, `projects/mapbiomas-workspace`, acesso a verificar).
+**Inconsistências do ATBD v2:** o período aparece como 1986–2023 na introdução e 1986–2024 na seção de métodos; a frequência de fogo é descrita para 1986–2023 com 38 classes; o tempo desde o último fogo cita o Fogo col. 2, enquanto a introdução cita o Fogo 4.1. IDs dos assets da versão 2 não estão no documento; foram localizados em 28/12/2026 na lista do `user-toolkit` (ver acima).
 
 ## 4. Cuidados de interpretação (da base de conhecimento)
 
@@ -121,9 +159,25 @@ O módulo de degradação do MapBiomas (ATBD v2, beta) mapeia **vetores de degra
 5. **Biomas:** o MapBiomas usa o mapa do IBGE de 2025 [D]. Desde 28/12/2026 a grade tem os biomas de 2025 (`kb/grade/biomas_2025_hexagonos.md`); usar as colunas `_2025`. Totais por bioma somados por hexágono dominante ainda diferem da plataforma nas bordas; para comparar, ponderar pelas frações de bioma ou recortar pelo limite no GEE.
 6. **1985 não é o início da perda.** Na Mata Atlântica, a maior parte já tinha ocorrido; perda desde 1985 sempre acompanhada do estado (% de nativa).
 
-## 5. Execução prevista
+## 5. Execução
 
-- Grade: os hexágonos com área no Brasil (`frac_brasil > 0`) sobem como asset no GEE, em SIRGAS 2000 geográfico.
-- Uma exportação por hexágono e por ano, com a área de cada classe (`ee.Image.pixelArea` agrupada por classe). Os níveis 1 a 3, os grupos F/S/C e as porcentagens são calculados depois, em Python, a partir dessa tabela.
-- Uma exportação de transições por grupo (grupo em 1985 × classe em 2025, e os pares 1985→2000 e 2000→2025) e uma de estabilidade.
-- Script a escrever depois das decisões em aberto (`kb/especies_ameacadas.md`, D11).
+**Estado em 29/12/2026:** a tabela de áreas rodou no GEE no teste de 14 hexágonos (1985, 2000 e 2025) e passou: soma das classes a menos de 0,003% de 40.000 ha, nenhuma classe fora da legenda, área mapeada compatível com `frac_brasil`. No mesmo dia rodou para o país e passou, com totais iguais aos divulgados pelo MapBiomas (`kb/grade/vies_cobertura_nativa.md`, seção 1). Transições, trajetória e pontos do IFN ainda não rodaram no GEE. **Cuidado visto no teste:** no Pantanal a água muda o denominador terrestre (H-17_-26: 9.106 ha de água em 1985, 1.204 em 2000); comparar anos com `nativa_pct_da_mapeada`. Passo a passo em `colecao11/LEIA-ME.md` (arquivos do projeto).
+
+| Etapa | Arquivo | Saída |
+|---|---|---|
+| Entradas | `colecao11/scripts/preparar_entradas_gee.py` | grade (21.884 hexágonos) e pontos do IFN (22.605) em shapefile zipado, EPSG:4326 |
+| GEE, hexágonos | `colecao11/gee/colecao11_por_hexagono.js` | área por classe e ano; transições classe a classe nos três pares; trajetória 1985–2025 |
+| GEE, IFN | `colecao11/gee/colecao11_pontos_ifn.js` | classe no pixel e num círculo de 100 m, 2010–2025 |
+| Perfil | `colecao11/scripts/perfil_hexagonos.py` | conferência, nativa, F/S/C, perfil composto, perda por grupo, estabilidade |
+
+- **Nenhum corte é aplicado no GEE.** Os cortes de 10% (presente) e 70% (puro) são provisórios e ficam no script Python.
+- **A trajetória guarda os grupos visitados por pixel** com C separado em seco (12, 77, 50), úmido (11, 84), 29 e 32. As decisões em aberto sobre o grupo C e sobre 29 e 32 não exigem rodar o GEE de novo.
+- **Limite dessa separação:** se 29 ou 32 saírem da nativa, a contagem de mudanças por pixel continua válida, porque é feita por classe, não por grupo.
+- **Sem mapeamento (0):** mar e país vizinho entram como classe própria, para a soma fechar com a área do hexágono.
+- **Mudanças por pixel** são contadas com as culturas unidas em temporária e perene: soja para milho não conta.
+- **Métricas novas** (borda, fogo, vegetação secundária) entram como uma função e um item na lista da seção 5 do script.
+- **Biomas:** usar `bioma_2025` da grade.
+
+### 5.1 Indício para as falhas da malha do IFN
+
+Usar as classes nos pontos como indício, nunca como prova de ausência de árvores: pastagem pode ter árvores isoladas, campo natural é nativa sem árvore, e há confusão entre pastagem e savana no Cerrado. Dos 13.519 nós indefinidos do país, só 132 têm ano de visita; por isso saem todos os anos. Antes de aplicar, calibrar com os nós de situação conhecida (7.619 com árvore, 628 zero e 124 regeneração), lembrando que eles não são uma amostra ao acaso dos indefinidos.
