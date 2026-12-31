@@ -18,6 +18,7 @@ Análises na grade de hexágonos de 40.000 ha (cada pasta tem `scripts/` e dados
 | `d10_base6/` | esforço, completude e hexágonos padronizáveis com a base válida, _6 (D10, D12) |
 | `vazios/` | vazios de conhecimento e as oito classes de coleta e perda (D13, D14); a versão anterior está em `historico_perda_relativa/` |
 | `familias_especies/` | resumo por família e espécie, sem localização |
+| `atlas_prototipo/` | protótipo navegável do Atlas das Paisagens, versão congelada 0.1.0, sem as pranchas da Flora Brasiliensis (`CONGELADO.md`) |
 | `documentacao_bases/` | síntese e conferência das duas bases |
 | `ifn/`, `representatividade/` | testes com a base _5: **histórico**. Os resultados válidos estão em `d10_base6/` |
 
@@ -61,7 +62,10 @@ O que ficou de fora, com o motivo e o sha256: `ARQUIVOS_FORA_DO_REPOSITORIO.md`.
 - MERIT DEM (Yamazaki et al. 2017, doi:10.1002/2017GL072874). CC BY-NC 4.0 ou
   ODbL 1.0. Usado em altitude e declividade.
 - TerraClimate e SoilGrids (ISRIC), pelo Google Earth Engine.
-- IBGE: biomas, domínios e regiões naturais (2025), em parte via geobr.
+- IBGE: biomas, domínios e regiões naturais (2025), em parte via geobr;
+  geomorfologia e macrocompartimentos de relevo (2026), no Atlas.
+- Só no Atlas: Copernicus GLO-30 (relevo desenhado), CECAV e CANIE (carste,
+  ferro e cavidades, em totais) e WDPA (áreas protegidas).
 
 ## Como citar este repositório
 
