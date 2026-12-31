@@ -57,6 +57,12 @@ O repositório é público. Os arquivos abaixo existem nos arquivos do projeto e
 |---|---|
 | `degradacao_hexagonos.csv` | `6ac1c8274d5673687d8423355aad8e1ccf262a907f0ce4651f094479b453197d` |
 
+## Atlas das Paisagens
+
+- **Exceção às ocorrências (31/12/2026):** por decisão de Mario Barroso, `atlas_prototipo/pagina/esp/` publica as espécies nativas por hexágono de 400 km², ameaçadas incluídas. A base de eventos continua fora.
+- **Imagens da Flora Brasiliensis** (`atlas_prototipo/pagina/img/`): fora até a licença ser confirmada.
+- **`atlas_piloto/` e `atlas_carste/`:** entradas dos scripts, só nos arquivos do projeto.
+
 ## Também fora, sem hash
 
 - **speciesLink, dados brutos e preparados:** não estão nem nos arquivos do projeto. Refazer com `scripts/baixar_specieslink.py`, que exige chave de API própria.

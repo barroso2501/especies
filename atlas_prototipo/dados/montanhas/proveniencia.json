@@ -1,0 +1,15 @@
+{
+ "entradas_sha256": {
+  "macrocompart_esc1mi.gpkg": "9846c79f261ca03c17eb27e40fa7b3f5a5bc2e38e31eb0714a46f214535631b6",
+  "geom_area.shp": "f5519cae9c701c35ec2e6c3a81c3bcfb128563ee70956ecab7a3e1c6a317284b",
+  "hexagonos_coleta_perda.csv": "eba0f08f1e931ec6b440b3054a6e3a7559e1a3f281c0965175030e55129b3fc6",
+  "especies_hex_chapadas.csv": "4ec808207ab99410fb4f73da7f243144fcef70cd8ffe97bebd57a1952eae3a71"
+ },
+ "versoes": {
+  "geopandas": "1.2.1",
+  "pandas": "3.0.5",
+  "numpy": "2.5.3",
+  "shapely": "2.2.0",
+  "pyogrio": "0.13.0"
+ }
+}

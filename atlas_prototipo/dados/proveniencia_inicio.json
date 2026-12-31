@@ -1,0 +1,27 @@
+{
+ "gerado_por": "scripts/preparar_inicio.py",
+ "numeros": {
+  "eventos": 3497560,
+  "so_specieslink": 204169,
+  "nativas": 2472372,
+  "especies": 32610,
+  "hexagonos": 16944,
+  "mu_eventos": 1069,
+  "mu_hex": 433,
+  "mu_desde": 1839,
+  "mu_2000": 703,
+  "mu_sem_ano": 30,
+  "copias": 521134,
+  "grade": 21884,
+  "agro85": 3832,
+  "agro25": 7953,
+  "mu_nomes": 62
+ },
+ "pranchas": "Flora Brasiliensis 14(1), estampas 6 e 47, colunas 425-426 (enviadas por Mario, 31/12/2026)",
+ "sha256": {
+  "ocorrencias_flora_integrada_6.parquet": "1f6542863f47690101dea3b79dd0e9b96c123929ee48ed2dcfdec0c24106f4cf",
+  "perfil_hexagonos.csv": "4475ca0974361197a7382356c0e4b0bddb9dcb81435db0353c7e8c37fcee50a1",
+  "hexagonos_coleta_perda.csv": "eba0f08f1e931ec6b440b3054a6e3a7559e1a3f281c0965175030e55129b3fc6",
+  "ffb_393.434_sinonimos.csv": "5f0471b5613967601e5c5c45c43f670f3cb885f4aa49c86b7b762a953f906900"
+ }
+}

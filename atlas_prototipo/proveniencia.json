@@ -1,0 +1,13 @@
+{
+ "chapadas_jalapao_commit": "30dec6cdee46be6088260c6b0f5cfc3dd91c4516",
+ "sha256": {
+  "atlas.json": "3bbbd0d08d7890a2577a299f0229facf0ea7efa4fd62a87ecf680192a4df08ea",
+  "ficha_21.json": "64fe621240d4e0f30f752e64a0f0ebe1137316aaec677a1e7f27c1f258dea696",
+  "montanhas.json": "bfec263cc3ae54c752db20be2f7de8aee00c0cf3b394ae513e2ec13568235208",
+  "recortes.json": "bb65216fc7dd931043de4e68ffe642094911e0dad9e8585b780c794fcee4606e",
+  "relevo_21.json": "7b50f1142f8dd5a357720a0f81bfb23dadc33134eef24a9adbb54aa7d5ce5a5b",
+  "relevo_leve.json": "7ad87c8336fdec684fa3e2ee1bdf4e9375cd6ff1189dd8f8329494e11e1fdfbd",
+  "relevo_nacional.json": "bf299d15dcb0025497a1c117f2d581fbc84530ed7d163963cbcd79c7087bbaac"
+ },
+ "esp_sha256": "8ce5ba5ada930a1432fd25db706555eb719741f6f4aaceb00edcd30498f4d604"
+}

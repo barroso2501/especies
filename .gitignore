@@ -6,3 +6,6 @@ apikey.txt
 ocorrencias_flora_integrada*.parquet
 copias_a_revisar.parquet
 duplicatas_gbif.parquet
+# Pranchas da Flora Brasiliensis: licença em verificação
+atlas_prototipo/pagina/img/
+atlas_prototipo/testes/
